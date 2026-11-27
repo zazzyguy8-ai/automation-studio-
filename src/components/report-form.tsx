@@ -26,6 +26,7 @@ export function ReportForm() {
   const [parsed, setParsed] = useState<ParseResult | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
   const [weekOpen, setWeekOpen] = useState('7:30');
   const [weekClose, setWeekClose] = useState('17:00');
@@ -36,21 +37,47 @@ export function ReportForm() {
   const [exclude, setExclude] = useState('');
   const [window, setWindow] = useState('24');
 
+  function ingest(text: string, name: string) {
+    setFileName(name);
+    const result = parseCallLog(text);
+    setParsed(result);
+    setError(result.calls.length === 0
+      ? 'Z tohto súboru sa nedal prečítať ani jeden hovor — pozri dôvody nižšie.'
+      : null);
+  }
+
   async function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
     setError(null);
-    setFileName(file.name);
     try {
-      const text = await file.text();
-      const result = parseCallLog(text);
-      setParsed(result);
-      if (result.calls.length === 0) {
-        setError('Z tohto súboru sa nedal prečítať ani jeden hovor — pozri dôvody nižšie.');
-      }
+      ingest(await file.text(), file.name);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
       setParsed(null);
+    }
+  }
+
+  /**
+   * One click instead of a file picker.
+   *
+   * Exists because hunting for a CSV inside the repo is real friction in the
+   * only two moments that matter: trying the tool for the first time, and
+   * showing a shop owner what the output looks like before asking him to hand
+   * over his own call log.
+   */
+  async function loadExample() {
+    setError(null);
+    setLoading(true);
+    try {
+      const res = await fetch('/ukazka-vypis-hovorov.csv');
+      if (!res.ok) throw new Error(`ukážka sa nenačítala (HTTP ${res.status})`);
+      ingest(await res.text(), 'ukážkový výpis (vymyslené dáta)');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+      setParsed(null);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -80,6 +107,14 @@ export function ReportForm() {
   return (
     <>
       <div className="card">
+        <div className="row" style={{ gap: 12 }}>
+          <button type="button" className="primary" onClick={loadExample} disabled={loading}>
+            {loading ? 'Načítavam…' : 'Ukázať na vymyslených dátach'}
+          </button>
+          <span className="small muted">Nič nehľadaj — klikni a uvidíš, ako to vyzerá.</span>
+        </div>
+
+        <h4>Alebo nahraj skutočný výpis</h4>
         <div className="row" style={{ gap: 14 }}>
           <label>
             <div className="small muted">Výpis hovorov (.csv)</div>
