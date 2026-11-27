@@ -200,6 +200,73 @@ npm run dev                    # http://localhost:3000
 Pricing this supports: €1–3k build plus €200–1,000/month management. Enter both
 on the client and the dashboard estimates ROI against the monthly fee.
 
+## Missed call → SMS (SK/CZ)
+
+The first thing built to actually sell, rather than to research. Shop details
+in, a complete install plan out:
+
+```bash
+npm run responder -- --demo                 # worked example, no keys needed
+npm run responder -- --demo --rule          # just the rule to type into the phone
+npm run responder -- --name "Autoservis Hronec" --trade autoservis \
+  --city Brezno --phone "0905 123 456" --device android \
+  --holiday 2026-12-23:2027-01-03:2027-01-04
+```
+
+Or drive it from `/responder`, where each scenario's reply is a radio button
+and the rule updates as you pick.
+
+**It does not use template C's architecture, deliberately.** Template C models
+this on Telnyx/Twilio, which does not work in this market: Slovak operators do
+not support international longcode sender IDs, so the message is delivered with
+the sender rewritten to a generic alphanumeric ID — and an alphanumeric sender
+is one-way. The customer cannot reply, and the reply is the entire product. So
+the rule runs on the shop's own Android handset: the SMS leaves their real
+number, the answer lands in their own inbox, and it costs nothing beyond their
+existing tariff.
+
+### What it produces
+
+| | |
+|---|---|
+| **Twelve texts** | four scenarios (open, after hours, closed day, holiday) × three tones, each measured both ways |
+| **Blockers** | iPhone, a landline main number, all-closed hours — caught at intake, not on site |
+| **Install steps** | nine, each with its own test, the two that silently kill the rule marked critical |
+| **Rule spec** | vendor-neutral JSON: what the rule does, to re-enter in whichever app the phone can run |
+| **Sales kit** | call script, objections, two follow-ups and the 90-second demo, with this shop's details already in them |
+
+### Diacritics are a billing decision, not a style one
+
+GSM-7 holds 160 characters per segment; UCS-2 holds 70. GSM-7 contains à è é ì
+ò ù ä ö ü ñ — but **not** á í ý ú ó ô č ď ľ ĺ ň ŕ š ť ž. One "č" drops the whole
+message to UCS-2:
+
+```
+Dobrý deň, Autoservis Hronec. Máme zatvorené, otvárame od 7:30…   149 chars = 3 SMS
+Dobry den, Autoservis Hronec. Mame zatvorene, otvarame od 7:30…   149 chars = 1 SMS
+```
+
+Same message, three times the cost on every missed call. Both versions are
+shown with their real segment counts and the owner chooses; nothing is folded
+behind their back.
+
+### Honesty rules, same as everywhere else
+
+- **Every message names the shop.** A text from an unknown number that does not
+  say who it is gets deleted, and the caller rings the next shop. Enforced.
+- **Every message asks for something.** "Sorry we missed you" ends the
+  conversation instead of capturing the job.
+- **Nothing in a message depends on when it was generated.** The texts are
+  written once into a static rule and fire for months, so a build-time phrase
+  like "otvárame zajtra od 7:30" would be wrong on nearly every send. There is
+  a regression test for this.
+- **Claude's variants go through the same gate as the templates.** A model line
+  that forgets the shop name is dropped and the drop is reported. Every variant
+  carries who wrote it.
+- **Quiet hours are deliberately not applied** — a departure from template C's
+  guardrails. The caller dialled thirty seconds ago; holding the reply until
+  08:00 hands the job to whoever does answer.
+
 ## Agent templates
 
 | | Template | Use when |
@@ -247,6 +314,8 @@ visible rather than silently degraded.
 | `npm run pipeline -- <url>` | URL → full proposal in the terminal |
 | `npm run pipeline -- --fixture <name>` | Offline demo run |
 | `npm run discover -- --industry X --country GB` | Find and verify companies |
+| `npm run responder -- --demo` | Missed call → SMS plan for one shop |
+| `npm run test:responder` | Responder: encoding, phones, hours, gate, plan |
 | `npm run engine -- daily\|send\|status\|stop\|start` | Outreach engine |
 | `npm run test:engine` | Engine end to end over 50 demo leads |
 | `npm run experiment -- --report\|--run\|--status` | Experiment 01 (see docs/EXPERIMENT-01.md) |

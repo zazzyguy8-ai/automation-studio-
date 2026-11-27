@@ -190,7 +190,7 @@ const MAX_TOKENS = {
  * "no complete tool input" symptom, arrived at from the other direction.
  * Headroom is the fix; switching thinking off is not.
  */
-function reasoningParams(model: string, effort: 'medium' | 'high') {
+export function reasoningParams(model: string, effort: 'medium' | 'high') {
   if (!capabilities(model).adaptiveThinking) return {};
   // The installed SDK (0.65.0) predates both parameters - its ThinkingConfig
   // knows only enabled/disabled and it has no output_config at all - so the
@@ -215,7 +215,7 @@ function reasoningParams(model: string, effort: 'medium' | 'high') {
  * symptom (no business_profile, no problems, no opportunities...) and hid the
  * cause, which was only ever that the output budget was too small.
  */
-function toolResult<T>(message: Anthropic.Message, toolName: string): T {
+export function toolResult<T>(message: Anthropic.Message, toolName: string): T {
   if (message.stop_reason === 'max_tokens') {
     throw new Error(
       `${toolName} was cut off: generation hit max_tokens after ${message.usage.output_tokens} `
@@ -264,7 +264,7 @@ function toolResult<T>(message: Anthropic.Message, toolName: string): T {
  * completely different fixes, and the raw error distinguishes them only if you
  * already know what to look for.
  */
-function parseToolResult<T>(schema: { parse: (v: unknown) => T }, value: unknown, toolName: string): T {
+export function parseToolResult<T>(schema: { parse: (v: unknown) => T }, value: unknown, toolName: string): T {
   try {
     return schema.parse(value);
   } catch (err) {

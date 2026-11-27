@@ -29,7 +29,11 @@ a:hover { text-decoration: underline; }
 .side .tag { color: var(--muted); font-size: 11px; margin-bottom: 22px; display: block; }
 .side nav a { display: block; padding: 7px 10px; border-radius: 7px; color: var(--text); font-size: 13px; }
 .side nav a:hover { background: var(--panel-2); text-decoration: none; }
-.main { flex: 1; padding: 26px 30px 60px; max-width: 1080px; }
+/* min-width:0 because .main is a flex item: without it the item refuses to
+   shrink below its content's min-content width, so one wide descendant (a
+   table, a long JSON block) widens the whole page and forces a horizontal
+   scrollbar on phones instead of scrolling inside its own box. */
+.main { flex: 1; min-width: 0; padding: 26px 30px 60px; max-width: 1080px; }
 h2 { font-size: 19px; margin: 0 0 4px; }
 h3 { font-size: 15px; margin: 26px 0 10px; }
 h4 { font-size: 13px; margin: 18px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }

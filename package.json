@@ -14,12 +14,14 @@
     "seed": "tsx --env-file-if-exists=.env.local scripts/seed-demo.ts",
     "test:anthropic": "tsx --env-file-if-exists=.env.local scripts/test-anthropic-wiring.ts",
     "test:pipeline": "tsx --env-file-if-exists=.env.local scripts/test-pipeline.ts",
-    "test": "npm run typecheck && npm run test:pipeline && npm run test:discovery && npm run test:engine && npm run test:anthropic && npm run test:e2e",
+    "test": "npm run typecheck && npm run test:pipeline && npm run test:discovery && npm run test:engine && npm run test:responder && npm run test:anthropic && npm run test:e2e",
     "discover": "tsx --env-file-if-exists=.env.local scripts/discover.ts",
     "test:discovery": "tsx --env-file-if-exists=.env.local scripts/test-discovery.ts",
     "test:engine": "tsx --env-file-if-exists=.env.local scripts/test-engine.ts",
     "engine": "tsx --env-file-if-exists=.env.local scripts/engine.ts",
-    "experiment": "tsx --env-file-if-exists=.env.local scripts/experiment.ts"
+    "experiment": "tsx --env-file-if-exists=.env.local scripts/experiment.ts",
+    "responder": "tsx --env-file-if-exists=.env.local scripts/responder.ts",
+    "test:responder": "tsx --env-file-if-exists=.env.local scripts/test-responder.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.65.0",
