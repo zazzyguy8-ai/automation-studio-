@@ -200,6 +200,52 @@ npm run dev                    # http://localhost:3000
 Pricing this supports: €1–3k build plus €200–1,000/month management. Enter both
 on the client and the dashboard estimates ROI against the monthly fee.
 
+## The free diagnostic: what their own phone says
+
+Sold before anything is installed, because the prospect proves his own problem
+with his own data:
+
+```bash
+npm run report -- --demo                              # worked example
+npm run report -- --file ~/Downloads/calls.csv --job-value 250
+npm run report -- --demo --json
+```
+
+Or `/report`, where the CSV is parsed **in the browser** — it is never
+uploaded, because it holds the phone numbers of someone else's customers, and
+"tento súbor neopustí váš počítač" is a sentence worth being able to say while
+standing in the workshop.
+
+What it prints:
+
+```
+  99  zmeškaných hovorov
+  69  rôznych ľudí
+  39  z nich NIKDY nedostalo spätný hovor
+
+Za 29 dní Vám ušlo 99 hovorov od 69 ľudí.
+39 z nich ste nikdy nezavolali naspäť.
+49 z tých hovorov (49 %) prišlo mimo otváracích hodín.
+23 ľudí skúšalo volať viackrát.
+```
+
+**Counted, not estimated.** Every number above came off the phone. The only
+estimate is the euro figure, and it is an `Estimate` — low/base/high,
+`is_estimate: true`, with its assumptions printed, including which part was
+measured. The job value is editable live, so the owner's own number goes in
+during the conversation rather than afterwards.
+
+"Never called back" is the number that sells: a missed call followed by no
+outgoing call to that number within 24 hours (configurable). A later answered
+call from the same person counts as recovery too, because contact was made.
+
+Export formats are a mess, so the parser detects columns by name across EN/SK/CZ
+and falls back to content, handles comma/semicolon/tab, epoch milliseconds,
+ISO and `dd.mm.yyyy`, and Android's integer `CallLog.Calls` types. Two fixtures
+of the same synthetic month in different shapes are asserted to produce
+identical records — see `fixtures/calllog/`. Rows it cannot read are reported
+with their line number and reason, never silently dropped.
+
 ## Missed call → SMS (SK/CZ)
 
 The first thing built to actually sell, rather than to research. Shop details
@@ -314,6 +360,7 @@ visible rather than silently degraded.
 | `npm run pipeline -- <url>` | URL → full proposal in the terminal |
 | `npm run pipeline -- --fixture <name>` | Offline demo run |
 | `npm run discover -- --industry X --country GB` | Find and verify companies |
+| `npm run report -- --demo` | Call log → missed-call diagnostic |
 | `npm run responder -- --demo` | Missed call → SMS plan for one shop |
 | `npm run test:responder` | Responder: encoding, phones, hours, gate, plan |
 | `npm run engine -- daily\|send\|status\|stop\|start` | Outreach engine |

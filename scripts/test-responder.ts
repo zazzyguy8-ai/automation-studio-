@@ -9,6 +9,9 @@
  * is where the risk actually is: a model-written SMS that forgets the shop
  * name must never reach a selection.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { buildPlan } from '@/lib/responder/build';
 import { reviewShop, reviewText } from '@/lib/responder/gate';
 import { headroom, isGsm7, measure, nonGsmChars, toGsm7, toPlain } from '@/lib/responder/gsm';
@@ -16,7 +19,9 @@ import {
   classify, defaultHours, hhmm, isoDay, minuteOfWeek, nextOpen, openingPhrase,
   slovakDate, slovakReopenPhrase, validateHours, MINUTES_PER_DAY,
 } from '@/lib/responder/hours';
+import { maskNumber, parseCallDate, parseCallLog, parseCallType, splitCsvLine } from '@/lib/responder/calllog';
 import { parseExclusions, parsePhone, smsBlocker } from '@/lib/responder/phone';
+import { buildCallReport } from '@/lib/responder/report';
 import { personalize } from '@/lib/responder/personalize';
 import { composeAll } from '@/lib/responder/templates';
 import { SCENARIOS, TONES, type DayHours, type ShopInput } from '@/lib/responder/types';
@@ -460,6 +465,181 @@ async function testPersonalize() {
     plan.plan.variants.length === 12 && Object.keys(plan.plan.selected).length === 4);
 }
 
+/**
+ * The call log is the free diagnostic, and the diagnostic is the whole sales
+ * motion. If the parser quietly mis-reads an export, the headline number is
+ * wrong in front of a prospect — so both real-world export shapes are checked
+ * against each other, not just against themselves.
+ */
+function testCallLog() {
+  section('8. Call log parsing');
+
+  check('Android numeric types map correctly',
+    parseCallType('1') === 'incoming' && parseCallType('2') === 'outgoing'
+    && parseCallType('3') === 'missed' && parseCallType('5') === 'rejected');
+  check('Slovak type words are understood',
+    parseCallType('Zmeškaný') === 'missed' && parseCallType('Odmietnutý') === 'rejected'
+    && parseCallType('Prichádzajúci') === 'incoming' && parseCallType('Odchádzajúci') === 'outgoing');
+  check('English type words are understood',
+    parseCallType('Missed call') === 'missed' && parseCallType('Outgoing') === 'outgoing');
+  check('an unknown type is rejected rather than guessed', parseCallType('banana') === null);
+
+  check('epoch milliseconds parse',
+    parseCallDate('1793084550000')?.getFullYear() === 2026);
+  check('ISO datetime parses',
+    parseCallDate('2026-11-27 14:30:05')?.getHours() === 14);
+  check('day-first dd.mm.yyyy parses as day-first',
+    parseCallDate('03.04.2026')?.getMonth() === 3, String(parseCallDate('03.04.2026')?.getMonth()));
+  check('dd.mm.yyyy with time parses',
+    parseCallDate('27.11.2026 07:02:30')?.getDate() === 27);
+  check('nonsense dates are rejected', parseCallDate('not a date') === null);
+
+  check('CSV respects quoted separators',
+    splitCsvLine('a,"b,c",d', ',').length === 3, String(splitCsvLine('a,"b,c",d', ',').length));
+  check('CSV unescapes doubled quotes',
+    splitCsvLine('a,"say ""hi""",c', ',')[1] === 'say "hi"');
+
+  // The real proof: two different export shapes of the same month must agree.
+  const android = parseCallLog(readFileSync(join(process.cwd(), 'fixtures/calllog/android-backup.csv'), 'utf8'));
+  const slovak = parseCallLog(readFileSync(join(process.cwd(), 'fixtures/calllog/slovensky-export.csv'), 'utf8'));
+  check('comma + epoch + numeric types parses cleanly',
+    android.calls.length === 372 && android.skipped.length === 0,
+    `${android.calls.length} rows, ${android.skipped.length} skipped`);
+  check('semicolon + dd.mm.yyyy + Slovak words parses cleanly',
+    slovak.calls.length === 372 && slovak.skipped.length === 0,
+    `${slovak.calls.length} rows, ${slovak.skipped.length} skipped`);
+  check('both export shapes agree on every record',
+    android.calls.every((c, i) => c.number === slovak.calls[i]!.number
+      && c.type === slovak.calls[i]!.type
+      && c.at.getTime() === slovak.calls[i]!.at.getTime()));
+  check('the detected columns are reported back',
+    slovak.columns.number === 'Telefónne číslo' && slovak.columns.type === 'Typ hovoru');
+
+  // Failure modes must name the fix, not just fail.
+  const noHeader = parseCallLog('foo,bar,baz\n1,2,3');
+  check('a file without the needed columns is refused',
+    noHeader.calls.length === 0 && noHeader.skipped[0]!.reason.includes('chýba'));
+  check('the refusal lists what it did find',
+    noHeader.skipped[0]!.reason.includes('foo'), noHeader.skipped[0]!.reason);
+
+  const partlyBad = parseCallLog('Number;Date;Type\n0905123456;27.11.2026 10:00;Zmeškaný\n0905123456;rubbish;Zmeškaný\n0905123457;27.11.2026 11:00;banana');
+  check('good rows survive bad neighbours', partlyBad.calls.length === 1, String(partlyBad.calls.length));
+  check('each bad row is reported with its line number',
+    partlyBad.skipped.length === 2 && partlyBad.skipped[0]!.line === 3,
+    JSON.stringify(partlyBad.skipped.map((x) => x.line)));
+
+  check('tab-separated files work too',
+    parseCallLog('Number\tDate\tType\n0905123456\t27.11.2026 10:00\tZmeškaný').calls.length === 1);
+
+  check('numbers are masked for display',
+    maskNumber('+421905123456') === '+421905 *** 456', maskNumber('+421905123456'));
+  check('masking keeps enough to recognise a repeat caller',
+    maskNumber('+421905123456') !== maskNumber('+421905123999'));
+}
+
+/**
+ * The report. The counts must be defensible in front of a prospect holding
+ * his own phone, and the euro figure must never be presentable as a measured
+ * one — the `Estimate` contract is what stops that.
+ */
+function testReport() {
+  section('9. The call report');
+
+  const hours = defaultHours();
+  const mk = (iso: string, number: string, type: 'missed' | 'incoming' | 'outgoing' | 'rejected', duration = 0) =>
+    ({ number, raw_number: false, at: new Date(iso), type, duration_s: duration });
+
+  // A caller rung back inside the window is recovered; outside it is not.
+  const recovered = buildCallReport([
+    mk('2026-11-02T19:00:00', '+421999000001', 'missed'),
+    mk('2026-11-03T08:00:00', '+421999000001', 'outgoing', 120),
+  ], { hours });
+  check('a callback next morning counts as recovered',
+    recovered.counted.never_called_back === 0, String(recovered.counted.never_called_back));
+
+  const tooLate = buildCallReport([
+    mk('2026-11-02T19:00:00', '+421999000001', 'missed'),
+    mk('2026-11-05T08:00:00', '+421999000001', 'outgoing', 120),
+  ], { hours });
+  check('a callback three days later does not',
+    tooLate.counted.never_called_back === 1, String(tooLate.counted.never_called_back));
+
+  const gotThrough = buildCallReport([
+    mk('2026-11-02T19:00:00', '+421999000001', 'missed'),
+    mk('2026-11-03T09:00:00', '+421999000001', 'incoming', 90),
+  ], { hours });
+  check('the customer getting through later also counts as recovered',
+    gotThrough.counted.never_called_back === 0);
+
+  const rangOut0s = buildCallReport([
+    mk('2026-11-02T19:00:00', '+421999000001', 'missed'),
+    mk('2026-11-03T09:00:00', '+421999000001', 'incoming', 0),
+  ], { hours });
+  check('an unanswered second attempt is not recovery',
+    rangOut0s.counted.never_called_back === 1);
+
+  check('a rejected call counts as missed',
+    buildCallReport([mk('2026-11-02T10:00:00', '+421999000001', 'rejected')], { hours })
+      .counted.missed_calls === 1);
+
+  const window2 = buildCallReport([
+    mk('2026-11-02T19:00:00', '+421999000001', 'missed'),
+    mk('2026-11-03T08:00:00', '+421999000001', 'outgoing', 60),
+  ], { hours, callback_window_hours: 2 });
+  check('the callback window is configurable',
+    window2.counted.never_called_back === 1, String(window2.counted.never_called_back));
+
+  const excluded = buildCallReport([
+    mk('2026-11-02T10:00:00', '+421999000900', 'missed'),
+    mk('2026-11-02T11:00:00', '+421999000001', 'missed'),
+  ], { hours, exclude: ['+421999000900'] });
+  check('excluded numbers (suppliers, staff) are left out',
+    excluded.counted.missed_calls === 1, String(excluded.counted.missed_calls));
+
+  // The full month.
+  const parsed = parseCallLog(readFileSync(join(process.cwd(), 'fixtures/calllog/slovensky-export.csv'), 'utf8'));
+  const full = buildCallReport(parsed.calls, { hours });
+  check('counts the whole month', full.counted.missed_calls === 99, String(full.counted.missed_calls));
+  check('scenario shares add up to the missed total',
+    full.by_scenario.reduce((sum, s) => sum + s.missed, 0) === full.counted.missed_calls);
+  check('weekday buckets add up too',
+    full.by_weekday.reduce((sum, d) => sum + d.missed, 0) === full.counted.missed_calls);
+  check('never-called-back cannot exceed the number of callers',
+    full.counted.never_called_back <= full.counted.unique_callers);
+  check('the headline leads with the measured numbers',
+    full.headlines[0]!.includes('99') && full.headlines[1]!.includes('nikdy'));
+  check('worst callers are listed, masked, worst first',
+    full.worst_callers.length > 0
+    && full.worst_callers[0]!.number_masked.includes('***')
+    && full.worst_callers[0]!.missed >= full.worst_callers[full.worst_callers.length - 1]!.missed);
+  check('every listed worst caller really was never rung back',
+    full.worst_callers.every((w) => !w.called_back));
+
+  // The one number that is not measured must say so, loudly.
+  const v = full.value_at_risk;
+  check('the euro figure is flagged as an estimate', v.is_estimate === true);
+  check('it is a range, never a single confident number', v.low < v.base && v.base < v.high);
+  check('its confidence is "assumed"', v.confidence === 'assumed');
+  check('it lists what it assumed', v.assumptions.length >= 3);
+  check('it states which part was counted rather than assumed',
+    v.assumptions.some((a) => a.includes('spočítané z výpisu')));
+  check('the job value is overridable',
+    buildCallReport(parsed.calls, { hours, value: { avg_job_value_eur: 400 } }).value_at_risk.base
+      > v.base);
+
+  // Degenerate input must not produce a confident report.
+  const empty = buildCallReport([], { hours });
+  check('an empty log produces zeroes, not a crash',
+    empty.counted.missed_calls === 0 && empty.value_at_risk.base === 0);
+  check('an empty log says why there is nothing', empty.notes.length > 0);
+
+  const missedOnly = buildCallReport([mk('2026-11-02T19:00:00', '+421999000001', 'missed')], { hours });
+  check('a missed-only export is flagged as possibly filtered',
+    missedOnly.notes.some((n) => n.includes('filtrovaný')), missedOnly.notes.join(' / '));
+  check('a short period is flagged',
+    missedOnly.notes.some((n) => n.includes('dní')));
+}
+
 /* ------------------------------------------------------------------ */
 
 async function main() {
@@ -471,6 +651,8 @@ async function main() {
   testGate();
   await testBuild();
   await testPersonalize();
+  testCallLog();
+  testReport();
 
   console.log(`\n${failures === 0 ? 'All checks passed.' : `${failures} check(s) failed.`}`);
   process.exit(failures === 0 ? 0 : 1);
