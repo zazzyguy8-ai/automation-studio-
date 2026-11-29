@@ -3,9 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "description": "Code-generated 3D short-form videos for the reselling channel.",
+  "comment": "No dependencies on purpose: three.js is vendored in src/, and Playwright plus its Chromium are preinstalled in the container. Installing playwright here would shadow that one and it has no browsers.",
   "scripts": {
     "episode": "bash bin/make-episode.sh",
     "daily": "bash bin/daily.sh"
-  },
-  "dependencies": { "playwright": "^1.49.0" }
+  }
 }

@@ -1,0 +1,51 @@
+{
+ "slug": "forty-euro",
+ "title": "€40 to €11,800 in eleven months",
+ "music": false,
+ "cfg": { "productColor": "#23262B", "shopPrice": "€ 500", "ctaText": "LINK IN BIO" },
+ "post": {
+  "caption": "Eleven months ago I had €40. Last month I made €11,800. Nothing clever — I just stopped paying shop prices.",
+  "hashtags": ["reselling","kakobuy","sidehustle","brokeToRich","vinted","reseller","fyp"],
+  "hilite": ["forty","eleven","thousand","thirty","nine","sold","nothing","bio"]
+ },
+ "hud": [
+  { "t": 0.0,  "l": "DAY 1",    "r": "€ 40" },
+  { "t": 8.0,  "l": "DAY 1",    "r": "€ 9" },
+  { "t": 13.4, "l": "DAY 9",    "r": "€ 9" },
+  { "t": 16.8, "l": "DAY 10",   "r": "€ 131" },
+  { "t": 20.4, "l": "MONTH 2",  "r": "€ 640" },
+  { "t": 28.8, "l": "MONTH 4",  "r": "€ 2,310" },
+  { "t": 32.0, "l": "MONTH 6",  "r": "€ 4,200" },
+  { "t": 35.8, "l": "MONTH 11", "r": "€ 11,800" }
+ ],
+ "beats": [
+  { "id":"broke", "dur":4.6, "lines":[
+     "Eleven months ago I had forty euro.",
+     "Last month I made eleven thousand.",
+     "Here is the whole thing." ] },
+  { "id":"phone_search", "dur":3.4, "p":{"brand":"KAKOBUY","face":"neutral"}, "lines":[
+     "Everyone was wearing the same hoodie.",
+     "So I found where it is actually made." ] },
+  { "id":"phone_price", "dur":5.4, "capY":0.155,
+    "p":{"name":"Heavy Hoodie","price":"€ 31","color":"#23262B","brand":"KAKOBUY","cta":"ORDER  × 2"},
+    "lines":[ "Thirty one euro.", "The shop wanted five hundred.", "I spent half of everything I had." ] },
+  { "id":"delivery", "dur":3.4, "lines":[ "Nine days later it was at my door." ] },
+  { "id":"phone_listing", "dur":3.6, "capY":0.155,
+    "p":{"name":"Heavy Hoodie","price":"€ 122","color":"#23262B","brand":"VINTED"},
+    "lines":[ "Sold one the same evening." ] },
+  { "id":"warehouse", "dur":4.2, "lines":[
+     "So I stopped buying two at a time.",
+     "Ten pieces, sitting in the warehouse, costing nothing." ] },
+  { "id":"unbox_sell", "dur":4.2, "p":{"items":4,"sold":3}, "lines":[
+     "One box. One shipping fee.",
+     "Nine of them gone in a week." ] },
+  { "id":"phone_listing", "dur":3.2, "capY":0.155,
+    "p":{"name":"Heavy Hoodie","price":"€ 134","color":"#23262B","brand":"VINTED"},
+    "lines":[ "Then it stopped being pocket money." ] },
+  { "id":"cash_rain", "dur":3.8, "lines":[
+     "By month six I was not checking prices.",
+     "I was checking stock." ] },
+  { "id":"profit", "dur":3.2, "lines":[ "Eleven months. Eleven thousand eight hundred." ] },
+  { "id":"cta", "dur":3.4, "lines":[ "Same link I started with. It is in my bio." ] }
+ ]
+}

@@ -4,7 +4,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 apt-get update -qq && apt-get install -y -qq fonts-montserrat >/dev/null
 pip install -q piper-tts
-npm install --silent --no-audit --no-fund
 mkdir -p voices
 if [ ! -f voices/en-us-ryan-high.onnx ]; then
   curl -sL -o /tmp/voice.tar.gz \

@@ -17,6 +17,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,Montserrat ExtraBold,70,&H00FFFFFF,&H00FFFFFF,&H00141414,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,5,24,24,0,1
 Style: Hit,Montserrat ExtraBold,76,&H003BE0FF,&H003BE0FF,&H00141414,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,5,24,24,0,1
+Style: Hud,Montserrat ExtraBold,38,&H00FFFFFF,&H00FFFFFF,&H00141414,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -37,3 +38,33 @@ for l in plan["lines"]:
         t+=d
 (EP/"captions.ass").write_text(head+"\n".join(out)+"\n")
 print(f"captions: {len(out)} events")
+
+# ---------------------------------------------------------------- HUD
+# A story can carry a running counter: [{"t":0,"l":"DAY 1","r":"€ 40"}, ...]
+# Each entry shows from its t until the next one. Drawn into the same .ass
+# file, so changing the numbers never costs a re-render.
+from PIL import ImageFont
+FONT_PATH = "/usr/share/fonts/opentype/montserrat/Montserrat-ExtraBold.otf"
+hud = plan.get("hud") or []
+if hud:
+    f = ImageFont.truetype(FONT_PATH, 38)
+    def width(t): b=f.getbbox(t); return b[2]-b[0]
+    ev=[]
+    TOP, Hh, PAD = 64, 62, 26
+    for i,h in enumerate(hud):
+        t0=h["t"]; t1=hud[i+1]["t"] if i+1<len(hud) else plan["total"]
+        for side in ("l","r"):
+            txt=h.get(side)
+            if not txt: continue
+            w=width(txt)+PAD*2
+            x0 = 36 if side=="l" else W-36-w
+            cx = x0+w/2
+            ev.append(f"Dialogue: 0,{ts(t0)},{ts(t1)},Cap,,0,0,0,,"
+                      rf"{{\an7\pos(0,0)\c&H1A1A1A&\alpha&H44&\bord0\shad0\p1}}"
+                      f"m {x0:.0f} {TOP} l {x0+w:.0f} {TOP} {x0+w:.0f} {TOP+Hh} {x0:.0f} {TOP+Hh}"
+                      r"{\p0}")
+            ev.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},Hud,,0,0,0,,"
+                      rf"{{\an5\pos({cx:.0f},{TOP+Hh/2:.0f})}}{txt}")
+    with open(EP/"captions.ass","a") as fh:
+        fh.write("\n".join(ev)+"\n")
+    print(f"hud: {len(ev)} events")

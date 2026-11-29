@@ -130,4 +130,30 @@ export function ctaSet(cfg){
   return g;
 }
 
-export const SETS = { shop:shopSet, street:streetSet, wh:warehouseSet, door:doorSet, cta:ctaSet };
+
+/* ------------------------------------------------------------ bedroom */
+/* The "before" room: bare, cheap, nothing on the walls. */
+export function roomSet(){
+  const g=new THREE.Group();
+  const floor=K.plainBox(26,0.4,20,'#B99A74'); floor.position.y=-0.2; g.add(floor);
+  const back=K.plainBox(26,14,0.6,'#E3DED3'); back.position.set(0,7,-6); g.add(back);
+  const side=K.plainBox(0.6,14,20,'#D6D0C4'); side.position.set(-8,7,0); g.add(side);
+  const win=K.box(2.8,2.6,0.3,'#7FC7F5',0.06); win.position.set(2.0,3.7,-5.7); g.add(win);
+  const wf1=K.plainBox(0.1,2.6,0.34,'#FFFFFF'); wf1.position.set(2.0,3.7,-5.64); g.add(wf1);
+  const wf2=K.plainBox(2.8,0.1,0.34,'#FFFFFF'); wf2.position.set(2.0,3.7,-5.64); g.add(wf2);
+  const sill=K.box(3.2,0.18,0.5,'#FFFFFF',0.05); sill.position.set(2.0,2.3,-5.55); g.add(sill);
+  const bed=K.box(3.4,0.44,2.2,'#E8E2D6',0.1); bed.position.set(-3.6,0.22,-3.8); g.add(bed);
+  const pill=K.box(1.2,0.36,0.8,'#FFFFFF',0.15); pill.position.set(-4.5,0.62,-4.4); g.add(pill);
+  const crate=K.box(0.9,0.9,0.9,'#C3B093',0.07); crate.position.set(-1.4,0.45,-4.9); g.add(crate);
+  const lamp=K.box(0.34,0.34,0.34,'#F4A62A',0.1); lamp.position.set(-1.4,1.07,-4.9); g.add(lamp);
+  const hero=makeCharacter(HERO); g.add(hero);
+  // the empty wallet
+  const wallet=K.box(1.0,0.7,0.16,'#6B4A2E',0.07); wallet.visible=false; g.add(wallet);
+  const notes=[];
+  for(let i=0;i<28;i++){ const n=K.plainBox(0.7,0.36,0.03,'#5FBF6B'); n.visible=false; g.add(n); notes.push(n); }
+  g.userData={hero,wallet,notes};
+  return g;
+}
+
+export const SETS = { shop:shopSet, street:streetSet, wh:warehouseSet,
+                     door:doorSet, cta:ctaSet, room:roomSet };

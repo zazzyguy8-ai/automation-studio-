@@ -18,6 +18,32 @@ const holdPhone = ch => ch.userData.pose({armL:-1.5,armR:-1.3,armLz:0.42,armRz:-
    lt = seconds inside the beat, D = the set's userData, p = the beat's params. */
 export const BEATS = {
 
+  /* ---- the "before" room ---- */
+  broke: { set:'room', dur:3.6, update(lt,dur,cam,D,p){
+    const hero=D.hero; hero.position.set(-0.7,0,-1.4); hero.rotation.y=0.22;
+    idle(hero,lt*0.6); hero.userData.setFace(p.face||'tired');
+    hero.userData.pose({armL:-1.1,armR:-0.1,armLz:0.34,armRz:-0.16});
+    D.wallet.visible=true; D.wallet.position.set(-0.52,1.72,0.46); D.wallet.rotation.set(0.5,0.2,-0.15);
+    D.notes.forEach(n=>n.visible=false);
+    K.aimLerp(cam, K.CAM([-0.4,2.5,-2.4],11.0,9,8), K.CAM([-0.6,2.6,-2.2],8.8,5,7), lt/dur);
+  }},
+
+  /* money rains into the same room — the "after" of the arc */
+  cash_rain: { set:'room', dur:3.6, update(lt,dur,cam,D,p){
+    const hero=D.hero; hero.position.set(-0.6,0,-1.4); hero.rotation.y=0.1;
+    idle(hero,lt); hero.userData.setFace(p.face||'money');
+    hero.userData.pose({armL:-0.15,armR:-0.15,armLz:-2.3,armRz:2.3});
+    D.wallet.visible=false;
+    D.notes.forEach((n,i)=>{
+      n.visible=true;
+      const ph=i*0.73, sp=1.5+((i*7)%5)*0.35;
+      const y=6.6-((lt*sp+ph*3)%9);
+      n.position.set(-4.2+((i*1.37)%7.4), y, -3.0+((i*0.91)%3.8));
+      n.rotation.set(lt*2+ph, lt*1.6+ph, lt*0.9);
+    });
+    K.aimLerp(cam, K.CAM([-0.4,2.8,-2.2],10.4,8,8), K.CAM([-0.5,2.9,-2.1],9.0,3,7), lt/dur);
+  }},
+
   /* ---- shop ---- */
   shop_browse: { set:'shop', dur:5.6, update(lt,dur,cam,D,p){
     const hero=D.hero, k=Math.min(1,lt/(dur*0.58));

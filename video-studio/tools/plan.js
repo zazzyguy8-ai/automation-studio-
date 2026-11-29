@@ -28,6 +28,7 @@ for (const b of story.beats){
   t = t1;
 }
 const plan = { slug: story.slug, title: story.title, total:+t.toFixed(3),
+               music: story.music === true, hud: story.hud || [],
                cfg: story.cfg || {}, beats, lines,
                post: story.post || {} };
 fs.mkdirSync(path.dirname(outPath), { recursive:true });
