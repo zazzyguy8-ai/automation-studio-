@@ -60,4 +60,4 @@ bash bin/make-episode.sh stories/my-episode.json
 ```
 
 Output lands in `out/my-episode/`: the `.mp4`, `post.txt` (the caption
-with the affiliate link from `$KAKOBUY_LINK`), and `plan.json`.
+with the affiliate link), and `plan.json`.

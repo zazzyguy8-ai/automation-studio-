@@ -16,7 +16,7 @@ Output per episode, in `out/<slug>/`:
 | file | what it is |
 |---|---|
 | `<slug>.mp4` | 720×1280, 30 fps, H.264 + AAC, loudness-normalised to −14 LUFS |
-| `post.txt` | the caption, the affiliate link from `$KAKOBUY_LINK`, hashtags |
+| `post.txt` | the caption, the affiliate link from `channel.json` (or `$KAKOBUY_LINK`), hashtags |
 | `plan.json` | the resolved timeline — beat windows, line timings |
 
 ## How it fits together
