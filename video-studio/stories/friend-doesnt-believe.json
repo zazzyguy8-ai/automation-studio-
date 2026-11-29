@@ -1,0 +1,31 @@
+{
+ "slug": "friend-doesnt-believe",
+ "title": "My friend said it was fake",
+ "cfg": { "productColor": "#E8529B", "shopPrice": "€ 540", "ctaText": "LINK IN BIO" },
+ "post": {
+  "caption": "He said it was fake. Then he saw the QC photos. Guess who ordered two the same night.",
+  "hashtags": ["reselling","kakobuy","qcphotos","haul","sidehustle","fyp"],
+  "hilite": ["fake","540","29","two","bio","zero"]
+ },
+ "beats": [
+  { "id":"friend_doubt", "p":{"heroFace":"smug","friendFace":"angry"}, "lines":[
+     "My friend looked at my hoodie and laughed.",
+     "He said it was fake.",
+     "So I showed him my phone." ] },
+  { "id":"phone_price", "capY":0.155,
+    "p":{"name":"Boxy Hoodie","price":"€ 29","color":"#E8529B","brand":"KAKOBUY","cta":"ORDER"},
+    "lines":[ "Same factory as the shop.", "Twenty nine euro.", "He stopped laughing." ] },
+  { "id":"warehouse", "lines":[
+     "The agent buys it, photographs it, and stores it for free,",
+     "and I only pay shipping when I am ready." ] },
+  { "id":"delivery", "lines":[
+     "Ten days later,",
+     "the box was at my door." ] },
+  { "id":"unbox_sell", "p":{"items":2,"sold":1}, "lines":[
+     "He held it for about four seconds." ] },
+  { "id":"phone_listing", "capY":0.155,
+    "p":{"name":"Boxy Hoodie","price":"€ 29","color":"#E8529B","brand":"KAKOBUY"},
+    "lines":[ "Then he ordered two.", "The same night." ] },
+  { "id":"cta", "lines":[ "Link in bio. Tell your friend." ] }
+ ]
+}

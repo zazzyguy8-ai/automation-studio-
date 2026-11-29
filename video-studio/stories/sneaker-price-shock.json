@@ -1,0 +1,29 @@
+{
+ "slug": "sneaker-price-shock",
+ "title": "I checked the real price",
+ "cfg": { "productColor": "#F4A62A", "shopPrice": "€ 1 290", "ctaText": "LINK IN BIO" },
+ "post": {
+  "caption": "€1290 on the shelf. €47 from the factory that makes them. I am not paying for the logo anymore.",
+  "hashtags": ["reselling","kakobuy","sneakers","haul","sidehustle","fyp"],
+  "hilite": ["1","290","47","bio","twice"]
+ },
+ "beats": [
+  { "id":"shop_browse", "lines":[
+     "I was not even shopping.",
+     "I just wanted to look at it." ] },
+  { "id":"price_shock", "lines":[
+     "One thousand two hundred and ninety.",
+     "For something a factory makes in an hour." ] },
+  { "id":"walk_away", "lines":[ "I walked out and took a photo of the tag." ] },
+  { "id":"phone_search", "p":{"brand":"KAKOBUY"}, "lines":[
+     "Pasted it into Kakobuy on the way home." ] },
+  { "id":"phone_price", "capY":0.155,
+    "p":{"name":"Chunky Trainer","price":"€ 47","color":"#F4A62A","brand":"KAKOBUY","cta":"ORDER  × 2"},
+    "lines":[ "Forty seven euro.", "Same factory, same box.", "I ordered two pairs." ] },
+  { "id":"delivery", "lines":[
+     "Eleven days later they were on my step." ] },
+  { "id":"unbox_sell", "p":{"items":2,"sold":1}, "lines":[
+     "One pair for me, one pair paid for both." ] },
+  { "id":"cta", "lines":[ "Link in bio. Check your own tag." ] }
+ ]
+}

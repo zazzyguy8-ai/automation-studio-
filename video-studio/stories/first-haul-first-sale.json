@@ -1,0 +1,32 @@
+{
+ "slug": "first-haul-first-sale",
+ "title": "My first haul and my first sale",
+ "cfg": { "productColor": "#2BA84A", "shopPrice": "€ 410", "ctaText": "LINK IN BIO" },
+ "post": {
+  "caption": "First haul: 6 pieces, €180 all in. First weekend: €390 back. The maths is the whole hobby.",
+  "hashtags": ["reselling","kakobuy","firsthaul","vinted","sidehustle","fyp"],
+  "hilite": ["180","390","six","zero","bio","sold"]
+ },
+ "beats": [
+  { "id":"phone_search", "p":{"brand":"KAKOBUY","face":"neutral"}, "lines":[
+     "My first haul took me one evening.",
+     "Six pieces, all from one link." ] },
+  { "id":"phone_price", "capY":0.155,
+    "p":{"name":"Cargo Set","price":"€ 180","color":"#2BA84A","brand":"KAKOBUY","cta":"ORDER  × 6"},
+    "lines":[ "One hundred and eighty euro.", "For all six.", "Shipping came later." ] },
+  { "id":"warehouse", "lines":[
+     "They sat in the warehouse for nine days while I waited for a cheaper line,",
+     "which costs exactly nothing." ] },
+  { "id":"delivery", "lines":[
+     "Then one box for everything.",
+     "One shipping fee, not six." ] },
+  { "id":"unbox_sell", "p":{"items":4,"sold":3}, "lines":[
+     "I kept one.",
+     "The rest went straight to photos." ] },
+  { "id":"phone_listing", "capY":0.155,
+    "p":{"name":"Cargo Set","price":"€ 390","color":"#2BA84A","brand":"VINTED"},
+    "lines":[ "Three hundred and ninety back,", "in one weekend." ] },
+  { "id":"profit", "lines":[ "That is the whole business." ] },
+  { "id":"cta", "lines":[ "Link in bio if you want the same start." ] }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "kakobuy-video-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Code-generated 3D short-form videos for the reselling channel.",
+  "scripts": {
+    "episode": "bash bin/make-episode.sh",
+    "daily": "bash bin/daily.sh"
+  },
+  "dependencies": { "playwright": "^1.49.0" }
+}

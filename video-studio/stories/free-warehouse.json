@@ -1,0 +1,27 @@
+{
+ "slug": "free-warehouse",
+ "title": "The part nobody explains",
+ "cfg": { "productColor": "#9B51E0", "shopPrice": "€ 320", "ctaText": "LINK IN BIO" },
+ "post": {
+  "caption": "The warehouse is the part nobody explains. Buy today, ship in a month, one box, one fee.",
+  "hashtags": ["reselling","kakobuy","shipping","howto","sidehustle","fyp"],
+  "hilite": ["free","one","zero","bio","nothing"]
+ },
+ "beats": [
+  { "id":"phone_search", "p":{"brand":"KAKOBUY","face":"neutral"}, "lines":[
+     "Everyone asks me the same thing.",
+     "What happens after you order." ] },
+  { "id":"warehouse", "lines":[
+     "The agent buys it for you and it goes into their warehouse,",
+     "where it sits for free while you keep adding to the pile." ] },
+  { "id":"phone_price", "capY":0.155,
+    "p":{"name":"Your warehouse","price":"12 items","color":"#9B51E0","brand":"KAKOBUY","cta":"SHIP IT"},
+    "lines":[ "Twelve things in there right now.", "I pay shipping once, when I say so." ] },
+  { "id":"delivery", "lines":[
+     "Then it all comes in one box.",
+     "One fee instead of twelve." ] },
+  { "id":"unbox_sell", "p":{"items":4,"sold":2}, "lines":[
+     "That is the trick that makes the maths work." ] },
+  { "id":"cta", "lines":[ "Link in bio. Start your pile." ] }
+ ]
+}

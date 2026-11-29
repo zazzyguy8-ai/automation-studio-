@@ -1,0 +1,38 @@
+{
+ "slug": "price-shock-hoodie",
+ "title": "The €890 hoodie",
+ "cfg": { "productColor": "#2E6BE6", "shopPrice": "€ 890", "ctaText": "LINK IN BIO" },
+ "post": {
+  "caption": "€890 in the shop. €32 from the same factory. I bought three and the hoodie paid for itself twice.",
+  "hashtags": ["reselling","kakobuy","reseller","haul","vinted","sidehustle","fyp"],
+  "hilite": ["890","32","three","twice","bio","sold","gone"]
+ },
+ "beats": [
+  { "id":"shop_browse", "lines":[
+     "So I'm in the mall, and I see it. The hoodie.",
+     "Perfect fit. Perfect colour." ] },
+  { "id":"price_shock", "lines":[
+     "Then I look at the price tag.",
+     "Eight hundred and ninety euro.",
+     "For a piece of cotton." ] },
+  { "id":"walk_away", "lines":[ "So I put it back. Politely." ] },
+  { "id":"phone_search", "p":{"brand":"KAKOBUY"}, "lines":[
+     "Outside, I open Kakobuy,",
+     "and paste the link." ] },
+  { "id":"phone_price", "capY":0.155,
+    "p":{"name":"Heavy Hoodie","price":"€ 32","color":"#2E6BE6","brand":"KAKOBUY","cta":"ORDER  × 3"},
+    "lines":[ "Same hoodie.", "Same factory.", "Thirty two euro.", "So I order three." ] },
+  { "id":"warehouse", "lines":[
+     "They land in the warehouse, Q C photos straight to my phone,",
+     "I check every stitch, and ship it." ] },
+  { "id":"delivery", "lines":[
+     "Two weeks later,",
+     "the box is at my door.",
+     "That is the whole trick." ] },
+  { "id":"unbox_sell", "p":{"items":3,"sold":2}, "lines":[
+     "One for me.",
+     "Two on Vinted. Gone in a day." ] },
+  { "id":"profit", "lines":[ "The hoodie paid for itself. Twice." ] },
+  { "id":"cta", "lines":[ "Link in bio. I have more to order." ] }
+ ]
+}

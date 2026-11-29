@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="720" height="1280"></canvas>
+<script type="module">
+import * as THREE from './three.module.js';
+import { makeRenderer, makeScene } from './stage.js';
+import { buildStory } from './story.js';
+const W=720,H=1280;
+const planUrl = new URLSearchParams(location.search).get('plan');
+const plan = await (await fetch(planUrl)).json();
+const r=makeRenderer(document.getElementById('c'),W,H);
+const s=makeScene('#5BB8F5');
+const cam=new THREE.PerspectiveCamera(40,W/H,0.1,300);
+const st=buildStory(s,plan);
+window.TOTAL=st.TOTAL;
+window.renderFrame=(t)=>{ st.update(t,cam); r.render(s,cam); };
+window.renderFrame(0);
+window.__ready=true;
+</script></body></html>
