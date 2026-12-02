@@ -13,6 +13,7 @@ local Remotes = require(Shared:WaitForChild("Remotes"))
 
 local Arena = require(script.Parent:WaitForChild("Arena"))
 local CourseService = require(script.Parent:WaitForChild("CourseService"))
+local Effects = require(script.Parent:WaitForChild("Effects"))
 
 local ID = Pieces.ID
 local COLORS = {
@@ -395,13 +396,18 @@ local function runBeatPhase(): boolean
 			finishes[p.UserId] = os.clock() - beatStart
 			Remotes.Finished:FireClient(p, { time = finishes[p.UserId] })
 			toast(recs[p.UserId] and recs[p.UserId].name .. " finished!" or "Finished!")
+			if finishCell then
+				Effects.confetti(Config.cellToWorld(finishCell.row, finishCell.col) + Vector3.new(0, 3, 0), 40)
+			end
 			teleport(p, Arena.lobbyCFrame())
 		end,
 		onCollect = function(p)
 			collected[p.UserId] = (collected[p.UserId] or 0) + 1
 			Remotes.Collected:FireClient(p, { count = collected[p.UserId] })
 		end,
-		onDeath = function(_) end,
+		onDeath = function(p)
+			Remotes.Died:FireClient(p, {})
+		end,
 	})
 	countdown(Config.BEAT_TIME, function()
 		-- end early if every beater has finished
@@ -466,6 +472,9 @@ local function mainLoop()
 		end
 		table.sort(standings, function(a, b) return a.pts > b.pts end)
 		Remotes.GameOver:FireAllClients({ standings = standings })
+		local lob = Arena.lobbyCFrame()
+		Effects.celebrate(lob.Position + Vector3.new(0, 6, 0), 30)
+		task.delay(1.6, function() Effects.celebrate(lob.Position + Vector3.new(0, 6, 0), 30) end)
 		countdown(Config.RESULTS_TIME)
 		setPhase("lobby")
 	end

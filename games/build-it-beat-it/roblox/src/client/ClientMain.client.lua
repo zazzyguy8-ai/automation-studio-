@@ -15,11 +15,43 @@ local Remotes = require(Shared:WaitForChild("Remotes"))
 local me = Players.LocalPlayer
 local playerGui = me:WaitForChild("PlayerGui")
 
+local SoundService = game:GetService("SoundService")
+local Debris = game:GetService("Debris")
+
 local CELL = Config.CELL
 local boardW = Config.COLS * CELL
 local boardH = Config.ROWS * CELL
 local centerX = Config.ORIGIN.X + boardW / 2
 local centerY = Config.ORIGIN.Y - boardH / 2
+
+-- ---------- audio ----------
+-- Each game cue is an asset id in Config.SOUNDS; a 0 / bad id just stays silent.
+local sfxFolder = Instance.new("Folder")
+sfxFolder.Name = "BIBSfx"
+sfxFolder.Parent = SoundService
+
+local function playSfx(key: string)
+	local id = Config.SOUNDS[key]
+	if not id or id == 0 then return end
+	local s = Instance.new("Sound")
+	s.SoundId = "rbxassetid://" .. tostring(id)
+	s.Volume = Config.SOUND_VOLUME or 0.5
+	s.Parent = sfxFolder
+	s:Play()
+	s.Ended:Connect(function() s:Destroy() end)
+	Debris:AddItem(s, 6)
+end
+
+-- optional looped background music
+if Config.MUSIC_ID and Config.MUSIC_ID > 0 then
+	local music = Instance.new("Sound")
+	music.Name = "BIBMusic"
+	music.SoundId = "rbxassetid://" .. tostring(Config.MUSIC_ID)
+	music.Looped = true
+	music.Volume = (Config.SOUND_VOLUME or 0.5) * 0.4
+	music.Parent = sfxFolder
+	music:Play()
+end
 
 -- ---------- state ----------
 local state = {
@@ -242,6 +274,7 @@ for s = 1, 5 do
 		if votedThisRound then return end
 		votedThisRound = true
 		Remotes.Vote:FireServer({ stars = s })
+		playSfx("vote")
 		for i, btn in rateRow:GetChildren() do
 			if btn:IsA("TextButton") then
 				btn.TextColor3 = (tonumber(btn.LayoutOrder) or 0) <= s and COL.warn or Color3.fromRGB(51, 64, 95)
@@ -387,6 +420,7 @@ end)
 
 submitBtn.MouseButton1Click:Connect(function()
 	Remotes.SubmitCourse:FireServer({ allowImpossible = submitBtn:GetAttribute("force") == true })
+	playSfx("submit")
 end)
 clearBtn.MouseButton1Click:Connect(function() Remotes.ClearBuild:FireServer() end)
 startBtn.MouseButton1Click:Connect(function() Remotes.RequestStart:FireServer() end)
@@ -461,6 +495,33 @@ local idColor: { [number]: Color3 } = {}
 local function colorFor(userId: number): Color3
 	return idColor[userId] or COL.accent
 end
+-- a colour-coded motion trail behind the character's root
+local function attachTrail(char: Model, color: Color3)
+	local root = char:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not root then return end
+	if root:FindFirstChild("BIBtrailA") then return end
+	local a0 = Instance.new("Attachment")
+	a0.Name = "BIBtrailA"
+	a0.Position = Vector3.new(0, 1.2, 0)
+	a0.Parent = root
+	local a1 = Instance.new("Attachment")
+	a1.Name = "BIBtrailB"
+	a1.Position = Vector3.new(0, -1.4, 0)
+	a1.Parent = root
+	local trail = Instance.new("Trail")
+	trail.Attachment0 = a0
+	trail.Attachment1 = a1
+	trail.Lifetime = 0.35
+	trail.MinLength = 0.1
+	trail.LightEmission = 0.5
+	trail.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.2),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	trail.Color = ColorSequence.new(color)
+	trail.Parent = root
+end
+
 local function attachNametag(plr: Player)
 	local function onChar(char: Model)
 		local head = char:WaitForChild("Head", 5)
@@ -473,6 +534,16 @@ local function attachNametag(plr: Player)
 		new("TextLabel", { Parent = bb, BackgroundTransparency = 1, Font = FONT, Text = plr.Name,
 			TextColor3 = colorFor(plr.UserId), TextSize = 14, Size = UDim2.new(1, 0, 1, 0),
 			TextStrokeTransparency = 0.4 })
+		attachTrail(char, colorFor(plr.UserId))
+		-- jump sound for the local player only
+		if plr == me then
+			local hum = char:FindFirstChildOfClass("Humanoid") or char:WaitForChild("Humanoid", 5)
+			if hum and hum:IsA("Humanoid") then
+				hum.Jumping:Connect(function(active)
+					if active then playSfx("jump") end
+				end)
+			end
+		end
 	end
 	if plr.Character then onChar(plr.Character) end
 	plr.CharacterAdded:Connect(onChar)
@@ -482,6 +553,7 @@ Players.PlayerAdded:Connect(attachNametag)
 
 -- ---------- remote wiring ----------
 Remotes.Phase.OnClientEvent:Connect(function(data)
+	local oldPhase = state.phase
 	state.phase = data.phase
 	state.round = data.round
 	state.maxRounds = data.maxRounds
@@ -490,6 +562,15 @@ Remotes.Phase.OnClientEvent:Connect(function(data)
 	state.hostUserId = data.hostUserId
 	state.budget = data.budget or state.budget
 	applyPhase()
+	if data.phase ~= oldPhase then
+		if data.phase == "build" and isBuilder() then
+			playSfx("build")
+		elseif data.phase == "beat" then
+			playSfx("beat")
+		elseif data.phase == "results" then
+			playSfx("round")
+		end
+	end
 end)
 Remotes.Timer.OnClientEvent:Connect(function(data)
 	state.timeLeft = data.timeLeft
@@ -507,6 +588,9 @@ Remotes.CellChanged.OnClientEvent:Connect(function(data)
 	if data.used ~= nil then
 		state.used = data.used
 		budgetLabel.Text = state.used .. "/" .. state.budget
+	end
+	if data.pieceId ~= nil then
+		playSfx((data.pieceId == 0) and "erase" or "place")
 	end
 end)
 Remotes.BuildReset.OnClientEvent:Connect(function()
@@ -552,11 +636,19 @@ Remotes.GameOver.OnClientEvent:Connect(function(data)
 		board ..= string.format("%d.  %s   —   %d\n", i, p.name, p.pts)
 	end
 	overBoard.Text = board
+	playSfx("win")
 end)
 Remotes.Toast.OnClientEvent:Connect(function(data) showToast(data.msg) end)
-Remotes.Collected.OnClientEvent:Connect(function(data) showToast("⭐ " .. data.count) end)
+Remotes.Collected.OnClientEvent:Connect(function(data)
+	showToast("⭐ " .. data.count)
+	playSfx("collect")
+end)
 Remotes.Finished.OnClientEvent:Connect(function(data)
 	showToast(string.format("Finished in %.1fs!", data.time))
+	playSfx("finish")
+end)
+Remotes.Died.OnClientEvent:Connect(function()
+	playSfx("death")
 end)
 
 -- keep the scriptable camera pinned every frame (defends against resets on respawn)

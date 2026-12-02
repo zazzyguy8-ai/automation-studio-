@@ -16,6 +16,8 @@ local ID = Pieces.ID
 local CELL = Config.CELL
 local COLS = Config.COLS
 
+local SPARKLE = "rbxasset://textures/particles/sparkles_main.dds"
+
 local CourseService = {}
 
 local cellParts: { [number]: BasePart } = {}  -- key -> part
@@ -40,6 +42,122 @@ local function idAt(row: number, col: number): number
 	local r = activeGrid and activeGrid[row]
 	if not r then return 0 end
 	return r[col] or 0
+end
+
+-- ---------- juice: lights + ambient particles on a piece ----------
+local function light(parent: BasePart, color: Color3, brightness: number, range: number)
+	local l = Instance.new("PointLight")
+	l.Color = color
+	l.Brightness = brightness
+	l.Range = range
+	l.Parent = parent
+end
+
+local function emitter(parent: BasePart, props: { [string]: any })
+	local e = Instance.new("ParticleEmitter")
+	e.Texture = SPARKLE
+	for k, v in props do
+		(e :: any)[k] = v
+	end
+	e.Parent = parent
+end
+
+-- Give each special piece some visible life so the arena reads as a real game.
+local function decorate(p: BasePart, def: any, id: number)
+	if def.bounce then
+		light(p, Color3.fromRGB(76, 217, 138), 1.6, CELL * 1.4)
+		emitter(p, {
+			Color = ColorSequence.new(Color3.fromRGB(120, 255, 180)),
+			Lifetime = NumberRange.new(0.5, 0.9),
+			Rate = 10,
+			Speed = NumberRange.new(5, 9),
+			SpreadAngle = Vector2.new(18, 18),
+			Acceleration = Vector3.new(0, 10, 0),
+			Size = NumberSequence.new(0.5, 0),
+			Transparency = NumberSequence.new(0.2, 1),
+			EmissionDirection = Enum.NormalId.Top,
+		})
+	elseif def.fan then
+		light(p, Color3.fromRGB(120, 200, 255), 1.2, CELL * 1.6)
+		emitter(p, {
+			Color = ColorSequence.new(Color3.fromRGB(200, 230, 255)),
+			Lifetime = NumberRange.new(0.6, 1.0),
+			Rate = 26,
+			Speed = NumberRange.new(16, 24),
+			SpreadAngle = Vector2.new(10, 10),
+			Acceleration = Vector3.new(0, 20, 0),
+			Size = NumberSequence.new(0.7, 0.1),
+			Transparency = NumberSequence.new(0.3, 1),
+			EmissionDirection = Enum.NormalId.Top,
+		})
+	elseif def.boost then
+		light(p, Color3.fromRGB(255, 207, 92), 1.6, CELL * 1.3)
+		emitter(p, {
+			Color = ColorSequence.new(Color3.fromRGB(255, 225, 140)),
+			Lifetime = NumberRange.new(0.4, 0.7),
+			Rate = 14,
+			Speed = NumberRange.new(10, 16),
+			SpreadAngle = Vector2.new(12, 12),
+			Size = NumberSequence.new(0.5, 0),
+			Transparency = NumberSequence.new(0.2, 1),
+			EmissionDirection = Enum.NormalId.Right,
+		})
+	elseif def.collect then
+		light(p, Color3.fromRGB(255, 221, 102), 2, CELL * 1.5)
+		emitter(p, {
+			Color = ColorSequence.new(Color3.fromRGB(255, 240, 170)),
+			Lifetime = NumberRange.new(0.6, 1.1),
+			Rate = 12,
+			Speed = NumberRange.new(1, 3),
+			SpreadAngle = Vector2.new(180, 180),
+			Size = NumberSequence.new(0.6, 0),
+			Transparency = NumberSequence.new(0.1, 1),
+			LightEmission = 1,
+		})
+	elseif def.saw then
+		-- spinning blade: a tight cold-metal spark ring, no glow
+		emitter(p, {
+			Color = ColorSequence.new(Color3.fromRGB(220, 230, 255)),
+			Lifetime = NumberRange.new(0.2, 0.4),
+			Rate = 18,
+			Speed = NumberRange.new(6, 12),
+			SpreadAngle = Vector2.new(160, 160),
+			Size = NumberSequence.new(0.35, 0),
+			Transparency = NumberSequence.new(0.2, 1),
+			LightEmission = 0.7,
+		})
+	elseif def.kill then
+		-- lava/spike glow + rising embers
+		light(p, Color3.fromRGB(255, 96, 60), 1.4, CELL * 1.3)
+		emitter(p, {
+			Color = ColorSequence.new(Color3.fromRGB(255, 140, 70)),
+			Lifetime = NumberRange.new(0.6, 1.2),
+			Rate = 10,
+			Speed = NumberRange.new(3, 7),
+			SpreadAngle = Vector2.new(25, 25),
+			Acceleration = Vector3.new(0, 8, 0),
+			Size = NumberSequence.new(0.5, 0),
+			Transparency = NumberSequence.new(0.3, 1),
+			EmissionDirection = Enum.NormalId.Top,
+		})
+	elseif id == ID.FINISH then
+		light(p, Color3.fromRGB(255, 255, 255), 2, CELL * 1.8)
+		emitter(p, {
+			Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.fromRGB(120, 255, 200)),
+				ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255)),
+			}),
+			Lifetime = NumberRange.new(0.8, 1.4),
+			Rate = 16,
+			Speed = NumberRange.new(2, 5),
+			SpreadAngle = Vector2.new(180, 180),
+			Size = NumberSequence.new(0.7, 0),
+			Transparency = NumberSequence.new(0.1, 1),
+			LightEmission = 0.8,
+		})
+	elseif id == ID.START then
+		light(p, Color3.fromRGB(120, 200, 255), 1.2, CELL * 1.4)
+	end
 end
 
 -- ---------- spawning (used live during the build phase) ----------
@@ -90,6 +208,8 @@ local function makeCellPart(row: number, col: number, id: number): BasePart?
 	if def.marker then
 		p.Transparency = 0.25
 	end
+
+	decorate(p, def, id)
 
 	local arena = workspace:FindFirstChild("Arena")
 	p.Parent = arena or workspace

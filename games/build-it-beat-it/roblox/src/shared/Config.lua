@@ -39,6 +39,40 @@ Config.MOVER_TIME = 2.2         -- seconds for one leg of a mover's trip
 Config.CRUMBLE_DELAY = 0.45     -- seconds after a step before a crumble block falls
 Config.CRUMBLE_RESPAWN = 3.5    -- seconds before it comes back
 
+-- Confetti colours (used by server Effects bursts on finish / win — no asset needed)
+Config.CONFETTI = {
+	Color3.fromRGB(54, 224, 200),
+	Color3.fromRGB(255, 92, 138),
+	Color3.fromRGB(255, 207, 92),
+	Color3.fromRGB(124, 92, 255),
+	Color3.fromRGB(76, 217, 138),
+	Color3.fromRGB(255, 255, 255),
+}
+
+-- Audio. These are asset ids played through the client's Sfx system.
+-- IMPORTANT: a bad / forbidden id just stays SILENT (never errors), and Roblox
+-- audio privacy means an uploaded sound only plays if your experience may use it.
+-- Set an id to 0 to disable that cue, or swap in your own from the Creator Store
+-- (see the README "Sound" section — it's a 60-second job). Roblox already plays
+-- built-in footstep/jump/landing sounds on every character, so movement has audio
+-- out of the box; these are the extra game cues.
+Config.SOUND_VOLUME = 0.5
+Config.MUSIC_ID = 0             -- looped lobby/background music; 0 = off
+Config.SOUNDS = {
+	place   = 0,   -- a piece is placed on the grid
+	erase   = 0,   -- a piece is removed
+	jump    = 0,   -- local player jumps (Roblox also plays its built-in jump sound)
+	build   = 0,   -- "your turn to build" sting
+	submit  = 0,   -- course sent to the beaters
+	beat    = 0,   -- the race begins
+	collect = 0,   -- grabbed a star
+	finish  = 0,   -- you reached the finish
+	death   = 0,   -- sent back to Start by a hazard
+	round   = 0,   -- round-results screen
+	win     = 0,   -- final game-over fanfare
+	vote    = 0,   -- you cast a star vote
+}
+
 -- Scoring
 Config.SCORE_FAIR_MAX = 50
 Config.SCORE_CREATIVE_MAX = 25

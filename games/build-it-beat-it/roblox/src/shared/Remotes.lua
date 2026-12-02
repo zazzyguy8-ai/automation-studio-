@@ -27,6 +27,7 @@ local EVENT_NAMES = {
 	"Toast",          -- {msg}
 	"Collected",      -- {count}             (you grabbed a star)
 	"Finished",       -- {time}              (you reached the finish)
+	"Died",           -- {}                  (a hazard sent you back to Start)
 }
 
 local folder: Folder

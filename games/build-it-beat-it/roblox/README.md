@@ -25,10 +25,12 @@ roblox/
   src/server/                 ServerScriptService.Server
     GameManager.server.lua    the round loop: lobby → build → beat → results → next
     Arena.lua                 builds the lane, ground, build plane, walls, lobby
-    CourseService.lua         spawns the 3D pieces and runs every behaviour in the beat phase
+    CourseService.lua         spawns the 3D pieces (with lights + particles) and runs behaviours
+    Effects.lua               confetti bursts on finish and the win (built-in textures, no assets)
   src/client/                 StarterPlayer.StarterPlayerScripts.Client
     ClientMain.client.lua     camera, HUD, build palette + placement, lobby/results/voting UI,
-                              3D piece icons (ViewportFrame) and colour-coded player nametags
+                              3D piece icons (ViewportFrame), colour-coded nametags, player
+                              trails and the sound system
 ```
 
 ## Run it in Studio
@@ -81,6 +83,39 @@ else needs configuring.
 - **Grid / scale:** `COLS`, `ROWS`, `CELL`, `LANE_DEPTH`, `ORIGIN`.
 - **Timings:** `BUILD_TIME`, `BEAT_TIME`, `ROUNDS`, `MIN_PLAYERS`.
 - **Effects:** `BOUNCE_VELOCITY`, `CONVEYOR_SPEED`, `BOOST_VELOCITY`, `FAN_LIFT`, `MOVER_*`, `CRUMBLE_*`.
+
+## Juice — effects & sound
+
+**Visuals (work out of the box, no uploads):**
+- **Confetti** erupts at the Finish flag each time someone crosses it, and rains over the
+  lobby on the final win (`src/server/Effects.lua`). Colours are `Config.CONFETTI`.
+- **Piece glow + particles:** bounce pads sparkle green, fans blow a visible updraft, lava
+  glows and throws embers, boosts and stars shimmer, and Start/Finish are lit. Added in
+  `CourseService.decorate`. These use the engine's built-in sparkle texture and `PointLight`s,
+  so nothing needs an asset id.
+- **Player trails:** each racer leaves a short motion trail in their player colour.
+
+> Lots of lit pieces at once costs some performance. If a huge course ever feels heavy,
+> trim the `light(...)` calls in `CourseService.decorate` — the particles are cheap, the
+> lights are the expensive part.
+
+**Sound.** All game cues route through one place: `Config.SOUNDS` (ids) + the client's
+`playSfx`. Cues are wired for: placing/erasing a piece, your build turn, submitting, the race
+start, grabbing a star, finishing, dying to a hazard, the round summary, casting a vote, and
+the win. Roblox *already* plays built-in footstep/jump/landing sounds on every character, so
+movement has audio immediately.
+
+The extra cues ship **silent on purpose** (every id is `0`). Roblox's audio-privacy rules mean
+an uploaded sound only plays if your experience is allowed to use it, so dropping in random ids
+usually won't work — picking your own takes about a minute:
+
+1. In Studio: **View → Toolbox → Creator Store → Audio**, or browse
+   [create.roblox.com/store/audio](https://create.roblox.com/store/audio).
+2. Find a free SFX, click it, copy its **Asset ID** (the number).
+3. Paste it into the matching key in `src/shared/Config.lua` → `Config.SOUNDS`
+   (e.g. `collect = 1234567890`). Set `Config.MUSIC_ID` for looped background music.
+4. Press Play. A bad or disallowed id simply stays silent — it never errors — so experiment
+   freely. Tune overall loudness with `Config.SOUND_VOLUME`.
 
 ## Known rough edges (worth testing first)
 - **Camera** is a fixed side-on shot framing the whole board; `Config`/`ClientMain` distance may
