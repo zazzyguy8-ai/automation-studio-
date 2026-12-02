@@ -31,7 +31,12 @@ Modes: **Quick play** (solo build-and-beat with a local best time) and **Party**
 Block, Ledge (one-way), Ice, Spike, Lava, Saw, Bounce pad, Belt → / ←, Mover ↔ / ↕,
 Crumble, Fan (updraft), Boost →, Star (collectible). Plus Start and Finish markers.
 
-## What's a prototype here
+## Two ways to play
 
-Multiplayer is **hot-seat** (pass-the-device). Real-time networked multiplayer is the
-next step and needs a server — see the chat notes.
+- **`index.html`** — the standalone single-file game: solo quick play and **hot-seat**
+  party mode (pass the device). Runs anywhere, including as a hosted page, with no server.
+- **`server/`** — the **real-time online multiplayer** version: a Node + WebSocket server
+  that serves its own client. Players join a room by code and all play the same course at
+  once, seeing each other's ghosts live. See `server/README.md` to run and deploy it.
+  (The online client can't be a claude.ai Artifact because that sandbox blocks WebSockets —
+  the server hosts the client so they share one origin.)
