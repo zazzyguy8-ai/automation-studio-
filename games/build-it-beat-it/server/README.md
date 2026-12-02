@@ -59,15 +59,49 @@ Server → client: `hello`, `joined`, `joinError`, `room` (full snapshot), `buil
 Disconnects are handled: a dropped builder skips the round, the host role reassigns, and
 empty rooms are cleaned up after a minute.
 
-## Deploy
+## Deploy to a public URL
 
-Any host that runs a long-lived Node process and allows WebSockets works
-(Render, Railway, Fly.io, a VPS). It's a single process, no database.
+Any host that runs a long-lived Node process and allows WebSockets works. It's a single
+process, no database. Config files for the common hosts are included.
 
-- Start command: `npm start` (in `server/`)
-- It respects `PORT` from the environment.
-- One instance = one set of in-memory rooms. For horizontal scaling you'd move room
-  state to Redis and use sticky sessions — not needed for friends-and-family play.
+### Render (free, one-click blueprint)
+`render.yaml` is ready. Push this repo to GitHub, then in Render choose
+**New → Blueprint** and pick the repo. It builds from `games/build-it-beat-it/server`
+(set via `rootDir`), runs `npm ci --omit=dev`, starts with `npm start`, and health-checks
+`/health`. WebSockets work on the free plan; the free instance sleeps after ~15 min idle
+and cold-starts on the next hit.
+
+### Fly.io (Docker)
+```bash
+cd games/build-it-beat-it/server
+fly launch --no-deploy      # pick a unique app name + region, keep the included fly.toml
+fly deploy
+```
+Fly builds the `Dockerfile` and gives you `https://<app>.fly.dev` with WebSockets over wss.
+
+### Railway / Heroku-style
+Point the platform at `games/build-it-beat-it/server`. `Procfile` (`web: node server.js`)
+and the `Dockerfile` are both present, so Nixpacks or Docker builds work out of the box.
+These inject `PORT` automatically, which the server reads.
+
+### Docker anywhere (VPS, Cloud Run, …)
+```bash
+cd games/build-it-beat-it/server
+docker build -t build-it-beat-it .
+docker run -p 8080:8080 build-it-beat-it
+```
+The server binds `0.0.0.0` and reads `PORT` (default 8080), with a container `HEALTHCHECK`
+on `/health`.
+
+### Quick tunnel (no deploy)
+Run locally and expose it temporarily:
+```bash
+npm start
+ngrok http 8080
+```
+
+> One instance = one set of in-memory rooms. For horizontal scaling you'd move room state
+> to Redis and use sticky sessions — not needed for friends-and-family play.
 
 ## Tuning
 

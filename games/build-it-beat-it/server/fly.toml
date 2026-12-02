@@ -1,0 +1,31 @@
+# Fly.io config — https://fly.io/docs/reference/configuration
+# Deploy from this folder:
+#   cd games/build-it-beat-it/server
+#   fly launch --no-deploy   # pick a unique app name + region, keep this file
+#   fly deploy
+# Fly builds the Dockerfile. WebSockets work over the automatic HTTPS (wss).
+app = "build-it-beat-it"
+primary_region = "fra"   # change to your nearest region (e.g. iad, lhr, sjc)
+
+[build]
+
+[env]
+  PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "4s"
+    grace_period = "5s"
+    method = "GET"
+    path = "/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

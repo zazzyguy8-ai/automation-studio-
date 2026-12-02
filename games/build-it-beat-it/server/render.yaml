@@ -1,0 +1,18 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Deploy: push this repo to GitHub, then in Render pick "New > Blueprint" and
+# select the repo. Because this server lives in a subfolder, rootDir points at it.
+# WebSockets work on Render's free plan; the free instance sleeps after ~15 min
+# of no traffic and cold-starts on the next request.
+services:
+  - type: web
+    name: build-it-beat-it
+    runtime: node
+    rootDir: games/build-it-beat-it/server
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
