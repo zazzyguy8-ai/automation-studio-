@@ -24,14 +24,23 @@ roblox/
     Reachability.lua          Start→Finish fairness check (same heuristic as the web build)
   src/server/                 ServerScriptService.Server
     GameManager.server.lua    the round loop: lobby → build → beat → results → next
+                              (+ native leaderstats so the top-right Roblox board shows Points)
     Arena.lua                 builds the lane, ground, build plane, walls, lobby
     CourseService.lua         spawns the 3D pieces (with lights + particles) and runs behaviours
     Effects.lua               confetti bursts on finish and the win (built-in textures, no assets)
   src/client/                 StarterPlayer.StarterPlayerScripts.Client
     ClientMain.client.lua     camera, HUD, build palette + placement, lobby/results/voting UI,
                               3D piece icons (ViewportFrame), colour-coded nametags, player
-                              trails and the sound system
+                              trails, the live standings leaderboard and the sound system
 ```
+
+## Leaderboard & "where are we"
+- **Native board:** Roblox's own top-right player list shows each player's **Points**
+  (`leaderstats`), updated live by the server.
+- **Standings card:** a branded panel (top-right, under the bar) ranks everyone by score with
+  colour dots, highlights the current **🔨 builder**, marks **(you)**, and shows a round pill
+  (**R2/5**) so you always know how far into the game you are. It's up during build, beat and
+  results; the lobby and final screens have their own lists.
 
 ## Run it in Studio
 

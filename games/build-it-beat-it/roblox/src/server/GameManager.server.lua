@@ -86,11 +86,30 @@ local function hostPlayer(): Player?
 	return ordered[1]
 end
 
+-- ---------------- leaderstats (Roblox's native top-right board) ----------------
+local function ensureLeaderstats(player: Player): IntValue
+	local ls = player:FindFirstChild("leaderstats")
+	if not ls then
+		ls = Instance.new("Folder")
+		ls.Name = "leaderstats"
+		ls.Parent = player
+	end
+	local pts = ls:FindFirstChild("Points") :: IntValue?
+	if not pts then
+		pts = Instance.new("IntValue")
+		pts.Name = "Points"
+		pts.Parent = ls
+	end
+	return pts
+end
+
 -- ---------------- networking helpers ----------------
 local function broadcastScoreboard()
 	local list = {}
 	for _, rec in recs do
 		table.insert(list, { name = rec.name, pts = rec.pts, userId = rec.player.UserId, color = rec.color })
+		local pts = ensureLeaderstats(rec.player)
+		pts.Value = rec.pts
 	end
 	table.sort(list, function(a, b) return a.pts > b.pts end)
 	Remotes.Scoreboard:FireAllClients({ players = list })

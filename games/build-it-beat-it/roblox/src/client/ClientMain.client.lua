@@ -449,6 +449,56 @@ local function renderLobbyList(players: { any })
 end
 local lastScoreboard: { any } = {}
 
+-- ===== live standings leaderboard (always-on, top-right) =====
+local lbWidth = 214
+local lb = new("Frame", { Name = "Standings", Parent = gui, BackgroundColor3 = COL.panel,
+	BackgroundTransparency = 0.08, Size = UDim2.new(0, lbWidth, 0, 60), Position = UDim2.new(1, -lbWidth - 12, 0, 66),
+	BorderSizePixel = 0, AutomaticSize = Enum.AutomaticSize.Y },
+	{ new("UICorner", { CornerRadius = UDim.new(0, 12) }), new("UIStroke", { Color = COL.line, Thickness = 1 }),
+	  new("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }),
+	  new("UIPadding", { PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 8),
+		PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8) }) }) :: Frame
+local lbHeader = new("Frame", { Parent = lb, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 22),
+	LayoutOrder = 0 })
+new("TextLabel", { Parent = lbHeader, BackgroundTransparency = 1, Font = FONT, Text = "STANDINGS",
+	TextColor3 = COL.fg, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left,
+	Size = UDim2.new(1, -56, 1, 0) })
+local lbRound = new("TextLabel", { Parent = lbHeader, BackgroundColor3 = COL.violet, BackgroundTransparency = 0.15,
+	Font = FONT, Text = "R0/5", TextColor3 = COL.fg, TextSize = 12, Size = UDim2.new(0, 52, 1, 0),
+	Position = UDim2.new(1, -52, 0, 0) }, { new("UICorner", { CornerRadius = UDim.new(0, 8) }) }) :: TextLabel
+local lbRows = new("Frame", { Parent = lb, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0),
+	AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 1 },
+	{ new("UIListLayout", { Padding = UDim.new(0, 3), SortOrder = Enum.SortOrder.LayoutOrder }) })
+
+local function refreshLeaderboard()
+	lbRound.Text = "R" .. math.max(0, state.round) .. "/" .. state.maxRounds
+	for _, ch in lbRows:GetChildren() do
+		if ch:IsA("Frame") or ch:IsA("TextLabel") then ch:Destroy() end
+	end
+	for i, p in lastScoreboard do
+		local isB = p.userId == state.builderUserId and state.builderUserId ~= 0
+		local isMe = p.userId == me.UserId
+		local row = new("Frame", { Parent = lbRows, BackgroundColor3 = isB and COL.violet or Color3.fromRGB(13, 18, 32),
+			BackgroundTransparency = isB and 0.55 or 0.35, Size = UDim2.new(1, 0, 0, 26), LayoutOrder = i },
+			{ new("UICorner", { CornerRadius = UDim.new(0, 7) }) }) :: Frame
+		new("TextLabel", { Parent = row, BackgroundTransparency = 1, Font = FONT, Text = tostring(i),
+			TextColor3 = COL.muted, TextSize = 12, Size = UDim2.new(0, 16, 1, 0), Position = UDim2.new(0, 4, 0, 0) })
+		new("Frame", { Parent = row, BackgroundColor3 = p.color or COL.accent, Size = UDim2.new(0, 8, 0, 8),
+			Position = UDim2.new(0, 22, 0.5, -4) }, { new("UICorner", { CornerRadius = UDim.new(1, 0) }) })
+		new("TextLabel", { Parent = row, BackgroundTransparency = 1, Font = isMe and FONT or FONT_REG,
+			Text = (isB and "🔨 " or "") .. p.name .. (isMe and " (you)" or ""),
+			TextColor3 = isMe and COL.accent or COL.fg, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left,
+			TextTruncate = Enum.TextTruncate.AtEnd, Size = UDim2.new(1, -86, 1, 0), Position = UDim2.new(0, 36, 0, 0) })
+		new("TextLabel", { Parent = row, BackgroundTransparency = 1, Font = FONT, Text = tostring(p.pts),
+			TextColor3 = COL.warn, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Right,
+			Size = UDim2.new(0, 40, 1, 0), Position = UDim2.new(1, -44, 0, 0) })
+	end
+	if #lastScoreboard == 0 then
+		new("TextLabel", { Parent = lbRows, BackgroundTransparency = 1, Font = FONT_REG, Text = "Waiting…",
+			TextColor3 = COL.muted, TextSize = 12, Size = UDim2.new(1, 0, 0, 22), LayoutOrder = 1 })
+	end
+end
+
 local function applyPhase()
 	hideAll()
 	phaseLabel.Text = ({ lobby = "Lobby", build = "Build", beat = "Beat", results = "Scores", over = "Finished" })[state.phase] or state.phase
@@ -488,6 +538,8 @@ local function applyPhase()
 		setBoardCamera(false)
 		over.Visible = true
 	end
+	lb.Visible = (state.phase == "build" or state.phase == "beat" or state.phase == "results")
+	refreshLeaderboard()
 end
 
 -- ---------- player nametags ----------
@@ -616,6 +668,7 @@ Remotes.Scoreboard.OnClientEvent:Connect(function(data)
 		if lbl then (lbl :: TextLabel).TextColor3 = colorFor(plr.UserId) end
 	end
 	if state.phase == "lobby" then renderLobbyList(lastScoreboard) end
+	refreshLeaderboard()
 end)
 Remotes.RoundResult.OnClientEvent:Connect(function(r)
 	resTitle.Text = "Round over — " .. (r.builderName or "?") .. "'s course"
