@@ -27,7 +27,8 @@ roblox/
     Arena.lua                 builds the lane, ground, build plane, walls, lobby
     CourseService.lua         spawns the 3D pieces and runs every behaviour in the beat phase
   src/client/                 StarterPlayer.StarterPlayerScripts.Client
-    ClientMain.client.lua     camera, HUD, build palette + placement, lobby/results/voting UI
+    ClientMain.client.lua     camera, HUD, build palette + placement, lobby/results/voting UI,
+                              3D piece icons (ViewportFrame) and colour-coded player nametags
 ```
 
 ## Run it in Studio

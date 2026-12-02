@@ -127,6 +127,8 @@ local scroller = new("ScrollingFrame", { Parent = palette, BackgroundTransparenc
 	{ new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6),
 		VerticalAlignment = Enum.VerticalAlignment.Center }) })
 local toolButtons: { [number]: TextButton } = {}
+local spinIcons: { { part: BasePart, speed: number } } = {}
+
 local function selectTool(id: number)
 	state.tool = id
 	for tid, btn in toolButtons do
@@ -135,18 +137,71 @@ local function selectTool(id: number)
 		if st then st.Color = on and COL.accent or COL.line st.Thickness = on and 2 or 1 end
 	end
 end
-local function addToolButton(id: number, label: string, color: Color3)
-	local btn = new("TextButton", { Parent = scroller, BackgroundColor3 = color, Size = UDim2.new(0, 70, 1, -4),
-		Text = label, Font = FONT, TextSize = 12, TextColor3 = Color3.fromRGB(10, 14, 22), AutoButtonColor = true,
-		TextWrapped = true, LayoutOrder = id },
+
+-- a small 3D model of a piece, centred at the origin, for the palette icon
+local function makePieceModel(id: number): BasePart
+	local def = Pieces.get(id)
+	local p: BasePart
+	if def and def.collect then
+		local b = Instance.new("Part") b.Shape = Enum.PartType.Ball b.Size = Vector3.new(1.7, 1.7, 1.7) p = b
+	elseif def and def.saw then
+		local cy = Instance.new("Part") cy.Shape = Enum.PartType.Cylinder cy.Size = Vector3.new(0.5, 2, 2) p = cy
+	elseif def and def.name == "Ledge" then
+		local b = Instance.new("Part") b.Size = Vector3.new(2.3, 0.7, 2.3) p = b
+	elseif def and def.name == "Spike" then
+		local w = Instance.new("WedgePart") w.Size = Vector3.new(2, 2, 1) p = w
+	else
+		local b = Instance.new("Part") b.Size = Vector3.new(2, 2, 2) p = b
+	end
+	p.Anchored = true
+	p.CFrame = CFrame.new(0, 0, 0)
+	if def then
+		p.Color = def.color
+		p.Material = def.material
+	else
+		p.Color = COL.hot
+		p.Material = Enum.Material.SmoothPlastic
+	end
+	return p
+end
+
+local function addToolButton(id: number, label: string)
+	local btn = new("TextButton", { Parent = scroller, BackgroundColor3 = Color3.fromRGB(13, 18, 32),
+		Size = UDim2.new(0, 72, 1, -4), Text = "", AutoButtonColor = true, LayoutOrder = id },
 		{ new("UICorner", { CornerRadius = UDim.new(0, 10) }), new("UIStroke", { Color = COL.line, Thickness = 1 }) }) :: TextButton
+
+	if id == Pieces.ID.EMPTY then
+		new("TextLabel", { Parent = btn, BackgroundTransparency = 1, Font = FONT, Text = "✕",
+			TextColor3 = COL.hot, TextSize = 30, Size = UDim2.new(1, 0, 1, -18), Position = UDim2.new(0, 0, 0, 2) })
+	else
+		local vf = new("ViewportFrame", { Parent = btn, BackgroundTransparency = 1,
+			Size = UDim2.new(1, -8, 1, -22), Position = UDim2.new(0, 4, 0, 4),
+			Ambient = Color3.fromRGB(200, 204, 214), LightColor = Color3.fromRGB(255, 255, 255),
+			LightDirection = Vector3.new(-1, -1.2, -0.8) }) :: ViewportFrame
+		local vcam = Instance.new("Camera")
+		vcam.Parent = vf
+		vf.CurrentCamera = vcam
+		vcam.CFrame = CFrame.lookAt(Vector3.new(2.3, 2.0, 3.0), Vector3.new(0, 0, 0))
+		local model = makePieceModel(id)
+		model.Parent = vf
+		local def = Pieces.get(id)
+		if def and (def.collect or def.saw) then
+			table.insert(spinIcons, { part = model, speed = def.saw and 2.6 or 1.1 })
+		end
+	end
+
+	new("TextLabel", { Parent = btn, BackgroundTransparency = 1, Font = FONT_REG, Text = label,
+		TextColor3 = COL.muted, TextSize = 10, Size = UDim2.new(1, -4, 0, 16), Position = UDim2.new(0, 2, 1, -18),
+		TextTruncate = Enum.TextTruncate.AtEnd })
+
 	btn.MouseButton1Click:Connect(function() selectTool(id) end)
 	toolButtons[id] = btn
 end
+
 for _, p in Pieces.List do
-	addToolButton(p.id, p.name, p.color)
+	addToolButton(p.id, p.name)
 end
-addToolButton(Pieces.ID.EMPTY, "Erase", COL.hot)
+addToolButton(Pieces.ID.EMPTY, "Erase")
 
 -- palette right-side controls
 local budgetLabel = new("TextLabel", { Parent = palette, BackgroundTransparency = 1, Font = FONT,
@@ -401,6 +456,30 @@ local function applyPhase()
 	end
 end
 
+-- ---------- player nametags ----------
+local idColor: { [number]: Color3 } = {}
+local function colorFor(userId: number): Color3
+	return idColor[userId] or COL.accent
+end
+local function attachNametag(plr: Player)
+	local function onChar(char: Model)
+		local head = char:WaitForChild("Head", 5)
+		if not head then return end
+		local old = head:FindFirstChild("BIBname")
+		if old then old:Destroy() end
+		local bb = new("BillboardGui", { Name = "BIBname", Parent = head, Adornee = head,
+			Size = UDim2.new(0, 120, 0, 24), StudsOffset = Vector3.new(0, 2.6, 0),
+			AlwaysOnTop = true, MaxDistance = 500 })
+		new("TextLabel", { Parent = bb, BackgroundTransparency = 1, Font = FONT, Text = plr.Name,
+			TextColor3 = colorFor(plr.UserId), TextSize = 14, Size = UDim2.new(1, 0, 1, 0),
+			TextStrokeTransparency = 0.4 })
+	end
+	if plr.Character then onChar(plr.Character) end
+	plr.CharacterAdded:Connect(onChar)
+end
+for _, plr in Players:GetPlayers() do attachNametag(plr) end
+Players.PlayerAdded:Connect(attachNametag)
+
 -- ---------- remote wiring ----------
 Remotes.Phase.OnClientEvent:Connect(function(data)
 	state.phase = data.phase
@@ -444,6 +523,14 @@ Remotes.RejectFair.OnClientEvent:Connect(function()
 end)
 Remotes.Scoreboard.OnClientEvent:Connect(function(data)
 	lastScoreboard = data.players
+	for _, p in data.players do idColor[p.userId] = p.color end
+	for _, plr in Players:GetPlayers() do
+		local char = plr.Character
+		local head = char and char:FindFirstChild("Head")
+		local bb = head and head:FindFirstChild("BIBname")
+		local lbl = bb and bb:FindFirstChildOfClass("TextLabel")
+		if lbl then (lbl :: TextLabel).TextColor3 = colorFor(plr.UserId) end
+	end
 	if state.phase == "lobby" then renderLobbyList(lastScoreboard) end
 end)
 Remotes.RoundResult.OnClientEvent:Connect(function(r)
@@ -473,11 +560,15 @@ Remotes.Finished.OnClientEvent:Connect(function(data)
 end)
 
 -- keep the scriptable camera pinned every frame (defends against resets on respawn)
-RunService.RenderStepped:Connect(function()
+RunService.RenderStepped:Connect(function(dt)
 	if boardCam then
 		local dist = math.max(boardW, boardH) * 1.15
 		cam.CFrame = CFrame.lookAt(Vector3.new(centerX, centerY, dist), Vector3.new(centerX, centerY, 0))
 		cam.CameraType = Enum.CameraType.Scriptable
+	end
+	-- gently spin the animated palette icons (star, saw)
+	for _, ic in spinIcons do
+		ic.part.CFrame = ic.part.CFrame * CFrame.Angles(0, dt * ic.speed, 0)
 	end
 end)
 
