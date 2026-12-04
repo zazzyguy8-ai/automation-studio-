@@ -98,3 +98,10 @@ Vaporwave, Komiks, Olejomaľba, Koláž, 3D, Line art, Noir).
 Scroll-morph lagoval (8 videí naraz). Prerobené na rýchlu verziu:
 miniatúry (obrázky), video až na klik, štýly ako statická galéria
 „Jeden záber, 8 štýlov". Žiadne autoplay, žiadny scroll JS.
+
+## v5 — basic creative agency (aktuálne)
+
+Kompletne nanovo, jednoducho, po ANGLICKY. Žiadna sekcia štýlov.
+Sekcie: Hero, Selected work (8, klik=video), What we do (4 služby),
+About, Contact (hello@obx.studio). Light world, coral akcent.
+Styleimg súbory odstránené z artefaktu.
