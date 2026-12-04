@@ -38,12 +38,20 @@ nahrané ako vlastné súbory artefaktu (plná kvalita originálov je v galérii
 TikToky poslané ako smer: 2D cartoon, real + kreslený kvet, maľovaný/surreal.
 Ukazujú cieľ: kombinácie animácie × real.
 
-## Medzera na vyriešenie (dôležité)
+## Hybrid showcase (hotové)
 
-Stránka teraz SĽUBUJE kreslené/anime/hybrid, ale reálne práce sú zatiaľ
-foto-realistické. Treba doplniť 1–2 **hybrid spec kúsky** (Disney × real,
-anime × brand), aby portfólio dodržalo sľub. → vyžaduje Higgsfield kredity,
-spustiť až po odsúhlasení (šetríme).
+Prvý **hybrid „kreslené × real"** kúsok je na stránke ako featured:
+fotorealistická tenisка na mokrej ulici + ručne kreslené 2D anime dievča
+(Ghibli štýl). Obrázok: `studio/assets/hybrid-kreslene-x-real.png`
+(gpt_image_2_6, 2:3, high). Podkladá sekciu „Čo miešame".
+
+**Video verzia:** zatiaľ nie — kreditov je skoro nula (~1,4). Animovať
+hybrid až po dobití. Statická verzia je medzitým plnohodnotný dôkaz štýlu.
+
+## Kredity
+
+Higgsfield zostatok veľmi nízky (~1,4 kreditu po tomto obrázku). Pred
+akýmkoľvek videom treba dobiť.
 
 ## Čo treba doplniť (TODO pred oslovovaním klientov)
 
