@@ -1,45 +1,52 @@
-# Nikdy nezmeškáš zákazníka
+# Čerstvé reklamy pre tvoj e-shop — každý týždeň, bez drahého štúdia
 
-### Pre autoservisy a pneuservisy
+### AI reklamné kreatívy pre malé e-shopy
 
 ---
 
-## Problém, ktorý vás stojí peniaze
+## Problém, ktorý ťa brzdí
 
-Keď máte plno roboty, telefón nestihnete zdvihnúť. Zákazník nečaká —
-zavolá ďalšiemu servisu v okolí. **Každý zmeškaný hovor = možno stratená
-zákazka za 100 až 300 €.**
+Na Facebooku a Instagrame vyhráva ten, kto **otestuje najviac reklám**. Lenže:
 
-Nedá sa to vyriešiť tým, že si najmete človeka len na telefón. Ale dá sa to
-vyriešiť automaticky.
+- Grafik alebo agentúra je drahá (stovky € za pár kreatív) a pomalá.
+- Nestíhaš vyrábať nové vizuály, tak točíš stále tie isté 2–3 reklamy.
+- Keď sa reklama „opozerá", výkon padá a ty nemáš čím ju nahradiť.
+
+Výsledok: míňaš na reklamu, ale s obmedzeným počtom kreatív nevieš nájsť tú,
+ktorá reálne predáva.
 
 ## Riešenie
 
-Keď niekomu nestihnete zdvihnúť, do pár sekúnd mu automaticky odíde SMS:
+Dodám ti **balík čerstvých reklám každý mesiac** — statické aj krátke videá,
+v rôznych formátoch (feed, stories, reels), pripravené na A/B testovanie.
+Vyrobené pomocou AI, takže rýchlo a za zlomok ceny bežného štúdia.
 
-> *Dobrý deň, prepáčte, práve teraz sme v servise a nestihli sme zdvihnúť.
-> Napíšte nám prosím EČV a čo potrebujete — ozveme sa vám do 30 minút.
-> Autoservis [Názov]*
+- **Statické reklamy** — produkt, benefit, akcia, recenzie, porovnania.
+- **Krátke video reklamy** — UGC štýl, animované, hook v prvej sekunde.
+- **Varianty na testovanie** — ten istý nápad v 3 verziách, nech vieš, čo funguje.
 
-Zákazník vie, že ste ho zaregistrovali. Neodíde. A vy máte jeho číslo aj
-dopyt v SMS, keď si utriete ruky.
+Ty len dodáš produkt a cieľ. Zvyšok je moja robota.
 
-## Čo z toho máte
+## Čo z toho máš
 
-- **Žiadny stratený zákazník** kvôli nezdvihnutému telefónu.
-- **Beží to samo**, 24/7, bez toho, aby ste čokoľvek robili.
-- **Nastavím to ja**, za pár hodín, vy sa o nič nestaráte.
-- Vidíte všetky zmeškané hovory aj odpovede na jednom mieste.
+- **Stály prísun nových kreatív** = máš čo testovať, výkon neklesá.
+- **Rýchlosť** — nové reklamy do pár dní, nie týždňov.
+- **Nízka cena** oproti agentúre či grafikovi.
+- **Žiadna starosť** — dohodneme smer, ja dodám hotové súbory.
 
 ## Cena
 
-**49 € / mesiac.** Nastavenie zadarmo. Žiadna viazanosť — keď to nefunguje,
-kedykoľvek zrušíte.
+**Štartovací balík — 99 € jednorazovo:** 7 reklám (3 statické + 2 videá +
+2 varianty), aby si videl kvalitu na vlastné oči, bez záväzku.
 
-Prvý týždeň nezáväzne: nastavím to, zapneme, a vy uvidíte na vlastné oči,
-koľko hovorov by inak prepadlo.
+**Mesačný balík — 199 € / mesiac:** ~15 reklám mesačne, priebežne, bez
+viazanosti. Zrušíš kedykoľvek.
 
 ---
 
-*Nie je to telefonická ústredňa ani call centrum. Je to jedna jednoduchá
-vec, ktorá robí presne toto — a robí to spoľahlivo.*
+## Čestne, aby sme si rozumeli
+
+Predávam **tvorbu kreatív** — čerstvé reklamy vo veľkom, aby si mal čo
+testovať. Negarantujem konkrétny počet predajov; to závisí od produktu, ceny
+a nastavenia kampaní. Ale bez dostatku kreatív na testovanie sa dobrá
+reklama nedá nájsť — a presne to ti dodám.

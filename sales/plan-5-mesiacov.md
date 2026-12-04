@@ -1,58 +1,68 @@
-# Plán na 5 mesiacov — jeden smer, žiadne odbočky
+# Plán na 5 mesiacov — AI reklamy pre e-shopy (uzamknuté)
 
 **Cieľ:** 100–300 € / mesiac opakovaného príjmu.
-**Ako:** 3–6 autoservisov × 49 €/mes za službu „Missed Call → SMS".
-**Pravidlo č. 1:** žiadny nový kód, kým nie je prvý platiaci klient.
+**Ako:** 1–2 e-shopy × 199 €/mes za balík AI reklamných kreatív.
+**Pravidlo č. 1:** žiadny nový smer, žiadna nová feature aplikácie. Robíme
+reklamy a predávame ich. Bodka.
 
 ---
 
-## Mesiac 1 — Prvé rozhovory (validácia)
+## Mesiac 1 — Portfólio + prvé rozhovory
 
-- Zoznam 40–50 autoservisov v okolí (s telefónom a adresou).
-- 10 oslovení denne, telefón alebo osobná návšteva.
-- Cieľ mesiaca: **1 firma, ktorej to týždeň zadarmo nastavíme a beží.**
-- Vylaďovať skript podľa toho, čo počujeme (na čo reagujú, na čo nie).
+- Vybrať JEDNU niku e-shopov a držať sa jej (portfólio sa tak nabaľuje).
+- Spraviť **5–8 ukážkových reklám** cez Higgsfield = portfólio, aj bez klienta.
+- Jednoduchá portfólio stránka / IG profil s ukážkami (Claude vygeneruje web).
+- Nájsť 40–50 cieľov cez Meta Ad Library, začať oslovovať so vzorkou.
+- Cieľ: **1 e-shop, ktorý vezme štartovací balík za 99 €.**
 
-## Mesiac 2 — Prvý platiaci klient
+## Mesiac 2 — Prvý platiaci + referencia
 
-- Referenčnú firmu preklopiť z „týždeň zadarmo" na 29 €/mes.
-- Získať od nej krátku recenziu + reálne číslo („za týždeň X zachytených
-  hovorov"). To je naša prvá prípadová štúdia.
-- Pokračovať v osloveniach, už s dôkazom v ruke.
-- Cieľ: **1–2 platiaci klienti.**
+- Dodať prvý balík, vypýtať recenziu + povolenie použiť reklamy v portfóliu.
+- Preklopiť spokojného klienta na mesačných 199 €.
+- Pokračovať v oslovovaní, už s reálnymi ukážkami a prvou referenciou.
+- Cieľ: **1 mesačný klient (~200 €/mes). Základný cieľ v podstate splnený.**
 
-## Mesiac 3 — Opakovateľnosť
+## Mesiac 3 — Druhý klient + systém
 
-- Nastavenie nového klienta musí trvať < 2 hodiny (mať to ako checklist).
-- Cena pre nových klientov ide na plných 49 €.
-- Pýtať od spokojných klientov odporúčanie na ďalší servis (teplé kontakty
-  si takto vyrobíme sami).
-- Cieľ: **2–3 platiaci klienti (~100–150 €/mes).**
+- Spraviť si šablóny a postup, nech jeden balík zvládneš za pár hodín.
+- Vypýtať od klienta odporúčanie na podobný e-shop (teplé kontakty si vyrobíš).
+- Cieľ: **2 mesační klienti (~300–400 €/mes).**
 
-## Mesiac 4 — Stabilizácia
+## Mesiac 4 — Stabilizácia a udržanie
 
-- Doladiť prevádzku: čo keď klient nereaguje, fakturácia, mesačný report
-  „koľko hovorov sme zachytili" (to drží klienta, aby neodišiel).
-- Cieľ: **4–5 klientov (~150–250 €/mes).**
+- Mesačný mini-report klientovi: čo sme dodali, ktoré kreatívy fungovali
+  najlepšie (to drží klienta, aby neodišiel).
+- Doladiť fakturáciu a odovzdávanie súborov.
+- Cieľ: **2 stabilní klienti, hladká prevádzka.**
 
-## Mesiac 5 — Cieľ dosiahnutý
+## Mesiac 5 — Cieľ istý, rozhodujeme o raste
 
-- 5–6 klientov = **stabilných 100–300 €/mes.** ✅
-- Až TERAZ sa rozhodujeme o ďalšom kroku: druhá služba (napr. Google
-  recenzie) tým istým klientom, alebo viac autoservisov s rovnakou ponukou.
+- 2 klienti = **stabilných 100–300 €/mes.** ✅
+- Až TERAZ sa rozhoduje o ďalšom kroku: zdvihnúť cenu, pridať tretiu niku,
+  alebo doplnkovú službu tým istým klientom (napr. správa kampaní).
 - Žiadne nové smery. Rozširujeme to, čo funguje.
 
 ---
 
-## Ako merať, či to ide (jednoduché čísla)
+## Ako merať, či to ide
 
 | Metrika | Zdravá hodnota |
 |---|---|
-| Oslovení za týždeň | 50 |
-| Z oslovenia → ukážka | ~20 % |
-| Z ukážky → klient | ~20 % |
-| Klientov spolu na konci M5 | 5–6 |
+| Oslovení so vzorkou / týždeň | 25–50 |
+| Z oslovenia → odpoveď | ~20–30 % |
+| Z odpovede → štartovací balík | ~15–20 % |
+| Platiaci klienti na konci M5 | 2 |
 | Mesačný príjem na konci M5 | 100–300 € |
 
-Ak čísla zaostávajú, meníme **skript alebo ponuku** — NEMENÍME celý smer.
-Smer je uzamknutý na 5 mesiacov.
+Ak čísla zaostávajú, meníme **niku, vzorky alebo text oslovenia** — NEMENÍME
+celý smer. Smer je uzamknutý na 5 mesiacov.
+
+---
+
+## Nástroje, ktoré používame
+
+- **Higgsfield** — statické aj video reklamy (ads_studio, generate_image/video).
+- **Claude** — hooky, reklamné texty, audit konkurencie, portfólio stránka.
+- **Meta Ad Library** — zadarmo, špehovanie reklám konkurencie a hľadanie cieľov.
+- **Loom / OBS** — video audit pre klienta.
+- **Instagram + email** — oslovovanie.
