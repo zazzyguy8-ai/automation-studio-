@@ -1,30 +1,50 @@
-# SOULFRAME — portfólio (v1)
+# SOULFRAME — portfólio (v2)
 
 **Live:** https://claude.ai/artifact/BmrgY1P29CtwEjPuFLEKhJ
 
-Prvý predajný nástroj štúdia. Zdieľateľný link pre klientov. Tmavá
-kinematická editoriálna stránka, 7 vybraných kúskov, video-mozaika
-(autoplay pri scrollovaní, klik = zvuk na celú obrazovku).
+Prvý predajný nástroj štúdia. Zdieľateľný link pre klientov.
+
+**v2 (aktuálne):** kreatívny ilustrovaný štýl — papierový podklad, ručne
+kreslené prvky, nálepkové/taped karty, výrazná typografia, bežiaci ticker.
+Pozicioning: **kreslené × reálne** (Disney × real, anime × brand, hybridy).
+11 prác. Video-mozaika (autoplay pri scrollovaní, klik = zvuk).
+
+**v1 (nahradené):** tmavá kinematická editoriálna verzia, 7 prác.
 
 ## Meno
 
 Pracovné: **SOULFRAME** (soul + frame — duša v každom zábere).
 Alternatívy, ak nesadne: **ANIMA**, **EMBER**. Premenovanie = 1 úprava.
 
-## Výber prác (7)
+## Výber prác (11)
 
 Každý kúsok iná kategória, aby klient videl rozsah. Žiadny slop.
 
 1. Valentino — parfum / beauty (produktový hero)
-2. St. Nicholas pri krbe — sezónna kampaň / značková postava
+2. Puma na ružovom Porsche — luxury / hravé
 3. Gearsmith (hodinár) — konceptový film / remeslo
-4. Nutella — food / FMCG produkt
-5. Ťava so zlatými zubami — bold scroll-stopper
-6. Nočná motorka — automotive / lifestyle mood
-7. H.E.R.E. „All in God's" mikina — streetwear / detail & branding
+4. Fashion fur & glitch — fashion / editorial
+5. St. Nicholas pri krbe — sezónna kampaň / značková postava
+6. Ťava so zlatými zubami — bold scroll-stopper
+7. B&W cypher (rapper) — hudba / kultúra
+8. Nutella — food / FMCG produkt
+9. Nočná motorka — automotive / lifestyle mood
+10. Red walk — street / lifestyle
+11. H.E.R.E. „All in God's" mikina — streetwear / detail
 
-Zdroj: Higgsfield galéria (CloudFront). Videá sú skomprimované pre web a
+Zdroj: Higgsfield galéria + nahrané .mov. Videá skomprimované pre web a
 nahrané ako vlastné súbory artefaktu (plná kvalita originálov je v galérii).
+
+**Štýlové referencie (NEpridané do portfólia — cudzí watermark):**
+TikToky poslané ako smer: 2D cartoon, real + kreslený kvet, maľovaný/surreal.
+Ukazujú cieľ: kombinácie animácie × real.
+
+## Medzera na vyriešenie (dôležité)
+
+Stránka teraz SĽUBUJE kreslené/anime/hybrid, ale reálne práce sú zatiaľ
+foto-realistické. Treba doplniť 1–2 **hybrid spec kúsky** (Disney × real,
+anime × brand), aby portfólio dodržalo sľub. → vyžaduje Higgsfield kredity,
+spustiť až po odsúhlasení (šetríme).
 
 ## Čo treba doplniť (TODO pred oslovovaním klientov)
 
