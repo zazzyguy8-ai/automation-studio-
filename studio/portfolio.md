@@ -13,8 +13,7 @@ Pozicioning: **kreslené × reálne** (Disney × real, anime × brand, hybridy).
 
 ## Meno
 
-Pracovné: **SOULFRAME** (soul + frame — duša v každom zábere).
-Alternatívy, ak nesadne: **ANIMA**, **EMBER**. Premenovanie = 1 úprava.
+**Obx Studio** (potvrdené). Na stránke je `x` v akcentovej farbe.
 
 ## Výber prác (11)
 
