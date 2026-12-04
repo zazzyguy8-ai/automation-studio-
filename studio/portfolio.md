@@ -92,3 +92,9 @@ B&W cypher, Nutella, Nočná jazda (moto), Red walk, All in God's (hoodie).
 **Sekcia „Jazyky, ktorými hovoríme":** marquee reálnych art štýlov
 (Pop Art, Ukiyo-e, Impresionizmus, Anime, Claymation, Pixel, Riso, Bauhaus,
 Vaporwave, Komiks, Olejomaľba, Koláž, 3D, Line art, Noir).
+
+## v4 — odľahčené (aktuálne)
+
+Scroll-morph lagoval (8 videí naraz). Prerobené na rýchlu verziu:
+miniatúry (obrázky), video až na klik, štýly ako statická galéria
+„Jeden záber, 8 štýlov". Žiadne autoplay, žiadny scroll JS.
