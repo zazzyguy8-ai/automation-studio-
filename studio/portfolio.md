@@ -45,8 +45,10 @@ fotorealistická tenisка na mokrej ulici + ručne kreslené 2D anime dievča
 (Ghibli štýl). Obrázok: `studio/assets/hybrid-kreslene-x-real.png`
 (gpt_image_2_6, 2:3, high). Podkladá sekciu „Čo miešame".
 
-**Video verzia:** zatiaľ nie — kreditov je skoro nula (~1,4). Animovať
-hybrid až po dobití. Statická verzia je medzitým plnohodnotný dôkaz štýlu.
+**Video verzia:** HOTOVÁ, bez kreditov — animované čisto kódom
+(Ken Burns zoom + kreslené trblietky + prach + lúče + shimmer).
+Cinemagraf: `studio/assets/hybrid-animated.mp4`, na stránke ako featured.
+Nástroj (dá sa rozhýbať akýkoľvek obrázok zadarmo): `studio/tools/cinemagraph.html`.
 
 ## Kredity
 

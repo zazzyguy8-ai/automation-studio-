@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>html,body{margin:0;background:#000;overflow:hidden}#c{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="720" height="1080"></canvas>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const W = 720, H = 1080, L = 5.0; // loop length seconds
+const img = new Image();
+let ready = false;
+img.onload = ()=>{ ready = true; window.__ready = true; };
+img.src = 'featured/hybrid.jpg';
+
+// seeded rng
+function rng(s){return ()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296;};}
+const r = rng(99);
+// sparkles (twinkling drawn stars) — clustered upper/right near the girl + sun
+const sparks = [];
+for(let i=0;i<22;i++){
+  sparks.push({x:0.35+r()*0.6, y:0.15+r()*0.5, s:6+r()*14, f:0.5+r()*1.5, ph:r(), hue:r()<0.5?'#fff4d6':'#ffd98a'});
+}
+// dust motes drifting up (Ghibli)
+const motes = [];
+for(let i=0;i<34;i++){
+  motes.push({x:r(), y:r(), s:1+r()*2.6, sp:0.2+r()*0.5, wob:r()*6.28, amp:0.01+r()*0.03, a:0.12+r()*0.25});
+}
+
+function star(x,y,s,a,col){
+  ctx.save();ctx.translate(x,y);ctx.globalAlpha=a;ctx.fillStyle=col;
+  ctx.beginPath();
+  for(let k=0;k<4;k++){
+    const ang=k*Math.PI/2;
+    ctx.lineTo(Math.cos(ang)*s, Math.sin(ang)*s);
+    ctx.lineTo(Math.cos(ang+Math.PI/4)*s*0.28, Math.sin(ang+Math.PI/4)*s*0.28);
+  }
+  ctx.closePath();ctx.fill();
+  // soft glow
+  ctx.globalAlpha=a*0.5;ctx.beginPath();ctx.arc(0,0,s*0.5,0,6.28);ctx.fill();
+  ctx.restore();
+}
+
+function draw(t){
+  const ph = (t % L) / L;              // 0..1
+  const ease = 0.5 - 0.5*Math.cos(ph*2*Math.PI); // 0..1..0 smooth, seamless
+  const zoom = 1.015 + 0.055*ease;     // ken burns
+  const panX = Math.sin(ph*2*Math.PI)*10;
+  const panY = -ease*14;
+
+  ctx.clearRect(0,0,W,H);
+  // cover-fit image
+  if(ready){
+    const iw=img.width, ih=img.height;
+    const base=Math.max(W/iw, H/ih);
+    const sc=base*zoom;
+    const dw=iw*sc, dh=ih*sc;
+    const dx=(W-dw)/2 + panX, dy=(H-dh)/2 + panY;
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+
+  // golden light sweep from top-right (sun)
+  const g=ctx.createRadialGradient(W*0.78,H*0.26,20, W*0.78,H*0.26, W*0.9);
+  const sun=0.18+0.10*Math.sin(ph*2*Math.PI);
+  g.addColorStop(0,`rgba(255,214,140,${0.22+sun*0.5})`);
+  g.addColorStop(0.4,`rgba(255,180,90,${sun*0.25})`);
+  g.addColorStop(1,'rgba(255,180,90,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+  // diagonal light rays
+  ctx.save();ctx.globalCompositeOperation='screen';
+  for(let i=0;i<5;i++){
+    const rayA=(0.04+0.03*Math.sin(ph*2*Math.PI + i))*1;
+    ctx.globalAlpha=rayA;ctx.fillStyle='#ffe3a8';
+    ctx.beginPath();
+    const ox=W*0.8 - i*60;
+    ctx.moveTo(ox,0);ctx.lineTo(ox+40,0);ctx.lineTo(ox-220,H);ctx.lineTo(ox-260,H);ctx.closePath();ctx.fill();
+  }
+  ctx.restore();
+
+  // dust motes
+  ctx.save();
+  for(const m of motes){
+    let y=(m.y - m.sp*ph); y=((y%1)+1)%1;
+    const x=(m.x + Math.sin(m.wob+ph*6.28)*m.amp);
+    const px=x*W, py=y*H;
+    const tw=0.6+0.4*Math.sin(ph*6.28*m.sp+m.wob);
+    ctx.globalAlpha=m.a*tw;ctx.fillStyle='#fff1cf';
+    ctx.beginPath();ctx.arc(px,py,m.s,0,6.28);ctx.fill();
+  }
+  ctx.restore();
+
+  // sparkles (drawn twinkle stars)
+  for(const s of sparks){
+    const tw=Math.max(0, Math.sin((ph*s.f+s.ph)*2*Math.PI));
+    if(tw<=0.02) continue;
+    star(s.x*W, s.y*H, s.s*(0.5+tw*0.8), tw*0.9, s.hue);
+  }
+
+  // subtle wet-ground shimmer (bottom)
+  ctx.save();ctx.globalCompositeOperation='screen';
+  for(let i=0;i<4;i++){
+    const yy=H*(0.82+i*0.04);
+    const a=(0.05+0.05*Math.sin(ph*2*Math.PI + i*1.7));
+    ctx.globalAlpha=Math.max(0,a);
+    const lg=ctx.createLinearGradient(0,yy,W,yy);
+    lg.addColorStop(0,'rgba(255,220,150,0)');
+    lg.addColorStop(0.5,'rgba(255,220,150,1)');
+    lg.addColorStop(1,'rgba(255,220,150,0)');
+    ctx.fillStyle=lg;ctx.fillRect(0,yy,W,3);
+  }
+  ctx.restore();
+
+  // gentle vignette for cinematic depth
+  const v=ctx.createRadialGradient(W/2,H/2,H*0.3, W/2,H/2,H*0.75);
+  v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(10,6,2,0.38)');
+  ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+}
+
+window.__draw = (t)=>{ draw(t); return true; };
+// live preview loop (not used during capture)
+let start=null;
+function loop(ts){ if(start===null)start=ts; draw((ts-start)/1000); requestAnimationFrame(loop); }
+if(!window.__capture) requestAnimationFrame(loop);
+</script>
+</body>
+</html>
