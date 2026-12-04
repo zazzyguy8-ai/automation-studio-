@@ -1,4 +1,4 @@
-# SOULFRAME — portfólio (v2)
+# Obx Studio — portfólio (v3)
 
 **Live:** https://claude.ai/artifact/BmrgY1P29CtwEjPuFLEKhJ
 
@@ -70,3 +70,25 @@ akýmkoľvek videom treba dobiť.
 
 Keď potvrdíš meno a kontakt, doladím stránku a ideme na získanie prvého
 klienta podľa sales/plan-5-mesiacov.md.
+
+
+## v3 — award-style, mnoho štýlov (aktuálne)
+
+Inšpirácia: BUTTERMAX (lucca.the.develop). Každá sekcia = iný svet, mení sa
+pri scrollovaní. Veľké písmo (Anton), odvážne farby.
+
+**Centrum: STYLE RANGE** — jeden záber (puma) prejde cez 8 reálnych art
+štýlov pri scrollovaní: Fotorealizmus → Pop Art → Halftone → Pixel →
+Duotone → Olejomaľba → Sketch → Risograph. Vyrobené ImageMagickom z jedného
+obrázka, **0 kreditov**. Recept: `convert ... -posterize/-paint/-ordered-dither/
++level-colors/-scale` (viď commit).
+
+**Vymazané z webu:** Valentino, Hodinár (gearsmith), Santa (nicholas),
+anime hybrid (statický aj animovaný).
+
+**Práca teraz (8):** Puma/Porsche, Fashion fur&glitch, Zlaté zuby (camel),
+B&W cypher, Nutella, Nočná jazda (moto), Red walk, All in God's (hoodie).
+
+**Sekcia „Jazyky, ktorými hovoríme":** marquee reálnych art štýlov
+(Pop Art, Ukiyo-e, Impresionizmus, Anime, Claymation, Pixel, Riso, Bauhaus,
+Vaporwave, Komiks, Olejomaľba, Koláž, 3D, Line art, Noir).
