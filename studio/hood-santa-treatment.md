@@ -8,6 +8,18 @@
 Mikuláš to tento rok zvládol inak. Grill, diamanty, kožuch, cigara, Ferrari —
 **hood Santa**. Rozprávka v drip verzii. Vtip = kontrast, zahraný vážne.
 
+## Charakter — hood Santa (DÔLEŽITÉ, drží to celé)
+
+Nie je to poslušný Santa, čo „hrá". Je **bohatý, ale totálne rozkejdaný** —
+nahulený / opitý, mimo, v chaose. **Zero f*cks.**
+- sklené, priprivreté oči, červenkasté; pomalé, lenivé pohyby
+- lenivý, krivý úškrn s grillom; uvoľnené, „rozsypané" telo
+- nedbá na nič — zbraňou máva ležérne, o modelky/auto sa opiera lebo sa
+  sotva drží, krabice vysýpa nedbalo
+- bohatý a zničený zároveň. To je vtip aj drip v jednom.
+
+Tento feel ide cez KAŽDÝ záber — nie vážny model, ale wasted boss.
+
 ## Vibe & pravidlá (v2 — opravené)
 
 - **DEŇ**, nie noc. Zimné denné svetlo.
