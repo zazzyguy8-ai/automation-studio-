@@ -1,89 +1,73 @@
-# HOOD SANTA — réžia prvého filmu (treatment)
+# HOOD SANTA — réžia prvého filmu (treatment v2)
 
-> Náš prvý film. „Posledná šanca." Cieľ: dokázať, že AI + koncept + réžia =
-> niečo s dušou, nie slop. Toto je plán PRED generovaním — Higgsfield zapneme
-> až keď odsúhlasíš, že to sedí.
+> Náš prvý film. „Posledná šanca." AI + koncept + réžia = duša, nie slop.
+> Higgsfield zapneme AŽ keď odsúhlasíš, že toto sedí.
 
 ## Logline
 
-Mikuláš to tento rok zvládol inak. Prilieta na Ferrari, zlatý grill, diamanty,
-kožuch, cigara, tetovačka na tvári — **hood Santa**. Rozprávka v drip verzii.
+Mikuláš to tento rok zvládol inak. Grill, diamanty, kožuch, cigara, Ferrari —
+**hood Santa**. Rozprávka v drip verzii. Vtip = kontrast, zahraný vážne.
 
-## Prečo to funguje (to je tá „duša")
+## Vibe & pravidlá (v2 — opravené)
 
-Vtip nie je v tom, že „AI spravilo Santu". Vtip je v **kontraste**: najsvätejšia
-vianočná ikona vs. gangsta-rich svet, zahrané úplne vážne a filmovo. Čím
-vážnejšie a drahšie to vyzerá, tým je to vtipnejšie. To je koncept — a ten
-žiadny prompt sám od seba nevymyslí.
+- **DEŇ**, nie noc. Zimné denné svetlo.
+- **Jemný sneh** (lieta pár vločiek), nie záľaha.
+- **Strašne rýchle**, ~**10 s**, tvrdý strih. Dá sa pridať viac záberov.
+- **Rôzne miesta**, každý záber inde (ulica, auto, bar/klub, atď.).
+- **9:16 na výšku.**
 
-## Tón & referencie (reálne, na remeslo)
+## Štýl kamery (toto drží celé video)
 
-- Kinematické rap videá — Hype Williams (fisheye flex, lesk, slow-mo)
-- Vianočná akčná klasika — *Die Hard* chlad + teplé svetlá
-- Luxus — zlato, kožušina, neón, sneh vo svetle reflektorov
-- Zvuk: rolničky + trap 808 + hlboké „Ho ho ho"
+Ako keď **paparazzi / novinár** chce z diaľky rýchlo zachytiť, že sa niečo deje:
+chvejúca sa ručná kamera, **rýchly zoom-výskok (snap zoom)**, dohľadávanie
+ostrosti, trošku chaos. Energia „OMG niečo sa deje, nakrúcaj!".
 
-## Formát
+## Shot list (v2 — tvoje zábery)
 
-- **9:16 na výšku** (TikTok/IG), ~18–22 s
-- **6 scén, každá iné miesto, tvrdý strih na beat** (nie všetko v jednom klipe)
-- Každý klip 2–4 s
+**1 — Reveal (deň, ulica, jemný sneh)**
+Paparazzi pohľad z diaľky na zaparkované Ferrari. **Rýchly zoom-výskok** naň —
+a v tej chvíli z auta **vystúpi Santa**. V ruke **zbraň, vystrelí do vzduchu**.
+*(Žiadna čižma. Rovno reveal + výstrel, zachytené „novinársky".)*
 
-## Shot list (6 scén)
+**2 — Drift (deň, mesto)**
+Santa **driftuje po meste** vo Ferrari, **ruku vonku z okna**, otočí sa,
+**pozrie do kamery a ukáže zuby** (zlatý grill, úsmev). Ležérne, boss.
 
-**1 — Príchod (wide, noc, sneh)**
-Matne čierne/červené Ferrari zastaví na zasneženej mestskej ulici v noci,
-výfuk pár, neón v kaluži. Dvere sa otvoria, vystúpi červená kožušinová čižma.
-*Prečo:* sánky vymenené za Ferrari. Reveal.
+**3 — Zoom na tvár (detail)**
+Rýchly **zoom na jeho tvár** — grill, brada, cigara, okuliare, face tetovačka.
+Para z dychu v zime.
 
-**2 — Grill (extrémny detail, tvár)**
-Santa sa pomaly usmeje — **zlatý/diamantový grill** bliká, biela brada,
-dym z cigary pomaly stúpa. Oči cez tmavé okuliare.
-*Prečo:* charakter a humor v jednom zábere.
+**4 — Modelky (deň, iné miesto)**
+Santa **kráča s 3 peknými modelkami**, drží ich okolo pliec, pokojný flex,
+kráčajú k kamere. Paparazzi ich „naháňa".
 
-**3 — Iced out (detail hruď, pomalý pan)**
-Diamantové reťaze na červenom kožuchu s kožušinou, Rolex, prstene.
-Svetlo kĺže po kameňoch.
-*Prečo:* „drahé veci na sebe", flex.
+**5 — Finále na Ferrari (deň)**
+Santa **vylezie hore na Ferrari**, z **vreca vysype drahé veci** — **Louis
+Vuitton, Gucci, Prada krabice** sa vysypú. **Zoom na krabice**, čo tam je.
+Crazy flex koniec.
 
-**4 — Tetovačka (detail profil)**
-Close na tvár: jemné face tetovačky (snehová vločka-slza, drobné „XMAS"),
-para z dychu v zime, cigara.
-*Prečo:* detail, ktorý to posúva z gýču do „cool".
-
-**5 — Výstrel do vzduchu (wide, slow-mo, noc)**
-Santa zdvihne **zlatý revolver a vystrelí raz do nočnej oblohy** — záblesk,
-iskry, sneh zavíri, okoloidúci cuknú/jasajú. Čisto filmový moment, do vzduchu,
-na nikoho, slow-motion. (Ako vo filmoch — štýl, nie násilie.)
-*Prečo:* tvoj kľúčový beat. Energia, prekvapenie.
-
-**6 — Exit / outro (wide → logo)**
-Santa hodí cez plece luxusný „vrece" (Louis-style duffel s darčekmi),
-sadne do Ferrari, odíde v dyme. Caption + náš handle.
-*Outro caption:* „Ho ho ho. 🎄" + @náš_profil
+*(Voliteľné extra zábery, ak chceme natiahnuť: Santa v bare/klube flexuje;
+niekto ho prosí o darček a on vytiahne balík cashu; crew okolo neho.)*
 
 ## Wardrobe & props
 
 Červený kožuch s kožušinou · zlatý/diamantový grill · iced reťaze, Rolex,
-prstene · zlatý revolver · cigara · tmavé okuliare · face tetovačky ·
-darčekové „vrece" ako designer duffel · Ferrari.
+prstene · zbraň · cigara · tmavé okuliare · face tetovačka · vrece darčekov ·
+LV / Gucci / Prada krabice · Ferrari.
 
-## Strih & rytmus
+## Strih, zvuk, hook
 
-Rolničky → beat drop na scéne 2. Tvrdé cuty na údery. Scéna 5 (výstrel) =
-slow-mo zlom. Outro na posledný úder. Žiadne pomalé prelínačky.
+- Rolničky → trap 808 beat drop na zábere 1 (výstrel = prvý úder).
+- Tvrdé snap cuty, rýchle zoomy, 2 s na záber.
+- „Ho ho ho" + caption hore: napr. *„POV: Mikuláš má grown season."*
+- Outro: náš profil.
 
-## Hook / caption (prvé 1,5 s rozhodujú)
+## Produkčný plán — AŽ po greenlighte (kredit-smart)
 
-- „POV: Mikuláš má tento rok grown season." / „Santa šiel do seba. Doslova."
-- Text na obraze krátky, hore, čitateľný.
+1. **Statiky = look:** najprv dizajn Santu + 1 kľúčový obraz na záber (deň,
+   jemný sneh, paparazzi feel). Odsúhlasíš look → až potom ďalej.
+2. **Pohyb:** drahý model na hero zábery (reveal+výstrel, finále na aute),
+   lacnejšie na detaily. Santa konzistentný cez referenčný obraz.
+3. **Strih + zvuk:** beat, zoomy, caption, „Ho ho ho".
 
-## Produkčný plán — AŽ po tvojom greenlighte (kredit-smart)
-
-1. **Statiky = réžia:** 1 kľúčový obraz na scénu (look, svetlo, Santa dizajn).
-   Toto najprv odsúhlasíš ty — tu sa rozhodne o „duši".
-2. **Pohyb:** drahý model len na 1–2 hero zábery (príchod, výstrel), lacnejšie
-   na detaily. Konzistentný Santa cez referenčný obraz.
-3. **Strih + zvuk:** hudba, rolničky, 808, „Ho ho ho", caption.
-
-> Nič z kroku 1–3 nespúšťam, kým nepovieš „áno, presne tak".
+> Nič nespúšťam, kým nepovieš „áno, presne tak".
