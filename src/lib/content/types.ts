@@ -39,6 +39,18 @@ export type NumberedSlide = {
   bullets?: string[];
   /** Mosaic under the type. 1 image bleeds, 2-6 tile. */
   media?: Media[];
+  /**
+   * A laptop and a phone, bleeding off the bottom edge. For showing a site
+   * rather than describing one. Mutually exclusive with `media`: both would
+   * be two competing images in the same half of the slide.
+   */
+  devices?: { desktop?: Media; mobile?: Media };
+  /**
+   * A grid of labelled squares - the reference deck's app-icon wall, but
+   * carrying words. Names, not logos: a logo we do not have the file for is
+   * a logo we should not be drawing.
+   */
+  tiles?: string[];
 };
 
 export type StatementSlide = {

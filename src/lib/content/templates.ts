@@ -55,6 +55,29 @@ function mosaic(media: Media[]): string {
   </div>`;
 }
 
+/**
+ * Laptop and phone, cropped by the slide edge. The frames are drawn in CSS
+ * rather than composited from a mockup PNG, so they take the theme's colours
+ * and never arrive at the wrong resolution.
+ */
+function devices(d: { desktop?: Media; mobile?: Media }): string {
+  if (!d.desktop && !d.mobile) return '';
+  return `<div class="devices">
+    ${d.desktop ? `<div class="laptop"><div class="screen"><img src="${esc(d.desktop.src)}"></div><div class="base"></div></div>` : ''}
+    ${d.mobile ? `<div class="phone"><div class="screen"><img src="${esc(d.mobile.src)}"></div></div>` : ''}
+  </div>`;
+}
+
+/**
+ * A row of labels along the bottom edge - the steps of a process, not a list
+ * to read. Kept as chips rather than a filled grid: ten words stretched over
+ * the lower half of a 1350px slide gives each one a box it cannot fill.
+ */
+function tileWall(tiles: string[]): string {
+  if (tiles.length === 0) return '';
+  return `<div class="tiles">${tiles.slice(0, 12).map((x) => `<span>${esc(x)}</span>`).join('')}</div>`;
+}
+
 function bulletList(bullets: string[]): string {
   if (bullets.length === 0) return '';
   return `<ul class="bullets">${bullets
@@ -74,8 +97,12 @@ function slideBody(slide: Slide, autoNumber: number): string {
 
     case 'numbered': {
       const n = String(slide.number ?? autoNumber).padStart(2, '0');
-      const hasMedia = (slide.media?.length ?? 0) > 0;
-      return `<div class="body numbered${hasMedia ? ' with-media' : ''}">
+      const hasMedia =
+        (slide.media?.length ?? 0) > 0 ||
+        (slide.tiles?.length ?? 0) > 0 ||
+        Boolean(slide.devices?.desktop || slide.devices?.mobile);
+      const onlyTiles = (slide.tiles?.length ?? 0) > 0 && !slide.devices && !slide.media?.length;
+      return `<div class="body numbered${hasMedia ? ' with-media' : ''}${onlyTiles ? ' with-tiles' : ''}">
         <div class="numrow">
           <span class="num ghost">${n[0]}</span><span class="num solid">${n.slice(1)}</span>
         </div>
@@ -83,7 +110,8 @@ function slideBody(slide: Slide, autoNumber: number): string {
           slide.titleTail ? `<span class="tail">${esc(slide.titleTail)}</span>` : ''
         }</h1>
         ${bulletList(slide.bullets ?? [])}
-        ${mosaic(slide.media ?? [])}
+        ${tileWall(slide.tiles ?? [])}
+        ${slide.devices ? devices(slide.devices) : mosaic(slide.media ?? [])}
       </div>`;
     }
 
@@ -242,6 +270,41 @@ body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 }
 .c2{grid-column:span 2}.c3{grid-column:span 3}
 .r1{grid-row:span 1}.r2{grid-row:span 2}
+
+/* ---- devices ---- */
+/* The laptop sits on the baseline and the phone overlaps it, both cropped by
+   the slide edge: a screen shown whole reads as a screenshot of a screenshot,
+   a screen running off the frame reads as a thing on a desk. */
+.devices{margin-top:auto;padding-top:48px;position:relative;height:470px}
+.laptop{position:absolute;left:0;bottom:-78px;width:720px}
+.laptop .screen{
+  height:404px;overflow:hidden;border-radius:16px 16px 0 0;background:var(--line);
+  border:11px solid var(--fg);border-bottom:0;
+  box-shadow:0 30px 70px -28px rgba(0,0,0,.5);
+}
+.laptop .base{height:18px;border-radius:0 0 7px 7px;background:var(--fg);opacity:.92}
+.phone{position:absolute;right:0;bottom:-104px;width:238px;z-index:3}
+.phone .screen{
+  height:470px;overflow:hidden;border-radius:38px;background:var(--line);
+  border:10px solid var(--fg);
+  box-shadow:-18px 26px 60px -22px rgba(0,0,0,.55);
+}
+.laptop img,.phone img{width:100%;display:block}
+
+/* ---- tiles ---- */
+/* Every third tile takes the accent, so the wall has a rhythm instead of a
+   highlighted first item that looks like a selected state. */
+.tiles{
+  display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;padding-top:48px;
+  align-content:flex-end;
+}
+.tiles span{
+  border:1.5px solid var(--line);border-radius:22px;padding:22px 34px;
+  font-size:38px;font-weight:500;color:var(--fg);letter-spacing:-.01em;
+}
+/* Every third chip is filled rather than outlined, so the row has a rhythm
+   instead of one highlighted item that reads as a selected state. */
+.tiles span:nth-child(3n+2){background:var(--accent);border-color:var(--accent);color:var(--bg)}
 
 /* ---- statement ---- */
 .statement{justify-content:center}

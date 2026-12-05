@@ -11,7 +11,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { CANVAS, type CarouselSpec, type Slide } from './types';
+import { CANVAS, type CarouselSpec, type Media, type Slide } from './types';
 import { css, slideHtml } from './templates';
 import { BRAND, theme } from '../brand/tokens';
 
@@ -32,23 +32,44 @@ async function fontCss(): Promise<string> {
  * is broken once it is live.
  */
 async function resolveMedia(slides: Slide[], specDir: string): Promise<Slide[]> {
+  /**
+   * Spec paths are relative to the spec file; Chromium needs absolute file://
+   * URLs. A missing file is named here rather than rendering as a broken-image
+   * glyph nobody notices until the deck is published.
+   */
+  const abs = async (m: Media, where: string): Promise<Media> => {
+    const full = path.resolve(specDir, m.src);
+    try {
+      await fs.access(full);
+    } catch {
+      throw new Error(
+        `Slide "${where}" references an image that is not there: ${m.src} (looked in ${full})`,
+      );
+    }
+    return { ...m, src: pathToFileURL(full).href };
+  };
+
   const out: Slide[] = [];
   for (const s of slides) {
-    if (s.kind !== 'numbered' || !s.media?.length) {
+    if (s.kind !== 'numbered') {
       out.push(s);
       continue;
     }
-    const media = [];
-    for (const m of s.media) {
-      const abs = path.resolve(specDir, m.src);
-      try {
-        await fs.access(abs);
-      } catch {
-        throw new Error(`Slide "${s.title}" references an image that is not there: ${m.src} (looked in ${abs})`);
-      }
-      media.push({ ...m, src: pathToFileURL(abs).href });
+    const next: Slide = { ...s };
+    if (s.media?.length) {
+      const media: Media[] = [];
+      for (const m of s.media) media.push(await abs(m, s.title));
+      next.media = media;
     }
-    out.push({ ...s, media });
+    // Device mockups carry their own images outside `media`, and were once
+    // left relative here - the only visible symptom was two broken images.
+    if (s.devices) {
+      next.devices = {
+        ...(s.devices.desktop ? { desktop: await abs(s.devices.desktop, s.title) } : {}),
+        ...(s.devices.mobile ? { mobile: await abs(s.devices.mobile, s.title) } : {}),
+      };
+    }
+    out.push(next);
   }
   return out;
 }
