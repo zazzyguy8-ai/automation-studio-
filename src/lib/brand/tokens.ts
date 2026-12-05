@@ -75,8 +75,8 @@ const THEMES: Record<ThemeId, Theme> = {
   atelier: {
     id: 'atelier',
     name: 'Atelier',
-    note: 'Editorial / gallery. Bone paper, warm ink, burnt terracotta, ultramarine at full voltage.',
-    voltage: { hex: '#2B36E8', soft: '#8891FF', onVoltage: '#F4F0E8' },
+    note: 'The brand. Moss and dried grass, bone paper, terracotta, burnt umber. Plant beside clay.',
+    voltage: { hex: '#5E7B2E', soft: '#A8C65E', onVoltage: '#F3EFE3' },
     type: {
       display: '"Instrument Serif"',
       sans: '"Inter Tight"',
@@ -87,16 +87,18 @@ const THEMES: Record<ThemeId, Theme> = {
     // are both ultramarine. The loudest colour is the first thing seen in the
     // feed and the last thing read, and everything between it is quiet.
     surfaces: [
-      { bg: '#2B36E8', fg: '#F4F0E8', dim: '#AEB4F7', line: '#5A63EE' },
+      { bg: '#4C5D38', fg: '#F3EFE3', dim: '#BAC4A4', line: '#68794F' },
       { bg: '#F4F0E8', fg: '#17130F', dim: '#8C8176', line: '#D8D0C2' },
       { bg: '#17130F', fg: '#F4F0E8', dim: '#8C8176', line: '#3A332B' },
       { bg: '#C4552D', fg: '#FBF7F0', dim: '#F0C9B4', line: '#DD8C6B' },
       { bg: '#E8DCCB', fg: '#17130F', dim: '#877C6C', line: '#CFC0A9' },
-      { bg: '#2F4138', fg: '#F0EDE4', dim: '#9EAEA2', line: '#48584E' },
+      // Burnt umber, not a second green: two greens a deck apart read as a
+      // printing error rather than a system.
+      { bg: '#7A3A22', fg: '#F5EADF', dim: '#D4A98E', line: '#9A5537' },
     ],
     ui: {
       bg: '#F4F0E8', panel: '#FBF8F2', line: '#DFD7C8',
-      fg: '#17130F', dim: '#7A7066', accent: '#C4552D', onAccent: '#FBF7F0',
+      fg: '#17130F', dim: '#7A7066', accent: '#4C5D38', onAccent: '#F3EFE3',
     },
   },
 
@@ -215,3 +217,19 @@ export function voltageSurface(t: Theme): Required<Surface> {
   const v = t.voltage;
   return { bg: v.hex, fg: v.onVoltage, dim: v.onVoltage, line: v.onVoltage, accent: v.onVoltage };
 }
+
+/**
+ * The decided brand. Everything that renders something public - the daily
+ * carousels, the site, the favicon - reads this rather than picking a
+ * default of its own, so there is exactly one place to change if the brand
+ * ever moves. `midnight` and `terra` stay as alternates; they are complete
+ * and can be rendered, but they are not Friedmann Media.
+ */
+export const BRAND = {
+  name: 'Friedmann Media',
+  short: 'Friedmann',
+  theme: 'atelier' as ThemeId,
+  mark: 'monolith' as const,
+  domain: 'friedmann-media.com',
+  email: 'hello@friedmann-media.com',
+} as const;

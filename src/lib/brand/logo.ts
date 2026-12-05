@@ -8,6 +8,8 @@
  * black mark onto a black slide.
  */
 
+import { BRAND } from './tokens';
+
 export type MarkId = 'lineage' | 'monolith' | 'signal' | 'aperture' | 'arc';
 
 export const MARK_IDS: MarkId[] = ['lineage', 'monolith', 'signal', 'aperture', 'arc'];
@@ -65,13 +67,13 @@ function paths(id: MarkId): string {
 }
 
 /** One flat colour, no strokes: safe to knock out of any surface. */
-export function markSvg(color: string, id: MarkId = 'monolith', size?: number): string {
+export function markSvg(color: string, id: MarkId = BRAND.mark, size?: number): string {
   const dim = size ? ` width="${size}" height="${size}"` : '';
   return `<svg viewBox="0 0 100 100"${dim} fill="${color}" xmlns="http://www.w3.org/2000/svg">${paths(id)}</svg>`;
 }
 
 /** Mark plus wordmark, for a header or a letterhead. */
-export function lockupSvg(color: string, id: MarkId = 'monolith'): string {
+export function lockupSvg(color: string, id: MarkId = BRAND.mark): string {
   return `<span style="display:inline-flex;align-items:center;gap:.42em">
     ${markSvg(color, id)}
     <span style="font-weight:700;letter-spacing:-.025em">Friedmann <span style="font-weight:400;opacity:.72">Media</span></span>

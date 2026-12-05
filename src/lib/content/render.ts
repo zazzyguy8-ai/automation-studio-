@@ -13,7 +13,7 @@ import { pathToFileURL } from 'node:url';
 
 import { CANVAS, type CarouselSpec, type Slide } from './types';
 import { css, slideHtml } from './templates';
-import { theme } from '../brand/tokens';
+import { BRAND, theme } from '../brand/tokens';
 
 const REPO = path.resolve(__dirname, '..', '..', '..');
 const FONT_CSS = path.join(REPO, 'assets', 'fonts.css');
@@ -55,7 +55,7 @@ async function resolveMedia(slides: Slide[], specDir: string): Promise<Slide[]> 
 
 function document(spec: CarouselSpec, slides: Slide[], fonts: string): string {
   const t = theme(spec.theme);
-  const brand = spec.brand ?? 'Friedmann';
+  const brand = spec.brand ?? BRAND.short;
   let counter = 0;
   const body = slides
     .map((s, i) => slideHtml(s, i, slides.length, s.kind === 'numbered' ? ++counter : counter, t, brand))

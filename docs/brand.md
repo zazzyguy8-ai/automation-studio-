@@ -3,24 +3,32 @@
 Everything visual comes out of code, so a decision is made once and applied
 everywhere: the carousels, the logo, and the web app all read the same tokens.
 
-## Picking a direction
+## The brand
 
-Three palettes are live in `src/lib/brand/tokens.ts`. They are real and
-complete, not swatches — any of them can render the whole system today.
+Decided, and named once in `BRAND` at the foot of `src/lib/brand/tokens.ts`.
+Every renderer reads it rather than carrying its own default, so moving the
+brand is one edit, not a search.
 
-| id | name | reads as |
-| --- | --- | --- |
-| `atelier` | Atelier | Editorial / gallery. Bone paper, warm ink, burnt terracotta. |
-| `midnight` | Midnight | Near-black, warm cream, one electric lime. |
-| `terra` | Terra | Clay, sage, sand, charcoal. Deliberately un-techy. |
+| | |
+| --- | --- |
+| Palette | `atelier` — moss `#4C5D38`, bone `#F4F0E8`, ink `#17130F`, terracotta `#C4552D`, sand `#E8DCCB`, burnt umber `#7A3A22` |
+| Voltage | `#5E7B2E` on light surfaces, `#A8C65E` on dark |
+| Mark | `monolith` |
+| Display | Instrument Serif, italic |
+| Text | Inter Tight |
+
+Moss leads because green beside terracotta is plant beside clay, which is
+closer to what the studio claims than the ultramarine it replaced. The sixth
+surface is burnt umber rather than a second green: two greens a deck apart
+read as a printing error, not a system.
 
 A theme is not one background. `surfaces` is an ordered list the carousel
-cycles through, so slide 1 and slide 3 differ the way the reference deck moves
-orange → pink → purple — but tuned to sit next to each other in a feed.
+cycles through. Six of them, so a seven-slide deck wraps and the cover and the
+sign-off are both moss — the loudest surface is the first thing seen in the
+feed and the last thing read, and everything between it is quiet.
 
-Four marks are in `src/lib/brand/logo.ts` (`monolith`, `signal`, `aperture`,
-`arc`). Each is one flat colour with no strokes, so there is never a second
-version for small sizes or one-colour print.
+`midnight` and `terra` are still complete and still render. They are
+alternates, not the brand.
 
 ## Making a carousel
 

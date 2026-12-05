@@ -14,15 +14,15 @@ import path from 'node:path';
 
 import { siteHtml } from '../src/site/render';
 import { EN } from '../src/site/content';
-import { theme, isThemeId, THEME_IDS } from '../src/lib/brand/tokens';
+import { BRAND, theme, isThemeId, THEME_IDS } from '../src/lib/brand/tokens';
 import { MARK_IDS, type MarkId } from '../src/lib/brand/logo';
 
 const REPO = path.resolve(__dirname, '..');
 
 async function main() {
   const argv = process.argv.slice(2);
-  const themeId = argv.includes('--theme') ? argv[argv.indexOf('--theme') + 1] : 'atelier';
-  const markId = (argv.includes('--mark') ? argv[argv.indexOf('--mark') + 1] : 'monolith') as MarkId;
+  const themeId = argv.includes('--theme') ? argv[argv.indexOf('--theme') + 1] : BRAND.theme;
+  const markId = (argv.includes('--mark') ? argv[argv.indexOf('--mark') + 1] : BRAND.mark) as MarkId;
   if (!isThemeId(themeId)) throw new Error(`Unknown theme "${themeId}". Known: ${THEME_IDS.join(', ')}.`);
   if (!MARK_IDS.includes(markId)) throw new Error(`Unknown mark "${markId}". Known: ${MARK_IDS.join(', ')}.`);
 
