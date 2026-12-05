@@ -59,3 +59,35 @@ grid with the first given the most room.
 ```bash
 npm run logo-sheet          # all four marks, large, reversed, and at 18px
 ```
+
+## The site
+
+```bash
+npm run site                      # out/site/, atelier + monolith
+npm run site -- --theme midnight  # try another direction
+```
+
+The output is one `index.html` and a `fonts/` folder — nothing to install and
+nothing to run. Upload both to the Webhouse hosting for `friedmann-media.com`
+over FTP and the site is live.
+
+It reads the same tokens as the carousels, so a palette change moves the site
+and the daily posts together. That is the only reason they share a repository.
+
+The work section renders labelled empty frames until real photographs are
+dropped in. A placeholder that admits what it is cannot be mistaken for a
+finished page.
+
+## The mark
+
+`monolith` is the mark. `lineage` — the Friedmann Production wedge carrying an
+F — is the better idea on paper and keeps the two companies looking related,
+but `npm run mark-sizes` settles it: at 14 and 18px the F closes up inside the
+taper, and a favicon and a slide watermark are where a mark spends most of its
+life. The wedge is still available as a large graphic device, which keeps the
+family resemblance without asking a broken shape to carry it.
+
+```bash
+npm run mark-sizes               # lineage and monolith at 96 down to 14px
+npm run mark-sizes -- aperture   # or any other candidate
+```

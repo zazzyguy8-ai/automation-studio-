@@ -31,8 +31,11 @@ function paths(id: MarkId): string {
     // Production. evenodd cuts the F out of it, so the mark stays one colour
     // where the original needed a chrome gradient to read.
     case 'lineage':
+      // The F is deliberately small and high in the wedge. A larger one fills
+      // the taper and the counters close up below about 20px, which is the
+      // size this mark spends most of its life at.
       return `
-        <path fill-rule="evenodd" d="M4 10H96L50 94ZM38 24H68V33H47V42H60V51H47V66H38Z"/>`;
+        <path fill-rule="evenodd" d="M4 8H96L50 92ZM34 22H68V34H48V41H62V53H48V64H34Z"/>`;
 
     case 'monolith':
       return `
