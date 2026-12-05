@@ -16,7 +16,7 @@ import path from 'node:path';
 import { renderCarousel } from '../src/lib/content/render';
 import type { CarouselSpec } from '../src/lib/content/types';
 import { isThemeId } from '../src/lib/brand/tokens';
-import { configFromEnv, publishCarousel } from '../src/lib/social/instagram';
+import { InstagramError, configFromEnv, publishCarousel } from '../src/lib/social/instagram';
 import { urlsFor, verifyReachable } from '../src/lib/social/hosting';
 import { record } from '../src/lib/social/ledger';
 
@@ -110,4 +110,9 @@ async function main() {
   log(`\n  posted: ${result.permalink ?? result.mediaId}\n`);
 }
 
-main().catch((err) => fail(err instanceof Error ? (err.stack ?? err.message) : String(err)));
+main().catch((err) => {
+  // An error Instagram itself reported is a message to read, not a stack to
+  // dig through; anything else is ours and the trace is the useful part.
+  if (err instanceof InstagramError) fail(`Instagram refused it: ${err.message}`);
+  fail(err instanceof Error ? (err.stack ?? err.message) : String(err));
+});

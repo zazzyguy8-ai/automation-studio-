@@ -53,11 +53,23 @@ async function call(
     body = new URLSearchParams(init.params);
   }
 
-  const res = await fetch(url, {
-    method: init.method,
-    body,
-    headers: body ? { 'content-type': 'application/x-www-form-urlencoded' } : undefined,
-  });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: init.method,
+      body,
+      headers: body ? { 'content-type': 'application/x-www-form-urlencoded' } : undefined,
+    });
+  } catch (err) {
+    // A DNS failure, a refused connection or a proxy in the way surfaces from
+    // fetch as a bare TypeError with no URL in it, which says nothing about
+    // what was being attempted.
+    throw new InstagramError(
+      `${path}: could not reach graph.facebook.com (${(err as Error).message})`,
+      0,
+      null,
+    );
+  }
 
   const text = await res.text();
   let json: Record<string, unknown>;
