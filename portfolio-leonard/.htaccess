@@ -1,6 +1,14 @@
-# friedmann-media.com — statické portfólio
+# friedmann-media.com
 
-DirectoryIndex index.html
+# holá doména otvorí portfólio bez premenovania súboru
+DirectoryIndex agentura.html index.html
+
+# náhľadový obrázok je nahraný ako ogfortnite.jpg,
+# meta značky v stránke ukazujú na og.jpg — toto ich spojí
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^og\.jpg$ ogfortnite.jpg [L]
+</IfModule>
 
 <IfModule mod_headers.c>
   <FilesMatch "\.html$">
