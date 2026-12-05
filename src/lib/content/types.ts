@@ -1,0 +1,78 @@
+/**
+ * The shape of a carousel. A spec is plain data - a JSON file, a row in the
+ * DB, or something the copy model returned - so the same renderer serves a
+ * hand-written post and a generated one.
+ */
+
+import type { ThemeId } from '../brand/tokens';
+
+/** A photo or screenshot the slide shows. Paths are relative to the spec file. */
+export type Media = {
+  src: string;
+  /** Crop behaviour inside its frame. Default 'cover'. */
+  fit?: 'cover' | 'contain';
+  /** Focal point for the crop, e.g. '50% 20%'. Default centre. */
+  position?: string;
+  /** Optional label burned into the corner of the frame. */
+  caption?: string;
+};
+
+export type CoverSlide = {
+  kind: 'cover';
+  /** Small italic line above the headline, e.g. "What we". */
+  eyebrow?: string;
+  /** The slab. Newlines become line breaks and are respected exactly. */
+  headline: string;
+  /** Small line under the headline. */
+  sub?: string;
+};
+
+export type NumberedSlide = {
+  kind: 'numbered';
+  /** 1 renders as "01". Omit to let the renderer count from the first numbered slide. */
+  number?: number;
+  /** The slab, e.g. "WEBSITES". */
+  title: string;
+  /** Italic serif tail set beside the title, e.g. "/ AI Search". */
+  titleTail?: string;
+  /** Up to 6. Rendered as two arrowed columns. */
+  bullets?: string[];
+  /** Mosaic under the type. 1 image bleeds, 2-6 tile. */
+  media?: Media[];
+};
+
+export type StatementSlide = {
+  kind: 'statement';
+  /** Italic serif, set large. The whole slide is this one thought. */
+  quote: string;
+  attribution?: string;
+};
+
+export type CtaSlide = {
+  kind: 'cta';
+  /** Italic question above the slab, e.g. "Need something built?". */
+  eyebrow?: string;
+  headline: string;
+  /** Rendered as outlined pills. */
+  tags?: string[];
+  /** The small line and address at the foot. */
+  contactNote?: string;
+  contact?: string;
+};
+
+export type Slide = CoverSlide | NumberedSlide | StatementSlide | CtaSlide;
+
+export type CarouselSpec = {
+  /** Used for the output folder name. */
+  slug: string;
+  theme: ThemeId;
+  /** Shown as the watermark on every slide. */
+  brand?: string;
+  /** The Instagram caption. Not rendered into the image. */
+  caption?: string;
+  hashtags?: string[];
+  slides: Slide[];
+};
+
+/** Instagram's 4:5 portrait, at 2x. The largest size the feed serves. */
+export const CANVAS = { width: 1080, height: 1350, scale: 2 } as const;

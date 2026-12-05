@@ -19,12 +19,15 @@
     "test:discovery": "tsx --env-file-if-exists=.env.local scripts/test-discovery.ts",
     "test:engine": "tsx --env-file-if-exists=.env.local scripts/test-engine.ts",
     "engine": "tsx --env-file-if-exists=.env.local scripts/engine.ts",
-    "experiment": "tsx --env-file-if-exists=.env.local scripts/experiment.ts"
+    "experiment": "tsx --env-file-if-exists=.env.local scripts/experiment.ts",
+    "carousel": "tsx --env-file-if-exists=.env.local scripts/carousel.ts",
+    "logo-sheet": "tsx scripts/logo-sheet.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.65.0",
     "next": "15.5.4",
     "pg": "^8.13.1",
+    "playwright": "^1.63.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "stripe": "^22.6.2",
