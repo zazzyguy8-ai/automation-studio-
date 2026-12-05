@@ -60,7 +60,13 @@ export type CtaSlide = {
   contact?: string;
 };
 
-export type Slide = CoverSlide | NumberedSlide | StatementSlide | CtaSlide;
+/**
+ * Any slide can claim the full-bleed voltage surface instead of its place in
+ * the cycle. One per deck: the colour only reads as loud if it is rationed.
+ */
+export type SlideBase = { voltage?: boolean };
+
+export type Slide = (CoverSlide | NumberedSlide | StatementSlide | CtaSlide) & SlideBase;
 
 export type CarouselSpec = {
   /** Used for the output folder name. */

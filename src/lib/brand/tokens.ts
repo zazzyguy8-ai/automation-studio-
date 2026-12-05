@@ -11,6 +11,25 @@
  * looking like a paint catalogue.
  */
 
+/**
+ * The one high-voltage colour. Every palette here is muted by design, and a
+ * fully muted brand reads as tasteful and forgettable. This is the colour that
+ * is allowed to be loud: it carries the arrows, the live digit of the slide
+ * number, the italic tail, and one full-bleed slide per deck.
+ *
+ * It needs three values, not one. A colour bright enough to sing on bone is
+ * usually too dark on near-black, and the surface made entirely of it needs
+ * its own type colour.
+ */
+export type Voltage = {
+  /** The pure colour. Used on light surfaces and as a full-bleed surface. */
+  hex: string;
+  /** Lifted for dark surfaces, where `hex` would go muddy. */
+  soft: string;
+  /** Type colour when the whole surface is `hex`. */
+  onVoltage: string;
+};
+
 export type Surface = {
   /** Page background. */
   bg: string;
@@ -20,8 +39,11 @@ export type Surface = {
   dim: string;
   /** Hairline grid and pill borders. */
   line: string;
-  /** The one colour that is allowed to shout on this surface. */
-  accent: string;
+  /**
+   * Filled in by `surfaceAt` from the theme's voltage, so a surface can never
+   * be authored with an accent that is unreadable on its own background.
+   */
+  accent?: string;
 };
 
 export type ThemeId = 'atelier' | 'midnight' | 'terra';
@@ -31,6 +53,7 @@ export type Theme = {
   name: string;
   /** One line a human can judge the direction by. */
   note: string;
+  voltage: Voltage;
   type: {
     /** Display face: the italic eyebrow and any editorial flourish. */
     display: string;
@@ -52,7 +75,8 @@ const THEMES: Record<ThemeId, Theme> = {
   atelier: {
     id: 'atelier',
     name: 'Atelier',
-    note: 'Editorial / gallery. Bone paper, warm ink, burnt terracotta.',
+    note: 'Editorial / gallery. Bone paper, warm ink, burnt terracotta, ultramarine at full voltage.',
+    voltage: { hex: '#2B36E8', soft: '#8891FF', onVoltage: '#F4F0E8' },
     type: {
       display: '"Instrument Serif"',
       sans: '"Inter Tight"',
@@ -60,12 +84,12 @@ const THEMES: Record<ThemeId, Theme> = {
       headlineTracking: -0.035,
     },
     surfaces: [
-      { bg: '#C4552D', fg: '#FBF7F0', dim: '#F0C9B4', line: '#DD8C6B', accent: '#FBF7F0' },
-      { bg: '#F4F0E8', fg: '#17130F', dim: '#8C8176', line: '#D8D0C2', accent: '#C4552D' },
-      { bg: '#17130F', fg: '#F4F0E8', dim: '#8C8176', line: '#3A332B', accent: '#E0A05C' },
-      { bg: '#2F4138', fg: '#F0EDE4', dim: '#9EAEA2', line: '#48584E', accent: '#E0A05C' },
-      { bg: '#E8DCCB', fg: '#17130F', dim: '#877C6C', line: '#CFC0A9', accent: '#C4552D' },
-      { bg: '#C4552D', fg: '#FBF7F0', dim: '#F0C9B4', line: '#DD8C6B', accent: '#FBF7F0' },
+      { bg: '#C4552D', fg: '#FBF7F0', dim: '#F0C9B4', line: '#DD8C6B' },
+      { bg: '#F4F0E8', fg: '#17130F', dim: '#8C8176', line: '#D8D0C2' },
+      { bg: '#17130F', fg: '#F4F0E8', dim: '#8C8176', line: '#3A332B' },
+      { bg: '#2F4138', fg: '#F0EDE4', dim: '#9EAEA2', line: '#48584E' },
+      { bg: '#E8DCCB', fg: '#17130F', dim: '#877C6C', line: '#CFC0A9' },
+      { bg: '#C4552D', fg: '#FBF7F0', dim: '#F0C9B4', line: '#DD8C6B' },
     ],
     ui: {
       bg: '#F4F0E8', panel: '#FBF8F2', line: '#DFD7C8',
@@ -77,7 +101,8 @@ const THEMES: Record<ThemeId, Theme> = {
   midnight: {
     id: 'midnight',
     name: 'Midnight',
-    note: 'Dark and expensive. Near-black, warm cream, one electric accent.',
+    note: 'Dark and expensive. Near-black, warm cream, acid lime at full voltage.',
+    voltage: { hex: '#CBF24A', soft: '#CBF24A', onVoltage: '#0B0B0C' },
     type: {
       display: '"Fraunces"',
       sans: '"Inter Tight"',
@@ -85,12 +110,12 @@ const THEMES: Record<ThemeId, Theme> = {
       headlineTracking: -0.04,
     },
     surfaces: [
-      { bg: '#0B0B0C', fg: '#EDE7DC', dim: '#6F6B64', line: '#232326', accent: '#CBF24A' },
-      { bg: '#141417', fg: '#EDE7DC', dim: '#76726B', line: '#2A2A2E', accent: '#CBF24A' },
-      { bg: '#CBF24A', fg: '#0B0B0C', dim: '#4C5A1B', line: '#A8CC33', accent: '#0B0B0C' },
-      { bg: '#1B1A24', fg: '#EDE7DC', dim: '#7B7790', line: '#2F2E3C', accent: '#CBF24A' },
-      { bg: '#EDE7DC', fg: '#0B0B0C', dim: '#807A70', line: '#D5CDBF', accent: '#0B0B0C' },
-      { bg: '#0B0B0C', fg: '#EDE7DC', dim: '#6F6B64', line: '#232326', accent: '#CBF24A' },
+      { bg: '#0B0B0C', fg: '#EDE7DC', dim: '#6F6B64', line: '#232326' },
+      { bg: '#141417', fg: '#EDE7DC', dim: '#76726B', line: '#2A2A2E' },
+      { bg: '#CBF24A', fg: '#0B0B0C', dim: '#4C5A1B', line: '#A8CC33' },
+      { bg: '#1B1A24', fg: '#EDE7DC', dim: '#7B7790', line: '#2F2E3C' },
+      { bg: '#EDE7DC', fg: '#0B0B0C', dim: '#807A70', line: '#D5CDBF' },
+      { bg: '#0B0B0C', fg: '#EDE7DC', dim: '#6F6B64', line: '#232326' },
     ],
     ui: {
       bg: '#0B0B0C', panel: '#141417', line: '#26262A',
@@ -102,7 +127,8 @@ const THEMES: Record<ThemeId, Theme> = {
   terra: {
     id: 'terra',
     name: 'Terra',
-    note: 'Earthy and handmade. Clay, sage, sand, charcoal. Anti-tech on purpose.',
+    note: 'Earthy and handmade. Clay, sage, sand, charcoal, and a signal orange that is not.',
+    voltage: { hex: '#FF5A1F', soft: '#FF8A52', onVoltage: '#2A2724' },
     type: {
       display: '"Newsreader"',
       sans: '"Archivo"',
@@ -110,12 +136,12 @@ const THEMES: Record<ThemeId, Theme> = {
       headlineTracking: -0.03,
     },
     surfaces: [
-      { bg: '#B2654A', fg: '#F6EFE2', dim: '#E0B9A4', line: '#C98870', accent: '#F6EFE2' },
-      { bg: '#E3D9C6', fg: '#2A2724', dim: '#867F72', line: '#CCBFA6', accent: '#B2654A' },
-      { bg: '#6E7B5F', fg: '#F6EFE2', dim: '#C2CBB4', line: '#8A9579', accent: '#E8C87A' },
-      { bg: '#2A2724', fg: '#E3D9C6', dim: '#8A8277', line: '#423E39', accent: '#E8C87A' },
-      { bg: '#E8C87A', fg: '#2A2724', dim: '#8A7742', line: '#D3AE5C', accent: '#B2654A' },
-      { bg: '#B2654A', fg: '#F6EFE2', dim: '#E0B9A4', line: '#C98870', accent: '#F6EFE2' },
+      { bg: '#B2654A', fg: '#F6EFE2', dim: '#E0B9A4', line: '#C98870' },
+      { bg: '#E3D9C6', fg: '#2A2724', dim: '#867F72', line: '#CCBFA6' },
+      { bg: '#6E7B5F', fg: '#F6EFE2', dim: '#C2CBB4', line: '#8A9579' },
+      { bg: '#2A2724', fg: '#E3D9C6', dim: '#8A8277', line: '#423E39' },
+      { bg: '#E8C87A', fg: '#2A2724', dim: '#8A7742', line: '#D3AE5C' },
+      { bg: '#B2654A', fg: '#F6EFE2', dim: '#E0B9A4', line: '#C98870' },
     ],
     ui: {
       bg: '#E3D9C6', panel: '#EFE8DA', line: '#D2C6AF',
@@ -142,7 +168,47 @@ export function theme(id: string): Theme {
   return THEMES[id];
 }
 
-/** Surfaces cycle, so a 9-slide carousel on a 6-surface theme still works. */
-export function surfaceAt(t: Theme, index: number): Surface {
-  return t.surfaces[index % t.surfaces.length];
+/** Relative luminance of a hex colour, 0..1. WCAG definition. */
+function luminance(hex: string): number {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** WCAG contrast ratio, 1..21. */
+function contrast(a: string, b: string): number {
+  const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+}
+
+/**
+ * Surfaces cycle, so a 9-slide carousel on a 6-surface theme still works.
+ *
+ * The accent is measured, not authored. The voltage has two tunings and the
+ * better-contrasting one wins; if neither clears 3:1 the surface simply does
+ * without. That last clause matters: ultramarine on terracotta scores about
+ * 2:1 and vibrates rather than reads, and a rule that always returns an accent
+ * would have shipped it. A surface with no voltage is correct - the colour
+ * only lands because it is rationed.
+ */
+const MIN_ACCENT_CONTRAST = 3;
+
+export function surfaceAt(t: Theme, index: number): Required<Surface> {
+  const s = t.surfaces[index % t.surfaces.length];
+  if (s.bg.toLowerCase() === t.voltage.hex.toLowerCase()) {
+    return { ...s, accent: t.voltage.onVoltage };
+  }
+  const best = [t.voltage.hex, t.voltage.soft].sort(
+    (a, b) => contrast(b, s.bg) - contrast(a, s.bg),
+  )[0];
+  return { ...s, accent: contrast(best, s.bg) >= MIN_ACCENT_CONTRAST ? best : s.fg };
+}
+
+/** The full-bleed voltage surface, for the one slide per deck that shouts. */
+export function voltageSurface(t: Theme): Required<Surface> {
+  const v = t.voltage;
+  return { bg: v.hex, fg: v.onVoltage, dim: v.onVoltage, line: v.onVoltage, accent: v.onVoltage };
 }

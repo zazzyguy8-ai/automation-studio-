@@ -7,7 +7,7 @@
  */
 
 import { CANVAS, type Media, type Slide } from './types';
-import { surfaceAt, type Surface, type Theme } from '../brand/tokens';
+import { surfaceAt, voltageSurface, type Surface, type Theme } from '../brand/tokens';
 import { markSvg } from '../brand/logo';
 
 /** HTML-escape. Copy is user data and may contain & or <. */
@@ -127,7 +127,7 @@ export function slideHtml(
   t: Theme,
   brand: string,
 ): string {
-  const s: Surface = surfaceAt(t, index);
+  const s: Surface = slide.voltage ? voltageSurface(t) : surfaceAt(t, index);
   const vars = `--bg:${s.bg};--fg:${s.fg};--dim:${s.dim};--line:${s.line};--accent:${s.accent}`;
   return `<section class="slide ${slide.kind}" style="${vars}">
     <div class="rules" aria-hidden="true"></div>
@@ -202,7 +202,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 .slab .tail{
   font-family:${t.type.display},Georgia,serif;font-style:italic;font-weight:400;
   text-transform:none;letter-spacing:-.01em;font-size:.52em;margin-left:.12em;
-  vertical-align:.08em;opacity:.9;
+  vertical-align:.08em;color:var(--accent);
 }
 .sub{font-size:30px;color:var(--dim);margin-top:28px;max-width:72%;line-height:1.35}
 
@@ -215,6 +215,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 .numrow{display:flex;justify-content:flex-end;align-items:baseline;margin-top:-8px}
 .num{font-size:150px;font-weight:${t.type.headlineWeight};line-height:1;letter-spacing:-.04em}
 .num.ghost{opacity:.22;margin-right:22px}
+.num.solid{color:var(--accent)}
 .numbered .slab{margin-top:28px}
 /* With no mosaic to fill the lower half, centre the type block instead of
    leaving a third of the slide empty under it. */
@@ -248,15 +249,17 @@ body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
   font-family:${t.type.display},Georgia,serif;font-style:italic;font-weight:400;
   font-size:104px;line-height:1.06;letter-spacing:-.02em;
 }
-.attr{margin-top:44px;font-size:28px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.attr{margin-top:44px;font-size:28px;color:var(--dim);opacity:.75;letter-spacing:.08em;text-transform:uppercase}
 
 /* ---- cta ---- */
 .cta{justify-content:center}
 .tags{display:flex;flex-wrap:wrap;gap:14px;margin-top:52px}
 .pill{
-  border:1.5px solid var(--line);border-radius:999px;padding:12px 28px;
+  border:1.5px solid var(--accent);border-radius:999px;padding:12px 28px;
   font-size:27px;font-weight:500;color:var(--fg);
 }
+/* One filled pill gives the row a head, so it reads as a menu and not a list. */
+.pill:first-child{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .contact{margin-top:auto;padding-top:48px}
 .cnote{font-size:22px;color:var(--dim);margin-bottom:8px}
 .caddr{font-size:34px;font-weight:600;letter-spacing:-.01em}

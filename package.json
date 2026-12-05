@@ -21,7 +21,8 @@
     "engine": "tsx --env-file-if-exists=.env.local scripts/engine.ts",
     "experiment": "tsx --env-file-if-exists=.env.local scripts/experiment.ts",
     "carousel": "tsx --env-file-if-exists=.env.local scripts/carousel.ts",
-    "logo-sheet": "tsx scripts/logo-sheet.ts"
+    "logo-sheet": "tsx scripts/logo-sheet.ts",
+    "accent-study": "tsx scripts/accent-study.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.65.0",

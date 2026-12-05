@@ -3,7 +3,13 @@
   "theme": "atelier",
   "brand": "Friedmann",
   "caption": "Human taste. Machine speed.\n\nWe build brands, campaigns and films with AI in the loop and a human holding the pen. Six things we make, and how.\n\nTell us what you're building -> hello@friedmann-media.com",
-  "hashtags": ["aicreative", "brandidentity", "artdirection", "aivideo", "creativestudio"],
+  "hashtags": [
+    "aicreative",
+    "brandidentity",
+    "artdirection",
+    "aivideo",
+    "creativestudio"
+  ],
   "slides": [
     {
       "kind": "cover",
@@ -21,9 +27,16 @@
         "Launch assets, end to end"
       ],
       "media": [
-        { "src": "media/placeholder-1.png", "caption": "Spot / 30s" },
-        { "src": "media/placeholder-2.png" },
-        { "src": "media/placeholder-3.png" }
+        {
+          "src": "media/placeholder-1.png",
+          "caption": "Spot / 30s"
+        },
+        {
+          "src": "media/placeholder-2.png"
+        },
+        {
+          "src": "media/placeholder-3.png"
+        }
       ]
     },
     {
@@ -36,16 +49,25 @@
         "Guidelines that hold"
       ],
       "media": [
-        { "src": "media/placeholder-4.png" },
-        { "src": "media/placeholder-5.png" },
-        { "src": "media/placeholder-6.png" },
-        { "src": "media/placeholder-1.png" }
+        {
+          "src": "media/placeholder-4.png"
+        },
+        {
+          "src": "media/placeholder-5.png"
+        },
+        {
+          "src": "media/placeholder-6.png"
+        },
+        {
+          "src": "media/placeholder-1.png"
+        }
       ]
     },
     {
       "kind": "statement",
       "quote": "The model is a brush.\nSomebody still has to\nknow what to paint.",
-      "attribution": "Friedmann Media"
+      "attribution": "Friedmann Media",
+      "voltage": true
     },
     {
       "kind": "numbered",
@@ -68,13 +90,24 @@
         "Motion and interaction",
         "Built to ship, not to pitch"
       ],
-      "media": [{ "src": "media/placeholder-2.png", "caption": "friedmann-media.com" }]
+      "media": [
+        {
+          "src": "media/placeholder-2.png",
+          "caption": "friedmann-media.com"
+        }
+      ]
     },
     {
       "kind": "cta",
       "eyebrow": "Need something made?",
       "headline": "LET'S TALK",
-      "tags": ["Campaigns", "Branding", "Content", "Web", "AI Film"],
+      "tags": [
+        "Campaigns",
+        "Branding",
+        "Content",
+        "Web",
+        "AI Film"
+      ],
       "contactNote": "Tell us what you're building",
       "contact": "hello@friedmann-media.com"
     }
