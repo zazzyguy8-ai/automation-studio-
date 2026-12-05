@@ -101,20 +101,33 @@ export function pageHtml(
  * they want; the renderer is responsible for it not running off the slide.
  * Runs in the page, after fonts are ready, so the measurements are real.
  */
+/**
+ * Set every `.fit` headline to the size that fills its column.
+ *
+ * It grows as well as shrinks. Shrinking alone was the obvious half: it stops
+ * long copy running off the slide, but it leaves a one-word headline like
+ * BRIEF sitting at the same size as CAMPAIGNS and looking like a caption that
+ * lost its way. Filling the measure is what makes the slides look set rather
+ * than typed, and the measurement happens in the page, after fonts are ready,
+ * so it is the real width and not an estimate.
+ */
 export const FIT = `() => {
-  const shrink = (el, start, min) => {
-    let size = start;
-    el.style.fontSize = size + 'px';
+  const fill = (el, min, max) => {
     const room = el.parentElement.clientWidth;
-    while (size > min && el.scrollWidth > room) {
-      size -= 2;
+    const fits = (size) => {
       el.style.fontSize = size + 'px';
+      return el.scrollWidth <= room;
+    };
+    // Coarse pass by doubling bounds, then a binary search: stepping 2px at a
+    // time from 190 to 260 is forty reflows per headline.
+    let lo = min, hi = max;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      if (fits(mid)) lo = mid; else hi = mid - 1;
     }
-    return size;
+    el.style.fontSize = lo + 'px';
   };
-  for (const el of document.querySelectorAll('.slab.fit')) {
-    shrink(el, parseFloat(getComputedStyle(el).fontSize), 48);
-  }
+  for (const el of document.querySelectorAll('.slab.fit')) fill(el, 48, 260);
   for (const el of document.querySelectorAll('.fit-quote')) {
     const box = el.parentElement;
     let size = parseFloat(getComputedStyle(el).fontSize);

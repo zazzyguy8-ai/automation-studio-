@@ -1,0 +1,79 @@
+{
+  "slug": "how-it-goes",
+  "theme": "atelier",
+  "brand": "Friedmann",
+  "topic": "process / the four steps, written so a client knows what the week looks like",
+  "caption": "How it actually goes.\n\nFour steps. One call to agree what the thing is for, two or three routes far enough apart to be a real choice, the chosen one built, and files that open.\n\nNo discovery phase that bills for a month. If a misunderstanding is going to happen, we would rather it cost an email than a week.\n\nTell us what you're building — hello@friedmann-media.com",
+  "hashtags": ["creativestudio", "artdirection", "designprocess", "branding", "advertising"],
+  "slides": [
+    {
+      "kind": "cover",
+      "eyebrow": "How it",
+      "headline": "ACTUALLY GOES",
+      "sub": "Four steps, and none of them is a discovery phase that bills for a month."
+    },
+    {
+      "kind": "numbered",
+      "title": "BRIEF",
+      "bullets": [
+        "One call",
+        "What it is for",
+        "Who it is aimed at",
+        "What it must not look like"
+      ],
+      "media": [
+        { "src": "media/street-night.webp", "position": "50% 38%" },
+        { "src": "media/portrait-black.webp", "position": "50% 26%" }
+      ]
+    },
+    {
+      "kind": "numbered",
+      "title": "DIRECTION",
+      "bullets": [
+        "Two or three routes",
+        "Far enough apart to choose",
+        "You pick one",
+        "The others get thrown away"
+      ],
+      "tiles": ["Reference", "Palette", "Type", "Casting", "Light", "Pace"]
+    },
+    {
+      "kind": "statement",
+      "quote": "Fast is not the same\nas rushed. Fast is\nknowing what to cut.",
+      "attribution": "Friedmann Media"
+    },
+    {
+      "kind": "numbered",
+      "title": "MAKE",
+      "bullets": [
+        "Shot or generated",
+        "Whichever serves the frame",
+        "You see it halfway",
+        "While changing it is cheap"
+      ],
+      "media": [
+        { "src": "media/film-highway.webp", "position": "50% 44%" },
+        { "src": "media/cinema-seats.webp", "position": "50% 32%" }
+      ]
+    },
+    {
+      "kind": "numbered",
+      "title": "HAND OVER",
+      "bullets": [
+        "Files that open",
+        "Named how you will search",
+        "Every ratio you need",
+        "The system written down"
+      ],
+      "tiles": ["Masters", "Cutdowns", "9:16", "4:5", "16:9", "Stills", "Source", "Guidelines"]
+    },
+    {
+      "kind": "cta",
+      "eyebrow": "Need something made?",
+      "headline": "LET'S TALK",
+      "tags": ["Campaigns", "Branding", "Content", "Web", "AI Film"],
+      "contactNote": "Tell us what you're building",
+      "contact": "hello@friedmann-media.com"
+    }
+  ]
+}
