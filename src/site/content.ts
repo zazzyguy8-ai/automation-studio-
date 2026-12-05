@@ -6,6 +6,24 @@
 
 export type Service = { n: string; title: string; tail?: string; body: string; points: string[] };
 
+/**
+ * CLAIMS THAT NEED A HUMAN.
+ *
+ * Anything in `credentials` is a factual statement about a real company on a
+ * public page, so nothing goes in it that was not seen on
+ * friedmann-production.sk. Years in business, project counts and client
+ * relationships are exactly the kind of thing a generator will invent
+ * plausibly - an earlier draft of this file claimed "fifteen years of
+ * production" on no evidence at all. Richard confirms or corrects this list;
+ * it is not for the composer to fill.
+ */
+export type Credentials = {
+  /** Work visible in the existing portfolio. Names only, no claims about scope. */
+  seenInPortfolio: string[];
+  /** Left empty on purpose until confirmed. Do not guess. */
+  yearsTrading?: string;
+};
+
 export type SiteContent = {
   lang: string;
   title: string;
@@ -14,6 +32,8 @@ export type SiteContent = {
   hero: { eyebrow: string; headline: string; sub: string };
   services: { kicker: string; items: Service[] };
   statement: { quote: string; attribution: string };
+  credentials: Credentials;
+  process: { kicker: string; headline: string; steps: { n: string; title: string; body: string }[] };
   work: { kicker: string; headline: string; note: string };
   contact: { eyebrow: string; headline: string; note: string; email: string; tags: string[] };
   footer: { company: string; address: string; lines: string[] };
@@ -26,6 +46,7 @@ export const EN: SiteContent = {
     'A creative studio where human art direction leads and AI does the lifting. Campaigns, branding, daily content and web.',
   nav: [
     { label: 'What we build', href: '#build' },
+    { label: 'How it goes', href: '#how' },
     { label: 'Work', href: '#work' },
     { label: 'Contact', href: '#contact' },
   ],
@@ -33,6 +54,20 @@ export const EN: SiteContent = {
     eyebrow: 'Human taste.',
     headline: 'MACHINE\nSPEED',
     sub: 'A creative studio where the art direction is human and the lifting is not. Campaigns, brands, films and sites — made at a pace that used to be impossible.',
+  },
+  credentials: {
+    // Seen in the Friedmann Production portfolio. Nothing added to it.
+    seenInPortfolio: ['BMW Motorrad', 'MINI', 'Norwit Racing', 'Dakar Rally', 'Kubota', 'Bomag'],
+  },
+  process: {
+    kicker: 'How it goes',
+    headline: 'FOUR\nSTEPS',
+    steps: [
+      { n: '01', title: 'Brief', body: 'One call. What it is for, who it is aimed at, what it must not look like. We write it down and send it back, so a misunderstanding costs an email and not a week.' },
+      { n: '02', title: 'Direction', body: 'Two or three routes, far enough apart to be a real choice. You pick one and we throw the others away rather than blending them into mush.' },
+      { n: '03', title: 'Make', body: 'The chosen route, built. You see it at the halfway point, not at the end, because that is when changing it is still cheap.' },
+      { n: '04', title: 'Hand over', body: 'Files that open, named the way you will search for them, with the system written down so the next person does not have to guess.' },
+    ],
   },
   services: {
     kicker: 'What we build',
@@ -72,7 +107,7 @@ export const EN: SiteContent = {
   work: {
     kicker: 'Selected work',
     headline: 'MADE\nRECENTLY',
-    note: 'Fifteen years of production behind the studio — BMW Motorrad, MINI, Dakar racing, event builds across Slovakia.',
+    note: 'Roadshows, liveries, launches and event builds, made in Slovakia and run across Europe.',
   },
   contact: {
     eyebrow: 'Need something made?',

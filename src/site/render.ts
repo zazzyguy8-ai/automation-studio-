@@ -145,6 +145,28 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .svc-p li{display:flex;gap:11px;font-size:clamp(14px,1.15vw,17px)}
 .svc-p span{color:var(--bone-accent)}
 
+/* ---------- credentials rail ---------- */
+.creds{background:var(--ink-bg);color:var(--ink-fg);padding:0;overflow:hidden}
+.creds-rail{display:flex;gap:clamp(28px,5vw,72px);align-items:center;
+            padding:26px var(--pad);flex-wrap:wrap;
+            font-size:clamp(13px,1.15vw,17px);letter-spacing:.14em;
+            text-transform:uppercase;color:var(--ink-dim)}
+
+/* ---------- process ---------- */
+.how{background:var(--sand-bg);color:var(--sand-fg);--line:var(--sand-line)}
+.how h2{font-size:clamp(46px,10vw,150px)}
+.steps{list-style:none;margin-top:clamp(36px,5vw,64px);
+       display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(30px,4vw,56px)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.steps .sn{font-size:clamp(32px,3.6vw,52px);font-weight:${t.type.headlineWeight};
+           letter-spacing:-.04em;line-height:1;display:block}
+.steps .sn{color:var(--sand-accent)}
+/* Ghost zero, live digit, exactly as the slides number themselves. */
+.steps .sn em{font-style:normal;color:var(--sand-fg);opacity:.22}
+.steps h3{margin-top:10px;font-size:clamp(24px,2.6vw,36px);font-weight:700;letter-spacing:-.02em}
+.steps p{margin-top:10px;font-size:clamp(15px,1.3vw,18px);line-height:1.55;
+         color:var(--sand-dim);max-width:44ch}
+
 /* ---------- statement ---------- */
 .say{background:var(--clay-bg);color:var(--clay-fg);--line:var(--clay-line);text-align:left}
 .say blockquote{font-family:var(--display);font-style:italic;
@@ -214,9 +236,27 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
   <div class="svcs">${c.services.items.map((s) => serviceBlock(s, t)).join('')}</div>
 </section>
 
+<section class="creds">
+  <div class="creds-rail">
+    ${c.credentials.seenInPortfolio.map((n) => `<span>${esc(n)}</span>`).join('')}
+  </div>
+</section>
+
 <section class="say ruled">
   <blockquote>${br(c.statement.quote)}</blockquote>
   <cite>${esc(c.statement.attribution)}</cite>
+</section>
+
+<section class="how ruled" id="how">
+  <p class="kicker">${esc(c.process.kicker)}</p>
+  <h2 class="slab">${br(c.process.headline)}</h2>
+  <ol class="steps">
+    ${c.process.steps.map((st) => `<li>
+      <span class="sn"><em>${st.n[0]}</em>${st.n.slice(1)}</span>
+      <h3>${esc(st.title)}</h3>
+      <p>${esc(st.body)}</p>
+    </li>`).join('')}
+  </ol>
 </section>
 
 <section class="work ruled" id="work">
