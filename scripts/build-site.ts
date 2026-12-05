@@ -26,12 +26,13 @@ const REPO = path.resolve(__dirname, '..');
  * listing would reshuffle the page every time a file is added.
  */
 const WORK = [
-  'street-night.webp',
-  'studio-monitors.webp',
-  'product-bag.jpg',
-  'cinema-seats.webp',
-  'film-highway.webp',
+  // The last two slots in the grid are the wide ones, so the two landscape
+  // frames go there. A tall portrait in a 4:3 tile is cropped to a chin.
   'portrait-black.webp',
+  'studio-monitors.webp',
+  'cinema-seats.webp',
+  'street-night.webp',
+  'film-highway.webp',
 ];
 
 async function main() {

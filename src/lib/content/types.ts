@@ -4,7 +4,7 @@
  * hand-written post and a generated one.
  */
 
-import type { ThemeId } from '../brand/tokens';
+import type { SurfaceRole, ThemeId } from '../brand/tokens';
 
 /** A photo or screenshot the slide shows. Paths are relative to the spec file. */
 export type Media = {
@@ -73,10 +73,19 @@ export type CtaSlide = {
 };
 
 /**
- * Any slide can claim the full-bleed voltage surface instead of its place in
- * the cycle. One per deck: the colour only reads as loud if it is rationed.
+ * Any slide can claim the full-bleed voltage surface instead of the one its
+ * kind would take. One per deck: the colour only reads as loud if it is
+ * rationed.
  */
-export type SlideBase = { voltage?: boolean };
+export type SlideBase = {
+  voltage?: boolean;
+  /**
+   * Override the colour role this slide gets from its kind - to spend `alt`
+   * on one slide of a long deck, say. A deck where every slide sets its own
+   * has no rhythm left to break.
+   */
+  surface?: SurfaceRole;
+};
 
 export type Slide = (CoverSlide | NumberedSlide | StatementSlide | CtaSlide) & SlideBase;
 

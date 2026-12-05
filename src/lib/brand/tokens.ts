@@ -48,6 +48,18 @@ export type Surface = {
 
 export type ThemeId = 'atelier' | 'midnight' | 'terra';
 
+/**
+ * What a slide's colour means, rather than which colour it is.
+ *
+ * A deck used to take the next surface in the list on every slide. Six
+ * backgrounds across seven slides does not read as a system - it reads as six
+ * separate posts that happen to share a typeface. Roles give a deck a shape
+ * instead: the brand colour opens and closes it, the body sits on one
+ * surface, and `break` is spent once, in the middle, where it means
+ * something.
+ */
+export type SurfaceRole = 'brand' | 'base' | 'alt' | 'break';
+
 export type Theme = {
   id: ThemeId;
   name: string;
@@ -64,8 +76,10 @@ export type Theme = {
     /** Tracking for those headlines, in em. Heavy faces need negative. */
     headlineTracking: number;
   };
-  /** Cycled across slides, in order. Index 0 is the cover. */
+  /** The theme's full set. Decks reach them through `roles`, not by index. */
   surfaces: Surface[];
+  /** Which surface each role resolves to, as an index into `surfaces`. */
+  roles: Record<SurfaceRole, number>;
   /** Used for the web app chrome and anywhere a single pair is needed. */
   ui: { bg: string; panel: string; line: string; fg: string; dim: string; accent: string; onAccent: string };
 };
@@ -96,6 +110,7 @@ const THEMES: Record<ThemeId, Theme> = {
       // printing error rather than a system.
       { bg: '#7A3A22', fg: '#F5EADF', dim: '#D4A98E', line: '#9A5537' },
     ],
+    roles: { brand: 0, base: 1, alt: 2, break: 3 },
     ui: {
       bg: '#F4F0E8', panel: '#FBF8F2', line: '#DFD7C8',
       fg: '#17130F', dim: '#7A7066', accent: '#4C5D38', onAccent: '#F3EFE3',
@@ -122,6 +137,7 @@ const THEMES: Record<ThemeId, Theme> = {
       { bg: '#EDE7DC', fg: '#0B0B0C', dim: '#807A70', line: '#D5CDBF' },
       { bg: '#0B0B0C', fg: '#EDE7DC', dim: '#6F6B64', line: '#232326' },
     ],
+    roles: { brand: 0, base: 1, alt: 4, break: 2 },
     ui: {
       bg: '#0B0B0C', panel: '#141417', line: '#26262A',
       fg: '#EDE7DC', dim: '#76726B', accent: '#CBF24A', onAccent: '#0B0B0C',
@@ -148,6 +164,7 @@ const THEMES: Record<ThemeId, Theme> = {
       { bg: '#E8C87A', fg: '#2A2724', dim: '#8A7742', line: '#D3AE5C' },
       { bg: '#B2654A', fg: '#F6EFE2', dim: '#E0B9A4', line: '#C98870' },
     ],
+    roles: { brand: 0, base: 1, alt: 3, break: 2 },
     ui: {
       bg: '#E3D9C6', panel: '#EFE8DA', line: '#D2C6AF',
       fg: '#2A2724', dim: '#7C7467', accent: '#B2654A', onAccent: '#F6EFE2',
@@ -200,6 +217,11 @@ function contrast(a: string, b: string): number {
  * only lands because it is rationed.
  */
 const MIN_ACCENT_CONTRAST = 3;
+
+/** The surface a role resolves to, accent measured the same way as any other. */
+export function surfaceFor(t: Theme, role: SurfaceRole): Required<Surface> {
+  return surfaceAt(t, t.roles[role]);
+}
 
 export function surfaceAt(t: Theme, index: number): Required<Surface> {
   const s = t.surfaces[index % t.surfaces.length];

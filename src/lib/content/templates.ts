@@ -7,7 +7,7 @@
  */
 
 import { CANVAS, type Media, type Slide } from './types';
-import { BRAND, surfaceAt, voltageSurface, type Surface, type Theme } from '../brand/tokens';
+import { BRAND, surfaceFor, voltageSurface, type Surface, type SurfaceRole, type Theme } from '../brand/tokens';
 import { markSvg } from '../brand/logo';
 
 /** HTML-escape. Copy is user data and may contain & or <. */
@@ -158,6 +158,21 @@ function showMarkTop(slide: Slide): boolean {
   return slide.kind === 'numbered';
 }
 
+/**
+ * The colour a slide takes, from what it is rather than where it sits.
+ *
+ * Cover and call to action are the brand colour, so the deck opens and closes
+ * on it. The statement is the one break. Everything else shares a surface:
+ * the photographs supply the variety, and four slides that agree on a
+ * background are what makes them read as one post.
+ */
+function roleOf(slide: Slide): SurfaceRole {
+  if (slide.surface) return slide.surface;
+  if (slide.kind === 'cover' || slide.kind === 'cta') return 'brand';
+  if (slide.kind === 'statement') return 'break';
+  return 'base';
+}
+
 export function slideHtml(
   slide: Slide,
   index: number,
@@ -166,7 +181,7 @@ export function slideHtml(
   t: Theme,
   brand: string,
 ): string {
-  const s: Surface = slide.voltage ? voltageSurface(t) : surfaceAt(t, index);
+  const s: Surface = slide.voltage ? voltageSurface(t) : surfaceFor(t, roleOf(slide));
   const vars = `--bg:${s.bg};--fg:${s.fg};--dim:${s.dim};--line:${s.line};--accent:${s.accent}`;
   return `<section class="slide ${slide.kind}" style="${vars}">
     <div class="rules" aria-hidden="true"></div>

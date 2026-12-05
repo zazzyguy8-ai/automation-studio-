@@ -36,13 +36,35 @@ function serviceBlock(s: Service, t: Theme): string {
  * than stock: a placeholder that admits what it is cannot be mistaken for a
  * finished page and shipped by accident.
  */
+/**
+ * The work grid.
+ *
+ * Spans rather than a fixed three columns, because the number of photographs
+ * changes and a row that ends one short leaves a hole in the page. Six go
+ * three-up, five go three then two, four go two-up - the last row is always
+ * full, and the wider tiles get a wider crop instead of a taller one.
+ */
+const TILE_SPANS: Record<number, number[]> = {
+  1: [6],
+  2: [3, 3],
+  3: [2, 2, 2],
+  4: [3, 3, 3, 3],
+  5: [2, 2, 2, 3, 3],
+  6: [2, 2, 2, 2, 2, 2],
+};
+
 function workTiles(images: string[]): string {
   if (images.length === 0) {
     return `<div class="tiles">${Array.from({ length: 6 }, (_, i) =>
-      `<figure class="tile empty"><span>Photograph ${i + 1}</span></figure>`).join('')}</div>`;
+      `<figure class="tile w2 empty"><span>Photograph ${i + 1}</span></figure>`).join('')}</div>`;
   }
-  return `<div class="tiles">${images
-    .map((src) => `<figure class="tile"><img src="${esc(src)}" alt="" loading="lazy"></figure>`)
+  const take = images.slice(0, 6);
+  const spans = TILE_SPANS[take.length] ?? TILE_SPANS[6];
+  return `<div class="tiles">${take
+    .map(
+      (src, i) =>
+        `<figure class="tile w${spans[i]}"><img src="${esc(src)}" alt="" loading="lazy"></figure>`,
+    )
     .join('')}</div>`;
 }
 
@@ -182,12 +204,17 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 /* Fixed counts, not auto-fit: six tiles on an auto-fit grid resolve to four
    and two at desktop width, which leaves two orphans and a hole. */
 .tiles{margin-top:clamp(38px,5vw,70px);display:grid;
-       grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:1000px){.tiles{grid-template-columns:repeat(2,1fr)}}
+       grid-template-columns:repeat(6,1fr);gap:14px}
+.w2{grid-column:span 2;aspect-ratio:4/5}
+.w3{grid-column:span 3;aspect-ratio:4/3}
+.w6{grid-column:span 6;aspect-ratio:16/9}
+/* Below the desktop width every tile is half the row, so the spans stop
+   mattering and the shapes agree again. */
+@media(max-width:1000px){.w2,.w3,.w6{grid-column:span 3;aspect-ratio:4/5}}
 /* Two columns stay, even on a phone: six 4:5 tiles stacked full width made
    the work section four screens of mostly nothing. */
-@media(max-width:380px){.tiles{grid-template-columns:1fr}}
-.tile{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--ink-line)}
+@media(max-width:380px){.w2,.w3,.w6{grid-column:span 6}}
+.tile{border-radius:16px;overflow:hidden;background:var(--ink-line)}
 .tile img{width:100%;height:100%;object-fit:cover}
 .tile.empty{display:grid;place-items:center;color:var(--ink-dim);font-size:14px;
             letter-spacing:.1em;text-transform:uppercase;
