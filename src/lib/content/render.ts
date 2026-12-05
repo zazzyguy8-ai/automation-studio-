@@ -97,7 +97,17 @@ export type RenderResult = { files: string[]; outDir: string };
 
 export async function renderCarousel(
   spec: CarouselSpec,
-  opts: { specDir: string; outDir: string },
+  opts: {
+    specDir: string;
+    outDir: string;
+    /**
+     * Device pixel ratio. 2 gives a 2160x2700 archive file; 1 gives exactly
+     * the 1080x1350 Instagram serves. Posting the larger file buys nothing -
+     * Instagram re-encodes to 1080 either way - and at a post a day the
+     * difference is about 400MB of repository a year.
+     */
+    scale?: number;
+  },
 ): Promise<RenderResult> {
   const slides = await resolveMedia(spec.slides, opts.specDir);
   const html = document(spec, slides, await fontCss());
@@ -113,7 +123,7 @@ export async function renderCarousel(
   try {
     const page = await browser.newPage({
       viewport: { width: CANVAS.width, height: CANVAS.height },
-      deviceScaleFactor: CANVAS.scale,
+      deviceScaleFactor: opts.scale ?? CANVAS.scale,
     });
     await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'load' });
     await page.evaluate('document.fonts.ready');

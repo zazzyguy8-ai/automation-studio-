@@ -1,0 +1,88 @@
+# One carousel a day: render it, commit it so it has a public URL, post it.
+#
+# The order matters. Instagram fetches every slide from its own servers, so the
+# images must already be live before the post can be created - which is why the
+# commit happens before the publish step and not after.
+name: Daily carousel
+
+on:
+  schedule:
+    # 08:17 UTC. Not on the hour: scheduled jobs queue heavily at :00 and
+    # GitHub drops runs it cannot start.
+    - cron: '17 8 * * *'
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: 'Spec to render (path in content/)'
+        required: false
+        default: 'content/what-we-build.json'
+      publish:
+        description: 'Actually post it to Instagram'
+        type: boolean
+        default: false
+
+concurrency:
+  # Two runs posting at once would be two posts.
+  group: daily-carousel
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Chromium only. --with-deps pulls the system libraries the runner lacks.
+      - run: npx playwright install --with-deps chromium
+
+      - name: Render
+        run: npm run daily -- "${{ inputs.spec || 'content/what-we-build.json' }}"
+
+      - name: Commit the slides so they have a public URL
+        id: commit
+        run: |
+          git config user.name  'friedmann-media-bot'
+          git config user.email 'bot@friedmann-media.com'
+          git add posts content/ledger.json
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Carousel for $(date -u +%Y-%m-%d)"
+            git push
+          fi
+          # Give raw.githubusercontent a moment to serve the new blobs.
+          sleep 10
+
+      - name: Publish to Instagram
+        # Only on the schedule, or when the manual run asked for it.
+        if: github.event_name == 'schedule' || inputs.publish
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/posts
+        run: npm run daily -- "${{ inputs.spec || 'content/what-we-build.json' }}" --publish
+
+      - name: Record the result
+        if: always()
+        run: |
+          git add content/ledger.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Ledger update $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carousel
+          path: posts/
+          retention-days: 14

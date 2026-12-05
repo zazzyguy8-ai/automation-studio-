@@ -83,13 +83,16 @@ const THEMES: Record<ThemeId, Theme> = {
       headlineWeight: 800,
       headlineTracking: -0.035,
     },
+    // Six surfaces, so a seven-slide deck wraps and the cover and the sign-off
+    // are both ultramarine. The loudest colour is the first thing seen in the
+    // feed and the last thing read, and everything between it is quiet.
     surfaces: [
-      { bg: '#C4552D', fg: '#FBF7F0', dim: '#F0C9B4', line: '#DD8C6B' },
+      { bg: '#2B36E8', fg: '#F4F0E8', dim: '#AEB4F7', line: '#5A63EE' },
       { bg: '#F4F0E8', fg: '#17130F', dim: '#8C8176', line: '#D8D0C2' },
       { bg: '#17130F', fg: '#F4F0E8', dim: '#8C8176', line: '#3A332B' },
-      { bg: '#2F4138', fg: '#F0EDE4', dim: '#9EAEA2', line: '#48584E' },
-      { bg: '#E8DCCB', fg: '#17130F', dim: '#877C6C', line: '#CFC0A9' },
       { bg: '#C4552D', fg: '#FBF7F0', dim: '#F0C9B4', line: '#DD8C6B' },
+      { bg: '#E8DCCB', fg: '#17130F', dim: '#877C6C', line: '#CFC0A9' },
+      { bg: '#2F4138', fg: '#F0EDE4', dim: '#9EAEA2', line: '#48584E' },
     ],
     ui: {
       bg: '#F4F0E8', panel: '#FBF8F2', line: '#DFD7C8',

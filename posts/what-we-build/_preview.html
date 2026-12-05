@@ -1,0 +1,301 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<style>@font-face{font-family:'Archivo';font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/archivo-italic-100900-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Archivo';font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/archivo-italic-100900-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/archivo-normal-100900-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/archivo-normal-100900-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:300 900;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/fraunces-italic-300900-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:300 900;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/fraunces-italic-300900-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 900;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/fraunces-normal-300900-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 900;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/fraunces-normal-300900-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/instrumentserif-italic-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/instrumentserif-italic-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/instrumentserif-normal-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/instrumentserif-normal-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter Tight';font-style:italic;font-weight:400;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-italic-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter Tight';font-style:italic;font-weight:400;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-italic-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-normal-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-normal-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-normal-500-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-normal-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-normal-600-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-normal-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-normal-700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-normal-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:800;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-normal-800-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:800;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-normal-800-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:900;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-normal-900-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:900;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/intertight-normal-900-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:300 700;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/newsreader-italic-300700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:300 700;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/newsreader-italic-300700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:300 700;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/newsreader-normal-300700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:300 700;font-display:block;src:url('file:///home/user/automation-studio-/assets/fonts/newsreader-normal-300700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+</style><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#111}
+body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+
+.slide{
+  position:relative;width:1080px;height:1350px;
+  background:var(--bg);color:var(--fg);overflow:hidden;
+  font-family:"Inter Tight",system-ui,sans-serif;
+  display:flex;flex-direction:column;
+  padding:64px 72px 72px;
+}
+
+/* Faint construction grid, like a design file left visible on purpose. */
+.rules{
+  position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 180px),
+    repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 180px);
+  background-position:72px 64px;
+  mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%);
+}
+
+.chrome{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.brandmark,.wm{display:flex;align-items:center;gap:12px}
+.brandmark{opacity:.55}
+.brandmark svg,.wm svg{width:30px;height:30px;display:block}
+.bname{font-size:26px;font-weight:600;letter-spacing:-.015em}
+.counter{
+  font-size:24px;font-weight:600;color:var(--fg);opacity:.7;
+  border:1.5px solid currentColor;border-radius:999px;padding:6px 18px;
+}
+
+.body{flex:1;display:flex;flex-direction:column;position:relative;z-index:2;min-height:0}
+
+/* ---- shared type ---- */
+.eyebrow{
+  font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+  font-size:104px;line-height:1;color:var(--fg);opacity:.85;letter-spacing:-.02em;
+}
+.slab{
+  font-weight:800;letter-spacing:-0.035em;
+  line-height:.86;text-transform:uppercase;font-size:190px;
+  white-space:nowrap;
+}
+.slab .tail{
+  font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+  text-transform:none;letter-spacing:-.01em;font-size:.52em;margin-left:.12em;
+  vertical-align:.08em;color:var(--accent);
+}
+.sub{font-size:30px;color:var(--dim);margin-top:28px;max-width:72%;line-height:1.35}
+
+/* ---- cover ---- */
+.cover{justify-content:center;gap:4px}
+.cover .eyebrow{margin-bottom:-6px}
+
+/* ---- numbered ---- */
+.numbered{gap:0}
+.numrow{display:flex;justify-content:flex-end;align-items:baseline;margin-top:-8px}
+.num{font-size:150px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.num.ghost{opacity:.22;margin-right:22px}
+.num.solid{color:var(--accent)}
+.numbered .slab{margin-top:28px}
+/* With no mosaic to fill the lower half, centre the type block instead of
+   leaving a third of the slide empty under it. */
+.numbered:not(.with-media) .slab{margin-top:auto}
+.numbered:not(.with-media) .bullets{margin-bottom:auto}
+.numbered:not(.with-media) .slab{font-size:210px}
+.numbered.with-media .slab{font-size:168px}
+.bullets{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px 48px;margin-top:48px}
+.bullets li{display:flex;gap:16px;align-items:flex-start;font-size:32px;line-height:1.25;color:var(--fg)}
+.arrow{color:var(--accent);flex:none;font-weight:600}
+
+/* ---- media ---- */
+.mosaic{margin-top:auto;padding-top:48px}
+.mosaic.one .frame{height:520px}
+.mosaic.grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:248px;gap:14px}
+.frame{
+  position:relative;overflow:hidden;border-radius:20px;background:var(--line);
+  box-shadow:0 24px 60px -24px rgba(0,0,0,.45);
+}
+.frame img{width:100%;height:100%;display:block}
+.mcap{
+  position:absolute;left:16px;bottom:14px;font-size:19px;font-weight:600;color:#fff;
+  background:rgba(0,0,0,.45);padding:4px 12px;border-radius:999px;backdrop-filter:blur(6px);
+}
+.c2{grid-column:span 2}.c3{grid-column:span 3}
+.r1{grid-row:span 1}.r2{grid-row:span 2}
+
+/* ---- statement ---- */
+.statement{justify-content:center}
+.quote{
+  font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+  font-size:104px;line-height:1.06;letter-spacing:-.02em;
+}
+.attr{margin-top:44px;font-size:28px;color:var(--dim);opacity:.75;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---- cta ---- */
+.cta{justify-content:center}
+.tags{display:flex;flex-wrap:wrap;gap:14px;margin-top:52px}
+.pill{
+  border:1.5px solid var(--accent);border-radius:999px;padding:12px 28px;
+  font-size:27px;font-weight:500;color:var(--fg);
+}
+/* One filled pill gives the row a head, so it reads as a menu and not a list. */
+.pill:first-child{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.contact{margin-top:auto;padding-top:48px}
+.cnote{font-size:22px;color:var(--dim);margin-bottom:8px}
+.caddr{font-size:34px;font-weight:600;letter-spacing:-.01em}
+
+/* ---- watermark ---- */
+.wm{justify-content:flex-end;position:relative;z-index:2;opacity:.9}
+.wm svg{width:34px;height:34px}
+.wm .bname{font-size:29px;font-weight:700}
+.cover .wm,.cta .wm{opacity:1}
+</style></head><body><section class="slide cover" style="--bg:#2B36E8;--fg:#F4F0E8;--dim:#AEB4F7;--line:#5A63EE;--accent:#F4F0E8">
+    <div class="rules" aria-hidden="true"></div>
+    <header class="chrome">
+      <span></span>
+      <span class="counter">1/7</span>
+    </header>
+    <div class="body cover">
+        <p class="eyebrow">What we</p>
+        <h1 class="slab fit">CAN BUILD</h1>
+        <p class="sub">A creative studio where human art direction leads and AI does the lifting.</p>
+      </div>
+    <footer class="wm"><svg viewBox="0 0 100 100" fill="#F4F0E8" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="8" width="21" height="84" rx="3"/>
+        <rect x="31" y="8" width="59" height="21" rx="3"/>
+        <rect x="31" y="40" width="41" height="21" rx="3"/></svg><span class="bname">Friedmann</span></footer>
+  </section>
+<section class="slide numbered" style="--bg:#F4F0E8;--fg:#17130F;--dim:#8C8176;--line:#D8D0C2;--accent:#2B36E8">
+    <div class="rules" aria-hidden="true"></div>
+    <header class="chrome">
+      <span class="brandmark"><svg viewBox="0 0 100 100" fill="#17130F" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="8" width="21" height="84" rx="3"/>
+        <rect x="31" y="8" width="59" height="21" rx="3"/>
+        <rect x="31" y="40" width="41" height="21" rx="3"/></svg><span class="bname">Friedmann</span></span>
+      <span class="counter">2/7</span>
+    </header>
+    <div class="body numbered with-media">
+        <div class="numrow">
+          <span class="num ghost">0</span><span class="num solid">1</span>
+        </div>
+        <h1 class="slab fit">CAMPAIGNS</h1>
+        <ul class="bullets"><li><span class="arrow">&#8594;</span><span>Concept and script</span></li><li><span class="arrow">&#8594;</span><span>AI film production</span></li><li><span class="arrow">&#8594;</span><span>Product and brand spots</span></li><li><span class="arrow">&#8594;</span><span>Launch assets, end to end</span></li></ul>
+        <div class="mosaic grid n3">
+    <figure class="frame c3 r2">
+    <img src="file:///home/user/automation-studio-/content/media/placeholder-1.png" style="object-fit:cover;object-position:50% 50%">
+    <span class="mcap">Spot / 30s</span>
+  </figure><figure class="frame c3 r1">
+    <img src="file:///home/user/automation-studio-/content/media/placeholder-2.png" style="object-fit:cover;object-position:50% 50%">
+    
+  </figure><figure class="frame c3 r1">
+    <img src="file:///home/user/automation-studio-/content/media/placeholder-3.png" style="object-fit:cover;object-position:50% 50%">
+    
+  </figure>
+  </div>
+      </div>
+    
+  </section>
+<section class="slide numbered" style="--bg:#17130F;--fg:#F4F0E8;--dim:#8C8176;--line:#3A332B;--accent:#8891FF">
+    <div class="rules" aria-hidden="true"></div>
+    <header class="chrome">
+      <span class="brandmark"><svg viewBox="0 0 100 100" fill="#F4F0E8" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="8" width="21" height="84" rx="3"/>
+        <rect x="31" y="8" width="59" height="21" rx="3"/>
+        <rect x="31" y="40" width="41" height="21" rx="3"/></svg><span class="bname">Friedmann</span></span>
+      <span class="counter">3/7</span>
+    </header>
+    <div class="body numbered with-media">
+        <div class="numrow">
+          <span class="num ghost">0</span><span class="num solid">2</span>
+        </div>
+        <h1 class="slab fit">BRANDING</h1>
+        <ul class="bullets"><li><span class="arrow">&#8594;</span><span>Identity systems</span></li><li><span class="arrow">&#8594;</span><span>Logo and type</span></li><li><span class="arrow">&#8594;</span><span>Art direction</span></li><li><span class="arrow">&#8594;</span><span>Guidelines that hold</span></li></ul>
+        <div class="mosaic grid n4">
+    <figure class="frame c3 r1">
+    <img src="file:///home/user/automation-studio-/content/media/placeholder-4.png" style="object-fit:cover;object-position:50% 50%">
+    
+  </figure><figure class="frame c3 r1">
+    <img src="file:///home/user/automation-studio-/content/media/placeholder-5.png" style="object-fit:cover;object-position:50% 50%">
+    
+  </figure><figure class="frame c3 r1">
+    <img src="file:///home/user/automation-studio-/content/media/placeholder-6.png" style="object-fit:cover;object-position:50% 50%">
+    
+  </figure><figure class="frame c3 r1">
+    <img src="file:///home/user/automation-studio-/content/media/placeholder-1.png" style="object-fit:cover;object-position:50% 50%">
+    
+  </figure>
+  </div>
+      </div>
+    
+  </section>
+<section class="slide statement" style="--bg:#C4552D;--fg:#FBF7F0;--dim:#F0C9B4;--line:#DD8C6B;--accent:#FBF7F0">
+    <div class="rules" aria-hidden="true"></div>
+    <header class="chrome">
+      <span></span>
+      <span class="counter">4/7</span>
+    </header>
+    <div class="body statement">
+        <blockquote class="quote fit-quote">The model is a brush.<br>Somebody still has to<br>know what to paint.</blockquote>
+        <p class="attr">Friedmann Media</p>
+      </div>
+    <footer class="wm"><svg viewBox="0 0 100 100" fill="#FBF7F0" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="8" width="21" height="84" rx="3"/>
+        <rect x="31" y="8" width="59" height="21" rx="3"/>
+        <rect x="31" y="40" width="41" height="21" rx="3"/></svg><span class="bname">Friedmann</span></footer>
+  </section>
+<section class="slide numbered" style="--bg:#E8DCCB;--fg:#17130F;--dim:#877C6C;--line:#CFC0A9;--accent:#2B36E8">
+    <div class="rules" aria-hidden="true"></div>
+    <header class="chrome">
+      <span class="brandmark"><svg viewBox="0 0 100 100" fill="#17130F" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="8" width="21" height="84" rx="3"/>
+        <rect x="31" y="8" width="59" height="21" rx="3"/>
+        <rect x="31" y="40" width="41" height="21" rx="3"/></svg><span class="bname">Friedmann</span></span>
+      <span class="counter">5/7</span>
+    </header>
+    <div class="body numbered">
+        <div class="numrow">
+          <span class="num ghost">0</span><span class="num solid">3</span>
+        </div>
+        <h1 class="slab fit">CONTENT<span class="tail">/ daily</span></h1>
+        <ul class="bullets"><li><span class="arrow">&#8594;</span><span>Carousels and reels</span></li><li><span class="arrow">&#8594;</span><span>Hooks and captions</span></li><li><span class="arrow">&#8594;</span><span>Posted on a schedule</span></li><li><span class="arrow">&#8594;</span><span>Measured, then adjusted</span></li></ul>
+        
+      </div>
+    
+  </section>
+<section class="slide numbered" style="--bg:#2F4138;--fg:#F0EDE4;--dim:#9EAEA2;--line:#48584E;--accent:#8891FF">
+    <div class="rules" aria-hidden="true"></div>
+    <header class="chrome">
+      <span class="brandmark"><svg viewBox="0 0 100 100" fill="#F0EDE4" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="8" width="21" height="84" rx="3"/>
+        <rect x="31" y="8" width="59" height="21" rx="3"/>
+        <rect x="31" y="40" width="41" height="21" rx="3"/></svg><span class="bname">Friedmann</span></span>
+      <span class="counter">6/7</span>
+    </header>
+    <div class="body numbered with-media">
+        <div class="numrow">
+          <span class="num ghost">0</span><span class="num solid">4</span>
+        </div>
+        <h1 class="slab fit">WEB<span class="tail">/ product</span></h1>
+        <ul class="bullets"><li><span class="arrow">&#8594;</span><span>Sites and landing pages</span></li><li><span class="arrow">&#8594;</span><span>Design systems in code</span></li><li><span class="arrow">&#8594;</span><span>Motion and interaction</span></li><li><span class="arrow">&#8594;</span><span>Built to ship, not to pitch</span></li></ul>
+        <div class="mosaic one"><figure class="frame ">
+    <img src="file:///home/user/automation-studio-/content/media/placeholder-2.png" style="object-fit:cover;object-position:50% 50%">
+    <span class="mcap">friedmann-media.com</span>
+  </figure></div>
+      </div>
+    
+  </section>
+<section class="slide cta" style="--bg:#2B36E8;--fg:#F4F0E8;--dim:#AEB4F7;--line:#5A63EE;--accent:#F4F0E8">
+    <div class="rules" aria-hidden="true"></div>
+    <header class="chrome">
+      <span></span>
+      <span class="counter">7/7</span>
+    </header>
+    <div class="body cta">
+        <p class="eyebrow">Need something made?</p>
+        <h1 class="slab fit">LET’S TALK</h1>
+        <div class="tags"><span class="pill">Campaigns</span><span class="pill">Branding</span><span class="pill">Content</span><span class="pill">Web</span><span class="pill">AI Film</span></div>
+        <div class="contact">
+                <p class="cnote">Tell us what you’re building</p>
+                <p class="caddr">hello@friedmann-media.com</p>
+              </div>
+      </div>
+    <footer class="wm"><svg viewBox="0 0 100 100" fill="#F4F0E8" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="8" width="21" height="84" rx="3"/>
+        <rect x="31" y="8" width="59" height="21" rx="3"/>
+        <rect x="31" y="40" width="41" height="21" rx="3"/></svg><span class="bname">Friedmann</span></footer>
+  </section></body></html>

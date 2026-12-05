@@ -1,0 +1,30 @@
+# Pull reach and engagement for everything already posted, and commit the
+# numbers so the composer can see which posts actually worked.
+name: Weekly insights
+
+on:
+  schedule:
+    - cron: '41 7 * * 1'
+  workflow_dispatch:
+
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: npm run insights
+      - run: |
+          git config user.name  'friedmann-media-bot'
+          git config user.email 'bot@friedmann-media.com'
+          git add content/ledger.json
+          git diff --cached --quiet || { git commit -m "Insights $(date -u +%Y-%m-%d)"; git push; }

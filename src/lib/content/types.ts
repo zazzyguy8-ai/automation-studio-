@@ -80,5 +80,9 @@ export type CarouselSpec = {
   slides: Slide[];
 };
 
-/** Instagram's 4:5 portrait, at 2x. The largest size the feed serves. */
+/**
+ * Instagram's 4:5 portrait. `scale` is the default for previews and print;
+ * the copy that is actually posted is rendered at 1, which is the size the
+ * feed serves.
+ */
 export const CANVAS = { width: 1080, height: 1350, scale: 2 } as const;
