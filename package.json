@@ -26,7 +26,8 @@
     "daily": "tsx --env-file-if-exists=.env.local scripts/daily.ts",
     "insights": "tsx --env-file-if-exists=.env.local scripts/insights.ts",
     "mark-sizes": "tsx scripts/mark-sizes.ts",
-    "site": "tsx scripts/build-site.ts"
+    "site": "tsx scripts/build-site.ts",
+    "green-study": "tsx scripts/green-study.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.65.0",
