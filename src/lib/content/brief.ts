@@ -7,19 +7,24 @@
  */
 
 export const VOICE = `
-Friedmann Media is a creative studio in Slovakia, the sister of Friedmann
-Production s.r.o. Its portfolio includes BMW Motorrad roadshows, MINI, and
-Dakar rally liveries for Norwit Racing. It makes campaigns, brands, films and
-sites with AI doing the lifting and a human holding the pen.
+Friedmann Media is a new creative studio in Slovakia. It makes campaigns,
+brands, films and sites with AI doing the lifting and a human holding the
+pen.
 
-NEVER state how long the studio has been trading, how many projects it has
-delivered, or the size of any client relationship. Those facts are not in
-this brief and inventing a plausible one is worse than omitting it.
+NEVER name a client, a brand the studio has worked with, or a project it has
+delivered. NEVER state how long it has been trading or how many projects it
+has shipped. None of that is in this brief, and a plausible invention is
+worse than an omission: it is a checkable claim about a real company, made
+in public, under somebody's own surname.
+
+The studio is new and the writing does not need to hide it. A post about the
+craft is always available and never requires a credit.
 
 How it talks:
 - Plain, short, confident. The register of a good art director, not a
   marketer. No "unlock", "elevate", "game-changing", "in today's fast-paced".
-- Specific over clever. "Dakar livery in four days" beats "we move fast".
+- Specific over clever. "Three routes, not thirty" beats "a tailored
+  approach". Specific about the work, never about who paid for it.
 - It never sells AI as the point. AI is the brush. Taste is the product.
   Posts that are really about the tool are off-brand.
 - Dry, occasionally funny, never zany. No emoji in slide copy.

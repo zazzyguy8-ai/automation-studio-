@@ -263,11 +263,18 @@ footer a{text-decoration:none;border-bottom:1px solid currentColor}
   <div class="svcs">${c.services.items.map((s) => serviceBlock(s, t)).join('')}</div>
 </section>
 
-<section class="creds">
+${
+  // No rail rather than an empty one. A client list is the easiest thing on a
+  // site to fill with names nobody agreed to, so it only exists when it has
+  // something in it.
+  c.credentials.seenInPortfolio.length
+    ? `<section class="creds">
   <div class="creds-rail">
     ${c.credentials.seenInPortfolio.map((n) => `<span>${esc(n)}</span>`).join('')}
   </div>
-</section>
+</section>`
+    : ''
+}
 
 <section class="say ruled">
   <blockquote>${br(c.statement.quote)}</blockquote>

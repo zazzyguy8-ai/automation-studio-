@@ -10,15 +10,19 @@ export type Service = { n: string; title: string; tail?: string; body: string; p
  * CLAIMS THAT NEED A HUMAN.
  *
  * Anything in `credentials` is a factual statement about a real company on a
- * public page, so nothing goes in it that was not seen on
- * friedmann-production.sk. Years in business, project counts and client
- * relationships are exactly the kind of thing a generator will invent
- * plausibly - an earlier draft of this file claimed "fifteen years of
- * production" on no evidence at all. Richard confirms or corrects this list;
- * it is not for the composer to fill.
+ * public page. Two drafts of this file got it wrong in two different ways:
+ * one invented "fifteen years of production" outright, and one filled the
+ * list with brands read off friedmann-production.sk. The second felt
+ * careful - the names were really on a real site - and was still false,
+ * because a name on a related company's portfolio is not this studio's
+ * client, and nobody had checked whether it was true at all.
+ *
+ * So the rule is not "seen somewhere". A name goes here when a client has
+ * worked with this studio and has agreed to be named, and Richard says so.
+ * Neither the composer nor a careful-looking inference fills it.
  */
 export type Credentials = {
-  /** Work visible in the existing portfolio. Names only, no claims about scope. */
+  /** Clients who worked with this studio and agreed to be named. Usually empty. */
   seenInPortfolio: string[];
   /** Left empty on purpose until confirmed. Do not guess. */
   yearsTrading?: string;
@@ -56,8 +60,11 @@ export const EN: SiteContent = {
     sub: 'A creative studio where the art direction is human and the lifting is not. Campaigns, brands, films and sites — made at a pace that used to be impossible.',
   },
   credentials: {
-    // Seen in the Friedmann Production portfolio. Nothing added to it.
-    seenInPortfolio: ['BMW Motorrad', 'MINI', 'Norwit Racing', 'Dakar Rally', 'Kubota', 'Bomag'],
+    // Empty, and it stays empty until there is a client who agreed to be
+    // named. This list previously carried brands taken from the Friedmann
+    // Production portfolio; Richard says the studio has no connection to
+    // them. The section does not render when this is empty.
+    seenInPortfolio: [],
   },
   process: {
     kicker: 'How it goes',

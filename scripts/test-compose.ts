@@ -20,7 +20,7 @@ function goodDeck(overrides: Deck = {}): Deck {
     slug: 'what-a-livery-costs',
     topic: 'process / vehicle liveries: what the four days actually contain',
     caption:
-      'A Dakar livery looks like a design job. Most of it is not.\n\n' +
+      'A livery looks like a design job. Most of it is not.\n\n' +
       'Four days: one on the vehicle survey, one on artwork, two on print and fitting. ' +
       'The design is the short part.\n\nhello@friedmann-media.com',
     hashtags: ['vehiclewrap', 'artdirection', 'dakar', 'production', 'livery'],
