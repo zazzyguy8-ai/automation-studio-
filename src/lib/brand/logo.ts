@@ -1,5 +1,5 @@
 /**
- * Friedman Media marks.
+ * Friedmann Media marks.
  *
  * Four candidates. Each is a single-colour SVG with no strokes and no gradients,
  * because the mark has to survive a 30px watermark, a favicon, embroidery and a
@@ -8,11 +8,13 @@
  * black mark onto a black slide.
  */
 
-export type MarkId = 'monolith' | 'signal' | 'aperture' | 'arc';
+export type MarkId = 'lineage' | 'monolith' | 'signal' | 'aperture' | 'arc';
 
-export const MARK_IDS: MarkId[] = ['monolith', 'signal', 'aperture', 'arc'];
+export const MARK_IDS: MarkId[] = ['lineage', 'monolith', 'signal', 'aperture', 'arc'];
 
 export const MARK_NOTES: Record<MarkId, string> = {
+  lineage:
+    'The existing Friedmann Production wedge, carrying an F instead of FP. Keeps fifteen years of recognition and drops the chrome.',
   monolith:
     'The letter F as three slabs, the lower arm pulled short. Plainest and most confident; reads instantly at any size.',
   signal:
@@ -25,6 +27,13 @@ export const MARK_NOTES: Record<MarkId, string> = {
 /** Paths are authored on a 100x100 grid, so every mark scales identically. */
 function paths(id: MarkId): string {
   switch (id) {
+    // The downward wedge is the shape clients already know from Friedmann
+    // Production. evenodd cuts the F out of it, so the mark stays one colour
+    // where the original needed a chrome gradient to read.
+    case 'lineage':
+      return `
+        <path fill-rule="evenodd" d="M4 10H96L50 94ZM38 24H68V33H47V42H60V51H47V66H38Z"/>`;
+
     case 'monolith':
       return `
         <rect x="10" y="8" width="21" height="84" rx="3"/>
@@ -62,6 +71,6 @@ export function markSvg(color: string, id: MarkId = 'monolith', size?: number): 
 export function lockupSvg(color: string, id: MarkId = 'monolith'): string {
   return `<span style="display:inline-flex;align-items:center;gap:.42em">
     ${markSvg(color, id)}
-    <span style="font-weight:700;letter-spacing:-.025em">Friedman <span style="font-weight:400;opacity:.72">Media</span></span>
+    <span style="font-weight:700;letter-spacing:-.025em">Friedmann <span style="font-weight:400;opacity:.72">Media</span></span>
   </span>`;
 }

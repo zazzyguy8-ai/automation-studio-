@@ -1,8 +1,8 @@
 {
   "slug": "what-we-build",
   "theme": "atelier",
-  "brand": "Friedman",
-  "caption": "Human taste. Machine speed.\n\nWe build brands, campaigns and films with AI in the loop and a human holding the pen. Six things we make, and how.\n\nTell us what you're building -> hello@friedman.media",
+  "brand": "Friedmann",
+  "caption": "Human taste. Machine speed.\n\nWe build brands, campaigns and films with AI in the loop and a human holding the pen. Six things we make, and how.\n\nTell us what you're building -> hello@friedmann-media.com",
   "hashtags": ["aicreative", "brandidentity", "artdirection", "aivideo", "creativestudio"],
   "slides": [
     {
@@ -45,7 +45,7 @@
     {
       "kind": "statement",
       "quote": "The model is a brush.\nSomebody still has to\nknow what to paint.",
-      "attribution": "Friedman Media"
+      "attribution": "Friedmann Media"
     },
     {
       "kind": "numbered",
@@ -68,7 +68,7 @@
         "Motion and interaction",
         "Built to ship, not to pitch"
       ],
-      "media": [{ "src": "media/placeholder-2.png", "caption": "friedman.media" }]
+      "media": [{ "src": "media/placeholder-2.png", "caption": "friedmann-media.com" }]
     },
     {
       "kind": "cta",
@@ -76,7 +76,7 @@
       "headline": "LET'S TALK",
       "tags": ["Campaigns", "Branding", "Content", "Web", "AI Film"],
       "contactNote": "Tell us what you're building",
-      "contact": "hello@friedman.media"
+      "contact": "hello@friedmann-media.com"
     }
   ]
 }

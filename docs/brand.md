@@ -1,4 +1,4 @@
-# Friedman Media — brand and content system
+# Friedmann Media — brand and content system
 
 Everything visual comes out of code, so a decision is made once and applied
 everywhere: the carousels, the logo, and the web app all read the same tokens.

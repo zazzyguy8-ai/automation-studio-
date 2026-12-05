@@ -55,7 +55,7 @@ async function resolveMedia(slides: Slide[], specDir: string): Promise<Slide[]> 
 
 function document(spec: CarouselSpec, slides: Slide[], fonts: string): string {
   const t = theme(spec.theme);
-  const brand = spec.brand ?? 'Friedman';
+  const brand = spec.brand ?? 'Friedmann';
   let counter = 0;
   const body = slides
     .map((s, i) => slideHtml(s, i, slides.length, s.kind === 'numbered' ? ++counter : counter, t, brand))

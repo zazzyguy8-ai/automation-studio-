@@ -1,5 +1,5 @@
 /**
- * Friedman Media - brand tokens.
+ * Friedmann Media - brand tokens.
  *
  * Three candidate directions. Everything downstream (carousels, the web app,
  * the logo) reads from here, so switching direction is a one-word change and

@@ -33,7 +33,7 @@ async function main() {
       <div class="big accent">${markSvg(t.ui.onAccent, id)}</div>
       <div class="lock">
         <span class="sm">${markSvg(t.ui.fg, id)}</span>
-        <span class="word">Friedman <em>Media</em></span>
+        <span class="word">Friedmann <em>Media</em></span>
       </div>
       <div class="tiny">
         <span class="t28">${markSvg(t.ui.fg, id)}</span>
@@ -66,7 +66,7 @@ async function main() {
   .t28 svg{width:28px;height:28px;display:block}
   .t18 svg{width:18px;height:18px;display:block}
   </style>
-  <h1>Friedman Media &mdash; mark candidates</h1>
+  <h1>Friedmann Media &mdash; mark candidates</h1>
   <p class="lede">Each row: large on light, reversed, on accent, full lockup, then 28px and 18px &mdash; the sizes a favicon and a watermark actually get.</p>
   ${rows}`;
 
