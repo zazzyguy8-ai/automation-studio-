@@ -13,9 +13,9 @@ on:
   workflow_dispatch:
     inputs:
       spec:
-        description: 'Spec to render (path in content/)'
+        description: 'Spec to render. Leave empty to compose a new one.'
         required: false
-        default: 'content/what-we-build.json'
+        default: ''
       publish:
         description: 'Actually post it to Instagram'
         type: boolean
@@ -44,15 +44,18 @@ jobs:
       # Chromium only. --with-deps pulls the system libraries the runner lacks.
       - run: npx playwright install --with-deps chromium
 
-      - name: Render
-        run: npm run daily -- "${{ inputs.spec || 'content/what-we-build.json' }}"
+      - name: Compose and render
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COPY_MODEL: ${{ vars.COPY_MODEL }}
+        run: npm run daily -- ${{ inputs.spec }}
 
       - name: Commit the slides so they have a public URL
         id: commit
         run: |
           git config user.name  'friedmann-media-bot'
           git config user.email 'bot@friedmann-media.com'
-          git add posts content/ledger.json
+          git add posts content
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
@@ -69,7 +72,16 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/posts
-        run: npm run daily -- "${{ inputs.spec || 'content/what-we-build.json' }}" --publish
+        # The spec the compose step just wrote: newest file in content/, so
+        # this step renders exactly what was committed rather than composing
+        # a second, different deck.
+        run: |
+          spec="${{ inputs.spec }}"
+          if [ -z "$spec" ]; then
+            spec=$(ls -t content/*.json | grep -v ledger.json | head -1)
+          fi
+          echo "publishing $spec"
+          npm run daily -- "$spec" --publish
 
       - name: Record the result
         if: always()

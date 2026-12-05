@@ -99,3 +99,41 @@ family resemblance without asking a broken shape to carry it.
 npm run mark-sizes               # lineage and monolith at 96 down to 14px
 npm run mark-sizes -- aperture   # or any other candidate
 ```
+
+## The composer
+
+```bash
+npm run compose                      # write a new spec into content/
+npm run compose -- --angle opinion   # force an angle
+npm run compose -- --render          # and render it straight away
+npm run daily                        # compose, render, record (what the scheduler does)
+npm run test:compose                 # the contract, no API key needed
+```
+
+The voice, the ten angles and the subject list are in
+`src/lib/content/brief.ts`. That file is the product; the model behind it is
+interchangeable. Edit it when the studio's register changes.
+
+An angle is picked at random each run, so the feed varies in *shape* and not
+only in words — a fortnight of "here are four things we do" is the failure
+this bank exists to prevent.
+
+The model is forced through a tool call, so the reply is structurally a
+carousel before anything reads it, and then zod checks what JSON Schema
+cannot say: the first slide is the cover, the last is the cta, there is
+exactly one statement, headlines fit at 210px and do not end in punctuation.
+A rejected deck is handed its own errors back and asked again, once.
+
+Two things it may not do. It may not invent an image path — it is given the
+files that exist and the output is filtered again afterwards, because a spec
+naming a photograph that is not there fails the render at 08:17 with nobody
+watching. And it may not repeat itself: recent topics from the ledger go into
+the prompt, and once insights exist, the three best-performing posts go in
+too, so it leans toward what worked.
+
+Placeholders in `content/media/` are skipped. They exist to show a layout;
+posting one would be worse than posting nothing.
+
+Every composed spec is written to `content/<date>-<slug>.json` and committed.
+A post that goes out can be read back and corrected, rather than only
+regretted.

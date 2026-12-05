@@ -1,8 +1,13 @@
 /**
  * The daily post.
  *
- *   npm run daily -- content/what-we-build.json            # render, do not post
- *   npm run daily -- content/what-we-build.json --publish  # render and post
+ *   npm run daily                                   # compose a new one, render it
+ *   npm run daily -- --publish                      # compose, render, post
+ *   npm run daily -- content/x.json --publish       # use an existing spec instead
+ *
+ * With no spec the composer writes one, which is what the scheduler does. Name
+ * a spec and that file is used untouched, which is what a human does after
+ * editing it.
  *
  * Publishing needs IG_USER_ID, IG_ACCESS_TOKEN and IG_IMAGE_BASE_URL. Without
  * them the run still renders the carousel and records it - a scheduled job
@@ -14,11 +19,13 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { renderCarousel } from '../src/lib/content/render';
+import { compose, toSpec } from '../src/lib/content/compose';
+import { availableMedia, provenTopics } from '../src/lib/content/sources';
 import type { CarouselSpec } from '../src/lib/content/types';
 import { isThemeId } from '../src/lib/brand/tokens';
 import { InstagramError, configFromEnv, publishCarousel } from '../src/lib/social/instagram';
 import { urlsFor, verifyReachable } from '../src/lib/social/hosting';
-import { record } from '../src/lib/social/ledger';
+import { record, recentTopics } from '../src/lib/social/ledger';
 
 function log(m: string) {
   console.log(m);
@@ -39,15 +46,43 @@ async function main() {
   const argv = process.argv.slice(2);
   const wantPublish = argv.includes('--publish');
   const specArg = argv.find((a) => !a.startsWith('--'));
-  if (!specArg) fail('Usage: npm run daily -- <spec.json> [--publish]');
 
-  const specPath = path.resolve(specArg);
-  let spec: CarouselSpec;
-  try {
-    spec = JSON.parse(await fs.readFile(specPath, 'utf8')) as CarouselSpec;
-  } catch (err) {
-    fail(`Could not read ${specPath}: ${(err as Error).message}`);
+  const contentDir = path.resolve('content');
+  let spec: CarouselSpec & { topic?: string };
+  let specPath: string;
+
+  if (specArg) {
+    specPath = path.resolve(specArg);
+    try {
+      spec = JSON.parse(await fs.readFile(specPath, 'utf8')) as CarouselSpec;
+    } catch (err) {
+      fail(`Could not read ${specPath}: ${(err as Error).message}`);
+    }
+  } else {
+    // The scheduler's path: write a new deck, and keep the spec on disk so a
+    // post that went out can be read back and corrected, not just regretted.
+    const media = await availableMedia();
+    log(`\n  composing (${media.length} photograph${media.length === 1 ? '' : 's'} available)`);
+    let composed;
+    try {
+      composed = await compose({
+        availableMedia: media,
+        recentTopics: await recentTopics(20),
+        provenTopics: await provenTopics(),
+      });
+    } catch (err) {
+      // No key and a rejected deck are both things the operator fixes, not
+      // bugs to read a trace for.
+      fail(`${(err as Error).message}\n  Or name a spec: npm run daily -- content/<file>.json`);
+    }
+    const date = new Date().toISOString().slice(0, 10);
+    spec = { ...toSpec(composed), slug: `${date}-${composed.slug}` };
+    specPath = path.join(contentDir, `${spec.slug}.json`);
+    await fs.writeFile(specPath, JSON.stringify(spec, null, 2) + '\n', 'utf8');
+    log(`  ${composed.topic}`);
+    log(`  -> ${path.relative(process.cwd(), specPath)}`);
   }
+
   if (!spec.slug || !isThemeId(spec.theme) || !spec.slides?.length) {
     fail(`${specPath} is not a usable spec: it needs a slug, a known theme and slides.`);
   }
@@ -57,7 +92,8 @@ async function main() {
   // served and posted, so there is no second artefact to keep in step with it.
   const outDir = path.resolve('posts', spec.slug);
   const { files } = await renderCarousel(spec, {
-    specDir: path.dirname(specPath),
+    // Media paths are written relative to content/, wherever the spec sits.
+    specDir: contentDir,
     outDir,
     scale: 1,
   });
@@ -69,7 +105,7 @@ async function main() {
     renderedAt: new Date().toISOString(),
     theme: spec.theme,
     slideCount: files.length,
-    topic: spec.slides[0] && 'headline' in spec.slides[0] ? spec.slides[0].headline : spec.slug,
+    topic: spec.topic ?? (spec.slides[0] && 'headline' in spec.slides[0] ? spec.slides[0].headline : spec.slug),
     caption,
   };
   await record(entry);
