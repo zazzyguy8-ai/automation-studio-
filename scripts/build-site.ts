@@ -19,6 +19,21 @@ import { MARK_IDS, type MarkId } from '../src/lib/brand/logo';
 
 const REPO = path.resolve(__dirname, '..');
 
+/**
+ * The work grid, in order, from content/media.
+ *
+ * Listed rather than globbed: the order is art direction, and a directory
+ * listing would reshuffle the page every time a file is added.
+ */
+const WORK = [
+  'street-night.webp',
+  'studio-monitors.webp',
+  'product-bag.jpg',
+  'cinema-seats.webp',
+  'film-highway.webp',
+  'portrait-black.webp',
+];
+
 async function main() {
   const argv = process.argv.slice(2);
   const themeId = argv.includes('--theme') ? argv[argv.indexOf('--theme') + 1] : BRAND.theme;
@@ -43,13 +58,30 @@ async function main() {
     kept.push(rule.replace("url('./fonts/", "url('./fonts/"));
   }
 
-  const html = siteHtml(EN, t, { fontCss: kept.join('\n'), mark: markId });
+  // Copied beside the page rather than linked out of content/, so the upload
+  // is still one folder with nothing pointing back into the repository.
+  const work: string[] = [];
+  await fs.mkdir(path.join(out, 'work'), { recursive: true });
+  for (const file of WORK) {
+    const from = path.join(REPO, 'content', 'media', file);
+    try {
+      await fs.copyFile(from, path.join(out, 'work', file));
+      work.push(`work/${file}`);
+    } catch {
+      // A missing photograph falls back to the labelled empty tile rather
+      // than shipping a broken image to a live page.
+      console.warn(`  missing  content/media/${file}`);
+    }
+  }
+
+  const html = siteHtml(EN, t, { fontCss: kept.join('\n'), mark: markId, workImages: work });
   await fs.writeFile(path.join(out, 'index.html'), html, 'utf8');
 
   const bytes = Buffer.byteLength(html);
   console.log(`\n  ${themeId} / ${markId}`);
   console.log(`  index.html  ${(bytes / 1024).toFixed(1)} KB`);
   console.log(`  fonts       ${kept.length} faces`);
+  console.log(`  work        ${work.length} photographs`);
   console.log(`  -> ${path.relative(process.cwd(), out)}\n`);
 }
 

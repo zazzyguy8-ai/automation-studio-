@@ -107,7 +107,10 @@ export const EN: SiteContent = {
   work: {
     kicker: 'Selected work',
     headline: 'MADE\nRECENTLY',
-    note: 'Roadshows, liveries, launches and event builds, made in Slovakia and run across Europe.',
+    // Describes what is actually in the grid. The previous line was about
+    // roadshows and liveries, which is the production company's work and not
+    // what these photographs show.
+    note: 'Campaign stills, portraits and film frames. Some shot, some generated, all art directed here.',
   },
   contact: {
     eyebrow: 'Need something made?',

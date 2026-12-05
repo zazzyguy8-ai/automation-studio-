@@ -4,7 +4,13 @@
   "brand": "Friedmann",
   "topic": "capability / the four things the studio makes, in the shape of the reference deck",
   "caption": "Human taste. Machine speed.\n\nFour things we make: campaigns, brands, daily content and the sites they live on. The art direction is human. The lifting is not.\n\nThe studio behind it has put BMW Motorrad roadshows on the road, wrapped a Dakar truck and launched a MINI. Now the same eye, at a pace that used to be impossible.\n\nTell us what you're building — hello@friedmann-media.com",
-  "hashtags": ["creativestudio", "artdirection", "brandidentity", "aivideo", "slovakia"],
+  "hashtags": [
+    "creativestudio",
+    "artdirection",
+    "brandidentity",
+    "aivideo",
+    "slovakia"
+  ],
   "slides": [
     {
       "kind": "cover",
@@ -22,20 +28,38 @@
         "Launch assets, end to end"
       ],
       "media": [
-        { "src": "media/placeholder-1.png", "caption": "Spot / 30s" },
-        { "src": "media/placeholder-2.png" },
-        { "src": "media/placeholder-3.png" }
+        {
+          "src": "media/film-highway.webp",
+          "position": "50% 42%"
+        },
+        {
+          "src": "media/product-bag.jpg",
+          "position": "50% 55%"
+        },
+        {
+          "src": "media/street-night.webp",
+          "position": "50% 40%"
+        }
       ]
     },
     {
       "kind": "numbered",
       "title": "BRANDING",
-      "bullets": ["Identity systems", "Logo and type", "Art direction", "Guidelines that hold"],
+      "bullets": [
+        "Identity systems",
+        "Logo and type",
+        "Art direction",
+        "Guidelines that hold"
+      ],
       "media": [
-        { "src": "media/placeholder-4.png" },
-        { "src": "media/placeholder-5.png" },
-        { "src": "media/placeholder-6.png" },
-        { "src": "media/placeholder-1.png" }
+        {
+          "src": "media/studio-monitors.webp",
+          "position": "50% 45%"
+        },
+        {
+          "src": "media/cinema-seats.webp",
+          "position": "50% 35%"
+        }
       ]
     },
     {
@@ -47,24 +71,55 @@
       "kind": "numbered",
       "title": "CONTENT",
       "titleTail": "/ daily",
-      "bullets": ["Carousels and reels", "Hooks and captions", "Posted on a schedule", "Measured, then adjusted"],
-      "tiles": ["Hook", "Script", "Design", "Render", "Caption", "Schedule", "Publish", "Reach", "Saves", "Adjust"]
+      "bullets": [
+        "Carousels and reels",
+        "Hooks and captions",
+        "Posted on a schedule",
+        "Measured, then adjusted"
+      ],
+      "tiles": [
+        "Hook",
+        "Script",
+        "Design",
+        "Render",
+        "Caption",
+        "Schedule",
+        "Publish",
+        "Reach",
+        "Saves",
+        "Adjust"
+      ]
     },
     {
       "kind": "numbered",
       "title": "WEB",
       "titleTail": "/ product",
-      "bullets": ["Sites and landing pages", "Design systems in code", "Motion and interaction", "Built to ship, not to pitch"],
+      "bullets": [
+        "Sites and landing pages",
+        "Design systems in code",
+        "Motion and interaction",
+        "Built to ship, not to pitch"
+      ],
       "devices": {
-        "desktop": { "src": "media/site-desktop.png" },
-        "mobile": { "src": "media/site-phone.png" }
+        "desktop": {
+          "src": "media/site-desktop.png"
+        },
+        "mobile": {
+          "src": "media/site-phone.png"
+        }
       }
     },
     {
       "kind": "cta",
       "eyebrow": "Need something made?",
       "headline": "LET'S TALK",
-      "tags": ["Campaigns", "Branding", "Content", "Web", "AI Film"],
+      "tags": [
+        "Campaigns",
+        "Branding",
+        "Content",
+        "Web",
+        "AI Film"
+      ],
       "contactNote": "Tell us what you're building",
       "contact": "hello@friedmann-media.com"
     }

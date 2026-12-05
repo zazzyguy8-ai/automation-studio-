@@ -7,7 +7,7 @@
  */
 
 import { CANVAS, type Media, type Slide } from './types';
-import { surfaceAt, voltageSurface, type Surface, type Theme } from '../brand/tokens';
+import { BRAND, surfaceAt, voltageSurface, type Surface, type Theme } from '../brand/tokens';
 import { markSvg } from '../brand/logo';
 
 /** HTML-escape. Copy is user data and may contain & or <. */
@@ -62,10 +62,21 @@ function mosaic(media: Media[]): string {
  */
 function devices(d: { desktop?: Media; mobile?: Media }): string {
   if (!d.desktop && !d.mobile) return '';
-  return `<div class="devices">
-    ${d.desktop ? `<div class="laptop"><div class="screen"><img src="${esc(d.desktop.src)}"></div><div class="base"></div></div>` : ''}
-    ${d.mobile ? `<div class="phone"><div class="screen"><img src="${esc(d.mobile.src)}"></div></div>` : ''}
-  </div>`;
+  // The viewport clips; the image inside it is full-page and taller than the
+  // frame, which is what lets the motion renderer scroll it.
+  const view = (m: Media) =>
+    `<div class="viewport"><img src="${esc(m.src)}"><span class="sweep"></span></div>`;
+  const laptop = d.desktop
+    ? `<div class="laptop">
+        <div class="shell">
+          <div class="browser"><i></i><i></i><i></i><span class="url">${esc(BRAND.domain)}</span></div>
+          ${view(d.desktop)}
+        </div>
+        <div class="base"></div>
+      </div>`
+    : '';
+  const phone = d.mobile ? `<div class="phone"><div class="shell">${view(d.mobile)}</div></div>` : '';
+  return `<div class="devices">${laptop}${phone}</div>`;
 }
 
 /**
@@ -277,19 +288,34 @@ body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
    a screen running off the frame reads as a thing on a desk. */
 .devices{margin-top:auto;padding-top:48px;position:relative;height:470px}
 .laptop{position:absolute;left:0;bottom:-78px;width:720px}
-.laptop .screen{
-  height:404px;overflow:hidden;border-radius:16px 16px 0 0;background:var(--line);
+.laptop .shell{
+  height:404px;display:flex;flex-direction:column;overflow:hidden;
+  border-radius:16px 16px 0 0;background:var(--line);
   border:11px solid var(--fg);border-bottom:0;
   box-shadow:0 30px 70px -28px rgba(0,0,0,.5);
 }
 .laptop .base{height:18px;border-radius:0 0 7px 7px;background:var(--fg);opacity:.92}
-.phone{position:absolute;right:0;bottom:-104px;width:238px;z-index:3}
-.phone .screen{
-  height:470px;overflow:hidden;border-radius:38px;background:var(--line);
-  border:10px solid var(--fg);
-  box-shadow:-18px 26px 60px -22px rgba(0,0,0,.55);
+/* Browser chrome in the device's own colours rather than a grey Mac bar: it
+   reads as one object, and a borrowed OS chrome dates the slide. */
+.browser{height:44px;flex:none;display:flex;align-items:center;gap:9px;padding:0 17px;background:var(--fg)}
+.browser i{width:11px;height:11px;border-radius:50%;background:var(--bg);opacity:.3;flex:none}
+.browser .url{
+  margin-left:12px;padding:5px 20px;border-radius:999px;background:rgba(0,0,0,.07);
+  font-size:17px;font-weight:500;color:var(--bg);opacity:.8;letter-spacing:.005em;
 }
-.laptop img,.phone img{width:100%;display:block}
+.phone{position:absolute;right:0;bottom:-104px;width:238px;z-index:3}
+.phone .shell{
+  height:470px;display:flex;flex-direction:column;overflow:hidden;
+  border-radius:38px;background:var(--line);
+  border:10px solid var(--fg);box-shadow:-18px 26px 60px -22px rgba(0,0,0,.55);
+}
+.viewport{position:relative;flex:1;overflow:hidden;background:#fff}
+.viewport img{width:100%;display:block}
+/* The load sweep is inert in a still render and driven by the motion sheet. */
+.sweep{
+  position:absolute;left:0;top:0;height:3px;width:100%;background:var(--accent);
+  transform:scaleX(0);transform-origin:0 50%;opacity:0;
+}
 
 /* ---- tiles ---- */
 /* Every third tile takes the accent, so the wall has a rhythm instead of a

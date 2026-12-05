@@ -90,16 +90,25 @@ async function call(
 }
 
 /** One container per slide. `is_carousel_item` is what makes it a child. */
-async function createItem(cfg: InstagramConfig, imageUrl: string): Promise<string> {
+/**
+ * One carousel child.
+ *
+ * Instagram decides what it is building from the parameter name, not from the
+ * URL: `image_url` and `video_url` are different fields and a video sent as an
+ * image is accepted and then fails later, during processing, with an error
+ * about the media being unreadable.
+ */
+async function createItem(cfg: InstagramConfig, url: string): Promise<{ id: string; video: boolean }> {
+  const video = /\.(mp4|mov)(\?|$)/i.test(url);
   const r = await call(`${cfg.userId}/media`, {
     method: 'POST',
     params: {
-      image_url: imageUrl,
+      ...(video ? { media_type: 'VIDEO', video_url: url } : { image_url: url }),
       is_carousel_item: 'true',
       access_token: cfg.accessToken,
     },
   });
-  return String(r.id);
+  return { id: String(r.id), video };
 }
 
 /**
@@ -134,27 +143,40 @@ async function waitReady(
 }
 
 /**
- * Publish a carousel. Instagram allows 2-10 images; a one-slide "carousel" has
+ * Publish a carousel. Instagram allows 2-10 items; a one-slide "carousel" has
  * to be posted as a single image instead, which is a different call, so it is
  * refused here rather than silently reshaped into a different post.
+ *
+ * Images and videos can be mixed. A video child is transcoded before it can
+ * be used, and a carousel built from a child that is still IN_PROGRESS fails
+ * with an error that blames the carousel - so each video is waited on here,
+ * where the message can still name the slide that is holding things up.
  */
 export async function publishCarousel(
   cfg: InstagramConfig,
-  imageUrls: string[],
+  mediaUrls: string[],
   caption: string,
   log: (m: string) => void = () => {},
 ): Promise<PublishResult> {
-  if (imageUrls.length < 2 || imageUrls.length > 10) {
+  if (mediaUrls.length < 2 || mediaUrls.length > 10) {
     throw new Error(
-      `A carousel needs 2-10 images; this one has ${imageUrls.length}. ` +
+      `A carousel needs 2-10 items; this one has ${mediaUrls.length}. ` +
         'Instagram posts a single image through a different endpoint.',
     );
   }
 
   const children: string[] = [];
-  for (const [i, url] of imageUrls.entries()) {
-    children.push(await createItem(cfg, url));
-    log(`  slide ${i + 1}/${imageUrls.length} uploaded`);
+  const videos: { id: string; slide: number }[] = [];
+  for (const [i, url] of mediaUrls.entries()) {
+    const item = await createItem(cfg, url);
+    children.push(item.id);
+    if (item.video) videos.push({ id: item.id, slide: i + 1 });
+    log(`  slide ${i + 1}/${mediaUrls.length} uploaded${item.video ? ' (video)' : ''}`);
+  }
+
+  for (const v of videos) {
+    log(`  slide ${v.slide}: waiting for Instagram to transcode`);
+    await waitReady(cfg, v.id, { timeoutMs: 300_000, log });
   }
 
   const carousel = await call(`${cfg.userId}/media`, {

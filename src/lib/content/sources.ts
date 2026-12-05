@@ -24,6 +24,9 @@ export async function availableMedia(): Promise<string[]> {
     // Placeholders exist to show a layout. Posting one would be worse than
     // posting nothing.
     .filter((n) => !n.startsWith('placeholder-'))
+    // site-*.png are tall screenshots of our own page, used inside the device
+    // mockups. In a mosaic they would read as a screenshot of a screenshot.
+    .filter((n) => !n.startsWith('site-'))
     .sort()
     .map((n) => `media/${n}`);
 }

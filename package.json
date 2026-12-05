@@ -29,7 +29,9 @@
     "site": "tsx scripts/build-site.ts",
     "green-study": "tsx scripts/green-study.ts",
     "compose": "tsx --env-file-if-exists=.env.local scripts/compose.ts",
-    "test:compose": "tsx --env-file-if-exists=.env.local scripts/test-compose.ts"
+    "test:compose": "tsx --env-file-if-exists=.env.local scripts/test-compose.ts",
+    "motion": "tsx scripts/motion.ts",
+    "site:shots": "tsx scripts/site-shots.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.65.0",

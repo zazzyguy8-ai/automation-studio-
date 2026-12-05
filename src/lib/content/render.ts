@@ -19,7 +19,7 @@ const REPO = path.resolve(__dirname, '..', '..', '..');
 const FONT_CSS = path.join(REPO, 'assets', 'fonts.css');
 
 /** Rewrite the font URLs to absolute file:// so the page can load them. */
-async function fontCss(): Promise<string> {
+export async function fontCss(): Promise<string> {
   const raw = await fs.readFile(FONT_CSS, 'utf8');
   const base = pathToFileURL(path.join(REPO, 'assets') + path.sep).href;
   return raw.replace(/url\('\.\/fonts\//g, `url('${base}fonts/`);
@@ -31,7 +31,7 @@ async function fontCss(): Promise<string> {
  * loudly on a missing file: a silently blank frame is a post you only notice
  * is broken once it is live.
  */
-async function resolveMedia(slides: Slide[], specDir: string): Promise<Slide[]> {
+export async function resolveMedia(slides: Slide[], specDir: string): Promise<Slide[]> {
   /**
    * Spec paths are relative to the spec file; Chromium needs absolute file://
    * URLs. A missing file is named here rather than rendering as a broken-image
@@ -74,7 +74,17 @@ async function resolveMedia(slides: Slide[], specDir: string): Promise<Slide[]> 
   return out;
 }
 
-function document(spec: CarouselSpec, slides: Slide[], fonts: string): string {
+/**
+ * The whole deck as one page. Shared with the motion renderer, which needs
+ * the identical document plus a stylesheet of its own - rendering video off a
+ * second copy of this markup is how the two drift apart.
+ */
+export function pageHtml(
+  spec: CarouselSpec,
+  slides: Slide[],
+  fonts: string,
+  extraCss = '',
+): string {
   const t = theme(spec.theme);
   const brand = spec.brand ?? BRAND.short;
   let counter = 0;
@@ -82,7 +92,8 @@ function document(spec: CarouselSpec, slides: Slide[], fonts: string): string {
     .map((s, i) => slideHtml(s, i, slides.length, s.kind === 'numbered' ? ++counter : counter, t, brand))
     .join('\n');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<style>${fonts}</style><style>${css(t)}</style></head><body>${body}</body></html>`;
+<style>${fonts}</style><style>${css(t)}</style><style>${extraCss}</style>
+</head><body>${body}</body></html>`;
 }
 
 /**
@@ -90,7 +101,7 @@ function document(spec: CarouselSpec, slides: Slide[], fonts: string): string {
  * they want; the renderer is responsible for it not running off the slide.
  * Runs in the page, after fonts are ready, so the measurements are real.
  */
-const FIT = `() => {
+export const FIT = `() => {
   const shrink = (el, start, min) => {
     let size = start;
     el.style.fontSize = size + 'px';
@@ -131,7 +142,7 @@ export async function renderCarousel(
   },
 ): Promise<RenderResult> {
   const slides = await resolveMedia(spec.slides, opts.specDir);
-  const html = document(spec, slides, await fontCss());
+  const html = pageHtml(spec, slides, await fontCss());
 
   await fs.mkdir(opts.outDir, { recursive: true });
   // Written next to the output so a failed render can be opened and inspected
