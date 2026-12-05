@@ -21,6 +21,17 @@ export type Service = { n: string; title: string; tail?: string; body: string; p
  * worked with this studio and has agreed to be named, and Richard says so.
  * Neither the composer nor a careful-looking inference fills it.
  */
+export type Featured = {
+  /** Who it was for, spelled the way they spell it. */
+  client: string;
+  /** What the thing was, in two or three words. */
+  what: string;
+  /** What this studio did on it. Empty renders nothing rather than a guess. */
+  role: string;
+  /** Where it can be watched. */
+  href: string;
+};
+
 export type Credentials = {
   /** Clients who worked with this studio and agreed to be named. Usually empty. */
   seenInPortfolio: string[];
@@ -38,7 +49,18 @@ export type SiteContent = {
   statement: { quote: string; attribution: string };
   credentials: Credentials;
   process: { kicker: string; headline: string; steps: { n: string; title: string; body: string }[] };
-  work: { kicker: string; headline: string; note: string };
+  work: {
+    kicker: string;
+    headline: string;
+    note: string;
+    /**
+     * One real job, named. Same rule as `credentials`: it goes here when the
+     * studio was actually paid for it and the client has agreed to be named.
+     * Null until then - a portfolio with one true credit beats a grid of
+     * pictures nobody commissioned.
+     */
+    featured: Featured | null;
+  };
   contact: { eyebrow: string; headline: string; note: string; email: string; tags: string[] };
   footer: { company: string; address: string; lines: string[] };
 };
@@ -118,6 +140,15 @@ export const EN: SiteContent = {
     // roadshows and liveries, which is the production company's work and not
     // what these photographs show.
     note: 'Campaign stills, portraits and film frames. Some shot, some generated, all art directed here.',
+    featured: {
+      client: 'Kissuca',
+      what: 'Promo reel',
+      // Left empty until Richard says what he actually did on it. "Directed"
+      // when you edited is the small version of the same lie that put BMW on
+      // this page.
+      role: '',
+      href: 'https://www.instagram.com/reel/DYo9-GgoQE2/',
+    },
   },
   contact: {
     eyebrow: 'Need something made?',

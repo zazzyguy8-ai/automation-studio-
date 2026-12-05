@@ -12,7 +12,7 @@
 
 import { surfaceAt, type Theme } from '../lib/brand/tokens';
 import { markSvg, type MarkId } from '../lib/brand/logo';
-import type { Service, SiteContent } from './content';
+import type { Service, SiteContent, Featured } from './content';
 
 function esc(s: string): string {
   return s
@@ -53,6 +53,28 @@ const TILE_SPANS: Record<number, number[]> = {
   6: [2, 2, 2, 2, 2, 2],
 };
 
+/**
+ * The one real job, above the grid.
+ *
+ * A muted looping video rather than a still: the work is motion, and a frozen
+ * frame of a night ride is a dark rectangle. The poster attribute carries a
+ * real frame so the block is never empty while the video loads, and the
+ * `<video>` falls back to that image where autoplay is refused.
+ */
+function featuredWork(f: Featured, media: { video: string; poster: string }): string {
+  return `<figure class="feature">
+  <video autoplay muted loop playsinline preload="metadata" poster="${esc(media.poster)}">
+    <source src="${esc(media.video)}" type="video/mp4">
+    <img src="${esc(media.poster)}" alt="">
+  </video>
+  <figcaption class="feature-cap">
+    <strong>${esc(f.client)}</strong>
+    <span>${esc(f.what)}${f.role ? ` &middot; ${esc(f.role)}` : ''}</span>
+    <a href="${esc(f.href)}" target="_blank" rel="noopener">Watch &#8594;</a>
+  </figcaption>
+</figure>`;
+}
+
 function workTiles(images: string[]): string {
   if (images.length === 0) {
     return `<div class="tiles">${Array.from({ length: 6 }, (_, i) =>
@@ -71,7 +93,12 @@ function workTiles(images: string[]): string {
 export function siteHtml(
   c: SiteContent,
   t: Theme,
-  opts: { fontCss: string; mark: MarkId; workImages?: string[] },
+  opts: {
+    fontCss: string;
+    mark: MarkId;
+    workImages?: string[];
+    featuredMedia?: { video: string; poster: string };
+  },
 ): string {
   const hero = surfaceAt(t, 0);   // ultramarine
   const bone = surfaceAt(t, 1);
@@ -203,7 +230,21 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
             line-height:1.55;color:var(--ink-dim)}
 /* Fixed counts, not auto-fit: six tiles on an auto-fit grid resolve to four
    and two at desktop width, which leaves two orphans and a hole. */
-.tiles{margin-top:clamp(38px,5vw,70px);display:grid;
+.feature{margin-top:clamp(38px,5vw,70px)}
+.feature video,.feature img{
+  width:100%;display:block;aspect-ratio:16/9;object-fit:cover;
+  border-radius:18px;background:var(--ink-line);
+}
+.feature-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:20px}
+.feature-cap strong{font-size:clamp(22px,2.6vw,34px);letter-spacing:-.025em}
+.feature-cap span{color:var(--ink-dim);font-size:clamp(14px,1.4vw,18px)}
+.grid-note{margin-top:clamp(40px,4.4vw,64px)}
+.feature-cap a{
+  margin-left:auto;color:var(--accent);text-decoration:none;font-weight:500;
+  font-size:clamp(14px,1.4vw,18px);
+}
+/* The grid is the supporting cast once there is a real job above it. */
+.tiles{margin-top:clamp(22px,2.6vw,36px);display:grid;
        grid-template-columns:repeat(6,1fr);gap:14px}
 .w2{grid-column:span 2;aspect-ratio:4/5}
 .w3{grid-column:span 3;aspect-ratio:4/3}
@@ -296,7 +337,8 @@ ${
 <section class="work ruled" id="work">
   <p class="kicker">${esc(c.work.kicker)}</p>
   <h2 class="slab">${br(c.work.headline)}</h2>
-  <p class="note">${esc(c.work.note)}</p>
+  ${c.work.featured && opts.featuredMedia ? featuredWork(c.work.featured, opts.featuredMedia) : ''}
+  <p class="note grid-note">${esc(c.work.note)}</p>
   ${workTiles(opts.workImages ?? [])}
 </section>
 

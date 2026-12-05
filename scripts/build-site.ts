@@ -75,14 +75,35 @@ async function main() {
     }
   }
 
-  const html = siteHtml(EN, t, { fontCss: kept.join('\n'), mark: markId, workImages: work });
+  // The featured job's video and poster, copied in like the rest of the
+  // assets so the upload stays one self-contained folder.
+  let featuredMedia: { video: string; poster: string } | undefined;
+  if (EN.work.featured) {
+    const assets = { video: 'kissuca-reel.mp4', poster: 'kissuca-poster.jpg' };
+    try {
+      for (const file of Object.values(assets)) {
+        await fs.copyFile(path.join(REPO, 'content', 'work', file), path.join(out, 'work', file));
+      }
+      featuredMedia = { video: `work/${assets.video}`, poster: `work/${assets.poster}` };
+    } catch {
+      // No assets, no block. Better than a player with nothing in it.
+      console.warn('  missing  content/work/ - featured job not rendered');
+    }
+  }
+
+  const html = siteHtml(EN, t, {
+    fontCss: kept.join('\n'),
+    mark: markId,
+    workImages: work,
+    featuredMedia,
+  });
   await fs.writeFile(path.join(out, 'index.html'), html, 'utf8');
 
   const bytes = Buffer.byteLength(html);
   console.log(`\n  ${themeId} / ${markId}`);
   console.log(`  index.html  ${(bytes / 1024).toFixed(1)} KB`);
   console.log(`  fonts       ${kept.length} faces`);
-  console.log(`  work        ${work.length} photographs`);
+  console.log(`  work        ${work.length} photographs${featuredMedia ? ' + featured reel' : ''}`);
   console.log(`  -> ${path.relative(process.cwd(), out)}\n`);
 }
 
