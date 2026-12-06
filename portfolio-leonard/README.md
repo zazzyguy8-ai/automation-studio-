@@ -1,28 +1,30 @@
-# Portfólio — Leonard Friedmann
+# friedmann-media.com
 
-Statická stránka pre **friedmann-media.com**. Jeden súbor, žiadny build,
-žiadne závislosti. Obrázky aj videá sú vnútri `index.html`.
+Leonard Friedmann's portfolio. Slovak by default, Czech and English behind
+the switcher in the header; the choice is remembered per browser.
 
-## Čo nahrať na hosting
+## What goes on the server
 
-Do priečinka, ktorý na Webhouse hostingu patrí doméne friedmann-media.com:
+Everything in this folder, in `/www_root_friedmann-media_com`, flat:
 
-| Súbor | Povinné | Čo to je |
-|---|---|---|
-| `index.html` | áno | Celé portfólio, 8,8 MB |
-| `og.jpg` | áno | Náhľad pre maily, Slack, LinkedIn, iMessage |
-| `robots.txt` | nie | Povoľuje indexovanie vyhľadávačmi |
-| `.htaccess` | nie | Komprimácia a cache. Ak hosting nie je Apache, vymaž ho. |
+- `index.html` — the page; images are inlined so it paints in one request
+- `w01…w06-kissuca.mp4` — the reels, 1920/1080 wide, streamed on demand
+- `ogfortnite.jpg` — the link preview image (already on the server)
 
-## Po nahratí skontroluj
+`index.html` is the filename on purpose: Apache serves it for the bare
+domain, which is why `friedmann-media.com` works without an `.htaccess`.
 
-1. https://friedmann-media.com sa načíta a videá sa prehrávajú.
-2. Link vlož do Slacku alebo si ho pošli cez iMessage — má sa ukázať
-   oranžovo-čierny náhľad, nie holý text.
-3. Ak náhľad nenabehne, pretlač cache na
-   developers.facebook.com/tools/debug a linkedin.com/post-inspector
+## Two builds
 
-## Zmena kontaktu alebo textov
+`inline_build.py` writes two outputs from the same source:
 
-Všetko je v `index.html`. Mailová adresa je tam na troch miestach
-(hlavička, kontaktná sekcia, pätička).
+- default → `dist/` — every byte inlined as data URIs, ~11 MB. Needed only
+  for the Claude artifact preview, whose CSP blocks relative media.
+- `--external` → `dist_hq/` — videos stay separate files. This is the one
+  that goes on the server: the page is 2.4 MB and the videos keep their
+  full resolution instead of being squeezed to fit a single file.
+
+## Source
+
+Page source and media live in the session scratchpad, not here. This
+folder holds the built output only.
