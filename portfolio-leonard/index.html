@@ -4,92 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leonard Friedmann AI Creative</title>
-<meta name="description" content="Leonard Friedmann — AI creative. Reklamné spoty, lookbooky, b-roll a produktové vizuály pre značky a agentúry na Slovensku a v Česku.">
+<meta name="description" content="Friedmann Media — AI creative. Reklamné spoty, lookbooky, b-roll a produktové vizuály pre značky a agentúry na Slovensku a v Česku.">
 <meta name="author" content="Leonard Friedmann">
 <meta name="theme-color" content="#0A0908">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0908'/%3E%3Crect x='7' y='7' width='50' height='50' fill='none' stroke='%23E2541C' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='22' font-weight='700' fill='%23E2541C' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%234B5C36'/%3E%3Cpath d='M22,18 L82,18 L71,33 L37,33 L37,41 L68,41 L57,56 L37,56 L37,82 L22,82 Z' fill='%23F0ECE4'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://friedmann-media.com/">
 <meta property="og:url" content="https://friedmann-media.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sk_SK">
 <meta property="og:site_name" content="Leonard Friedmann">
 <meta property="og:title" content="Leonard Friedmann — AI Creative">
-<meta property="og:description" content="Leonard Friedmann — AI creative. Reklamné spoty, lookbooky, b-roll a produktové vizuály pre značky a agentúry na Slovensku a v Česku.">
+<meta property="og:description" content="Friedmann Media — AI creative. Reklamné spoty, lookbooky, b-roll a produktové vizuály pre značky a agentúry na Slovensku a v Česku.">
 <meta property="og:image" content="https://friedmann-media.com/ogfortnite.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Leonard Friedmann — reklamný obsah bez štábu, štúdia a čakania">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Leonard Friedmann — AI Creative">
-<meta name="twitter:description" content="Leonard Friedmann — AI creative. Reklamné spoty, lookbooky, b-roll a produktové vizuály pre značky a agentúry na Slovensku a v Česku.">
+<meta name="twitter:description" content="Friedmann Media — AI creative. Reklamné spoty, lookbooky, b-roll a produktové vizuály pre značky a agentúry na Slovensku a v Česku.">
 <meta name="twitter:image" content="https://friedmann-media.com/ogfortnite.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@1,400..600&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: production slate — warm near-black gallery, expanded poster type,
    monospace metadata rail beside full-bleed moving image. Single committed dark theme. */
 :root{
-  --ink:#0A0908;
-  --panel:#141110;
-  --line:#2C2522;
-  --paper:#EFEAE3;
-  --muted:#8E857A;
-  --ember:#E2541C;
+  /* Friedmann Media — cream page, deep olive, burnt orange.
+     Sampled from the Instagram carousel so the web matches the feed. */
+  --paper:#F0ECE4;        /* page */
+  --ink:#1B1714;          /* display type, dark panels */
+  --panel:#E7E2D6;        /* raised tiles on cream */
+  --line:#D6D0C1;         /* hairlines */
+  --muted:#6E675B;        /* secondary text */
+  --ember:#4B5C36;        /* primary accent: olive */
+  --olive-lt:#8C9D66;
+  --rust:#C3552D;         /* secondary accent */
+  --grid:rgba(27,23,20,.055);
 
   --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 
   --gut:clamp(16px,4vw,56px);
   --maxw:1480px;
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--ink);color:var(--paper);
+  margin:0;background:var(--paper);color:var(--ink);
   font-family:var(--display);font-weight:400;font-stretch:100%;
   font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 body::after{
-  content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.04;mix-blend-mode:screen;
+  content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 img,video{display:block;max-width:100%}
 a{color:inherit}
-::selection{background:var(--ember);color:#fff}
+::selection{background:var(--ember);color:var(--paper)}
 :focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 
-.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut);position:relative}
+.sec,.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:clamp(70px,9vw,132px) clamp(70px,9vw,132px)}
 .mono{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
 .dim{color:var(--muted)}
 
 /* ---------- header ---------- */
-.bar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,9,8,.8);
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(240,236,228,.82);
      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar__in{display:flex;align-items:center;gap:20px;height:56px;max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
-.brand__mark{width:26px;height:26px;border:1px solid var(--ember);color:var(--ember);
-  display:grid;place-items:center;font-family:var(--mono);font-size:.6rem}
-.brand__name{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
-.bar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.brand__mark{width:24px;height:24px;display:block;flex:0 0 auto}
+.brand__mark svg{width:100%;height:100%;display:block;fill:var(--ember)}
+.brand__name{font-stretch:108%;font-weight:700;font-size:.92rem;letter-spacing:-.005em}
+.bar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:nowrap;min-width:0}
 .bar nav a{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
   text-decoration:none;color:var(--muted);padding:7px 10px;border:1px solid transparent;transition:.18s}
-.bar nav a:hover{color:var(--paper);border-color:var(--line)}
-.bar nav a.is-cta{color:var(--ink);background:var(--ember);border-color:var(--ember);font-weight:500}
-.bar nav a.is-cta:hover{background:#F0631F}
+.bar nav a:hover{color:var(--ink);border-color:var(--line)}
+.bar nav a.is-cta{color:var(--paper);background:var(--ember);border-color:var(--ember);font-weight:500}
+.bar nav a.is-cta:hover{background:#3C4B2A}
 .lang{display:flex;gap:0;margin-left:14px;border:1px solid var(--line);flex:0 0 auto}
 .lang button{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
   background:none;border:0;border-right:1px solid var(--line);color:var(--muted);
   padding:7px 8px;cursor:pointer;transition:.18s;-webkit-appearance:none;appearance:none}
 .lang button:last-child{border-right:0}
 .lang button:hover{color:var(--paper)}
-.lang button[aria-pressed="true"]{color:var(--ink);background:var(--ember);font-weight:600}
-@media(max-width:640px){.bar nav a.hide-sm{display:none}.lang{margin-left:8px}.lang button{padding:7px 6px;font-size:.58rem}.brand__name{font-size:.6rem;letter-spacing:.12em}}
+.lang button[aria-pressed="true"]{color:var(--paper);background:var(--ember);font-weight:600}
+@media(max-width:860px){.bar nav a.hide-sm{display:none}}
+@media(max-width:700px){
+  .bar__in{gap:10px}
+  .bar nav{flex-wrap:nowrap;gap:0;min-width:0}
+  .bar nav a{display:none}
+  .bar nav a.is-cta{display:block;padding:7px 9px;font-size:.58rem;white-space:nowrap}
+  .lang{margin-left:8px}
+  .lang button{padding:7px 6px;font-size:.58rem}
+  .brand{min-width:0}
+  .brand__mark{width:20px;height:20px}
+  .brand__name{font-size:.72rem;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:400px){
+  .bar__in{gap:8px}
+  .bar nav a.is-cta{padding:7px 8px;font-size:.55rem}
+  .lang button{padding:7px 5px;font-size:.55rem}
+  .brand__name{font-size:.66rem}
+}
 
 /* ---------- frames (every piece of media) ---------- */
-.frame{position:relative;overflow:hidden;width:100%;min-width:0;min-height:0;
-  border:1px solid var(--line);background:var(--panel)}
+.frame{position:relative;margin:0;overflow:hidden;width:100%;min-width:0;min-height:0;
+  border:1px solid var(--line);background:#DDD7C8}
 .frame>img,.frame>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   transition:transform .6s cubic-bezier(.2,.7,.3,1)}
 .frame:hover>img{transform:scale(1.045)}
@@ -99,12 +124,12 @@ a{color:inherit}
   -webkit-appearance:none;appearance:none}
 .frame figcaption{position:absolute;left:8px;bottom:7px;z-index:2;
   font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:#EDE7DF;
-  background:rgba(10,9,8,.7);padding:3px 6px;opacity:0;transition:.22s;pointer-events:none}
+  background:rgba(27,23,20,.72);color:#F0ECE4;padding:3px 6px;opacity:0;transition:.22s;pointer-events:none}
 .frame:hover figcaption,.hit:focus-visible+figcaption{opacity:1}
 .badge{position:absolute;top:9px;left:9px;z-index:2;display:flex;align-items:center;gap:6px;
   font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;
-  background:rgba(10,9,8,.72);padding:4px 7px;color:#EDE7DF;pointer-events:none}
-.badge i{width:5px;height:5px;background:var(--ember);border-radius:50%;animation:blip 2.2s infinite}
+  background:rgba(27,23,20,.74);padding:4px 7px;color:#F0ECE4;pointer-events:none}
+.badge i{width:5px;height:5px;background:var(--olive-lt);border-radius:50%;animation:blip 2.2s infinite}
 @keyframes blip{0%,100%{opacity:1}50%{opacity:.25}}
 
 /* ---------- hero ---------- */
@@ -114,29 +139,29 @@ a{color:inherit}
 .eyebrow::before{content:"";width:7px;height:7px;background:var(--ember);flex:0 0 auto}
 h1{margin:0;font-stretch:125%;font-weight:800;text-transform:uppercase;
   font-size:clamp(2.2rem,7.3vw,5.5rem);line-height:.93;letter-spacing:-.025em;text-wrap:balance}
-h1 em{font-style:normal;color:var(--ember)}
-.hero__lead{max-width:58ch;margin:26px 0 0;font-size:clamp(1rem,1.2vw,1.12rem);color:#CFC7BC;line-height:1.62}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--ember);letter-spacing:-.01em}
+.hero__lead{max-width:58ch;margin:26px 0 0;font-size:clamp(1rem,1.2vw,1.12rem);color:#5F584C;line-height:1.62}
 .hero__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .btn{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
-  text-decoration:none;padding:13px 20px;border:1px solid var(--line);color:var(--paper);transition:.18s}
-.btn:hover{border-color:var(--paper)}
-.btn--solid{background:var(--ember);border-color:var(--ember);color:var(--ink);font-weight:500}
+  text-decoration:none;padding:13px 20px;border:1px solid #C3BBA6;color:var(--ink);transition:.18s}
+.btn:hover{border-color:var(--ember);color:var(--ember)}
+.btn--solid{background:var(--ember);border-color:var(--ember);color:var(--paper);font-weight:500}
 .btn--solid:hover{background:#F0631F;border-color:#F0631F}
 .hero__card{margin:0;aspect-ratio:9/16}
 .slatebar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;gap:8px;
-  padding:9px 11px;background:linear-gradient(to top,rgba(10,9,8,.92),rgba(10,9,8,0));
+  padding:9px 11px;color:#F0ECE4;background:linear-gradient(to top,rgba(27,23,20,.92),rgba(27,23,20,0));
   font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#D7D0C7;pointer-events:none}
-.slatebar b{color:var(--ember);font-weight:500}
+.slatebar b{color:var(--olive-lt);font-weight:500}
 @media(max-width:900px){.hero__grid{grid-template-columns:1fr}.hero__card{max-width:300px}}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
   border:1px solid var(--line);margin-top:clamp(36px,5vw,66px)}
-.stat{background:var(--ink);padding:18px 16px}
+.stat{background:var(--ember);color:var(--paper);padding:18px 16px}
 .stat__k{font-stretch:118%;font-weight:800;font-size:clamp(1.3rem,2.5vw,2rem);line-height:1;letter-spacing:-.02em}
 .stat__l{margin-top:7px;color:var(--muted)}
 @media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
 
-.strip{margin-top:clamp(36px,5vw,64px);border-block:1px solid var(--line);overflow:hidden;background:#070605}
+.strip{margin-top:clamp(36px,5vw,64px);border-block:1px solid var(--line);overflow:hidden;background:#36432A}
 .strip__run{display:flex;gap:1px;width:max-content;animation:run 64s linear infinite}
 .strip:hover .strip__run{animation-play-state:paused}
 .strip img{flex:0 0 auto;width:clamp(150px,16vw,250px);height:clamp(108px,13vw,180px);object-fit:cover;
@@ -161,7 +186,7 @@ section{scroll-margin-top:70px}
 .work:first-of-type{border-top:0;padding-top:0}
 .work__meta{position:sticky;top:78px;align-self:start}
 .work__no{font-stretch:125%;font-weight:800;font-size:clamp(3.2rem,5.5vw,4.6rem);line-height:.78;
-  letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--ember);
+  letter-spacing:-.045em;color:var(--ember);
   -webkit-user-select:none;user-select:none}
 .work__yt{display:inline-flex;align-items:center;gap:8px;margin-top:16px;
   font-family:var(--mono);font-size:.61rem;letter-spacing:.13em;text-transform:uppercase;
@@ -169,12 +194,13 @@ section{scroll-margin-top:70px}
   padding-bottom:5px;transition:.18s}
 .work__yt:hover{color:var(--ember);border-bottom-color:var(--ember)}
 .work__yt svg{width:13px;height:13px;flex:0 0 auto;fill:currentColor}
+.work__no i{font-style:normal;color:#C3BDAC}
 .work__tag{display:inline-block;margin:0 0 11px;font-family:var(--mono);font-size:.58rem;
-  letter-spacing:.15em;text-transform:uppercase;color:var(--ember);
-  border:1px solid var(--ember);padding:5px 9px;line-height:1}
+  letter-spacing:.15em;text-transform:uppercase;color:var(--paper);
+  background:var(--rust);border:1px solid var(--rust);padding:6px 10px;line-height:1;border-radius:999px}
 .work__title{margin:16px 0 0;font-stretch:118%;font-weight:800;text-transform:uppercase;
   font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.03;letter-spacing:-.015em}
-.work__desc{margin:14px 0 0;font-size:.9rem;color:#C3BBB1;line-height:1.6}
+.work__desc{margin:14px 0 0;font-size:.9rem;color:#5F584C;line-height:1.6}
 .spec{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .spec li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);
   font-family:var(--mono);font-size:.62rem;letter-spacing:.09em;text-transform:uppercase}
@@ -206,7 +232,7 @@ section{scroll-margin-top:70px}
 .reel{position:relative;margin-inline:calc(var(--gut) * -1)}
 .rail{
   display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
-  padding:30px var(--gut);background:#070605;border-block:1px solid var(--line);
+  padding:30px var(--gut);background:#36432A;border-block:1px solid var(--line);
   scrollbar-width:none;
   background-image:
     repeating-linear-gradient(to right,rgba(239,234,227,.16) 0 15px,transparent 15px 40px),
@@ -231,12 +257,13 @@ section{scroll-margin-top:70px}
 .reel__hint{margin-top:14px;color:var(--muted)}
 
 /* ---------- services ---------- */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.card{background:var(--ink);padding:clamp(20px,2.4vw,30px);transition:background .25s}
-.card:hover{background:var(--panel)}
-.card__n{font-family:var(--mono);font-size:.63rem;letter-spacing:.14em;color:var(--ember)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--panel);padding:clamp(20px,2.4vw,28px);transition:.25s}
+.card:hover{background:#DFD9C9;border-color:#C6BFAC}
+.card__n{font-family:var(--mono);font-size:.63rem;letter-spacing:.14em;color:var(--ember);font-weight:500}
 .card h3{margin:14px 0 8px;font-stretch:112%;font-weight:700;text-transform:uppercase;font-size:1rem;line-height:1.18}
-.card p{margin:0;font-size:.89rem;color:#B6AEA4;line-height:1.6}
+.card p{margin:0;font-size:.89rem;color:#5F584C;line-height:1.6}
+@media(max-width:1150px){.cards{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.cards{grid-template-columns:1fr}}
 
@@ -244,33 +271,33 @@ section{scroll-margin-top:70px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.5vw,32px)}
 .step{border-top:2px solid var(--ember);padding-top:16px}
 .step h3{margin:10px 0 7px;font-stretch:112%;font-weight:700;text-transform:uppercase;font-size:.96rem}
-.step p{margin:0;font-size:.87rem;color:#B6AEA4;line-height:1.6}
+.step p{margin:0;font-size:.87rem;color:#5F584C;line-height:1.6}
 @media(max-width:800px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:470px){.steps{grid-template-columns:1fr}}
 
 /* ---------- contact ---------- */
-.cta{background:var(--ember);color:#170A04}
+.cta{background:var(--ember);color:var(--paper)}
 .cta .wrap{padding-block:clamp(52px,7vw,92px)}
 .cta h2{margin:0;font-stretch:125%;font-weight:800;text-transform:uppercase;
   font-size:clamp(1.85rem,5.8vw,4rem);line-height:.95;letter-spacing:-.025em;text-wrap:balance}
-.cta h2 em{font-style:normal;box-shadow:inset 0 -.11em 0 rgba(23,10,4,.42)}
-.cta p{margin:20px 0 0;max-width:54ch;font-size:1rem;line-height:1.62;color:#2B1308}
+.cta h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:#C6D3A6;letter-spacing:-.01em}
+.cta p{margin:20px 0 0;max-width:54ch;font-size:1rem;line-height:1.62;color:#DCE2CE}
 .cta__lines{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px clamp(24px,4.5vw,52px);margin-top:30px}
 .cta__mail{display:inline-block;font-stretch:112%;font-weight:800;
-  font-size:clamp(1.05rem,2.9vw,1.8rem);letter-spacing:-.01em;color:#170A04;text-decoration:none;
-  border-bottom:3px solid rgba(23,10,4,.35);padding-bottom:3px;transition:.2s;overflow-wrap:anywhere}
-.cta__mail:hover{border-bottom-color:#170A04}
-.cta__note{margin-top:22px;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#3C1D0D}
+  font-size:clamp(1.05rem,2.9vw,1.8rem);letter-spacing:-.01em;color:var(--paper);text-decoration:none;
+  border-bottom:3px solid rgba(240,236,228,.4);padding-bottom:3px;transition:.2s;overflow-wrap:anywhere}
+.cta__mail:hover{border-bottom-color:var(--paper)}
+.cta__note{margin-top:22px;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#AEBE8E}
 
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:26px;color:var(--muted)}
 
 /* ---------- lightbox ---------- */
-.lb{position:fixed;inset:0;z-index:70;display:none;background:rgba(6,5,5,.96);padding:clamp(12px,3vw,40px)}
+.lb{position:fixed;inset:0;z-index:70;display:none;background:rgba(27,23,20,.96);padding:clamp(12px,3vw,40px)}
 .lb[open]{display:grid;place-items:center}
 .lb__media img,.lb__media video{max-width:min(1100px,94vw);max-height:84vh;width:auto;height:auto;
   object-fit:contain;background:#000;border:1px solid var(--line)}
-.lb__x{position:absolute;top:14px;right:14px;background:rgba(10,9,8,.6);border:1px solid var(--line);color:var(--paper);
+.lb__x{position:absolute;top:14px;right:14px;background:rgba(240,236,228,.12);border:1px solid rgba(240,236,228,.4);color:var(--paper);
   font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;padding:9px 13px;cursor:pointer}
 .lb__x:hover{border-color:var(--paper)}
 .lb__cap{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:var(--mono);
@@ -286,7 +313,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 
 <header class="bar">
   <div class="bar__in">
-    <a class="brand" href="#top"><span class="brand__mark">LF</span><span class="brand__name">Leonard Friedmann</span></a>
+    <a class="brand" href="#top"><span class="brand__mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0,0 L100,0 L82,25.4 L24.6,25.4 L24.6,38.9 L78,38.9 L58.7,64.4 L24.6,64.4 L24.6,100 L0,100 Z"/></svg></span><span class="brand__name">Friedmann Media</span></a>
     <nav>
       <a href="#praca">Práca</a>
       <a href="#sluzby" class="hide-sm">Čo dodám</a>
@@ -326,7 +353,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
         <div class="stat"><div class="stat__k">6</div><div class="stat__l mono">Videí v portfóliu</div></div>
         <div class="stat"><div class="stat__k">20+</div><div class="stat__l mono">Vybraných záberov</div></div>
         <div class="stat"><div class="stat__k">9:16 · 16:9</div><div class="stat__l mono">Vertikál aj horizontál</div></div>
-        <div class="stat"><div class="stat__k">6</div><div class="stat__l mono">Typov obsahu</div></div>
+        <div class="stat"><div class="stat__k">8</div><div class="stat__l mono">Typov služieb</div></div>
       </div>
     </div>
 
@@ -352,7 +379,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 
       <article class="work">
         <div class="work__meta">
-          <div class="work__no">01</div>
+          <div class="work__no"><i>0</i>1</div>
           <div class="work__tag">Klientská zákazka</div>
           <h3 class="work__title">Kissuca</h3>
           <p class="work__desc">Teaser na open-air podujatie pre slovenského hudobníka. Nočná jazda mestom, POV cez prilbu a záverečná scéna z bezpečnostnej kamery — dodané vrátane strihu a logo karty, pripravené na nasadenie.</p>
@@ -392,7 +419,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 
       <article class="work">
         <div class="work__meta">
-          <div class="work__no">02</div>
+          <div class="work__no"><i>0</i>2</div>
           <h3 class="work__title">Limitless</h3>
           <p class="work__desc">Kampaňový spot pre streetwear značku. Model, lokácia aj potlač vznikli generatívne — od celej postavy po detail látky.</p>
           <ul class="spec">
@@ -435,7 +462,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 
       <article class="work">
         <div class="work__meta">
-          <div class="work__no">03</div>
+          <div class="work__no"><i>0</i>3</div>
           <h3 class="work__title">Silent Night</h3>
           <p class="work__desc">Sezónny stunt obsah pre sociálne siete. Zámerne surový, „natočené mobilom“ — aby vo feede nevyzeral ako reklama.</p>
           <ul class="spec">
@@ -478,7 +505,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 
       <article class="work">
         <div class="work__meta">
-          <div class="work__no">04</div>
+          <div class="work__no"><i>0</i>4</div>
           <h3 class="work__title">Studio Lookbook</h3>
           <p class="work__desc">Štúdiový lookbook. Jedna tvár, viac outfitov, konzistentné svetlo naprieč zábermi — bez castingu, štúdia a fotografa.</p>
           <ul class="spec">
@@ -517,7 +544,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 
       <article class="work">
         <div class="work__meta">
-          <div class="work__no">05</div>
+          <div class="work__no"><i>0</i>5</div>
           <h3 class="work__title">Faded</h3>
           <p class="work__desc">Atmosférický b-roll pre značku oblečenia. Mesto, pohyb, detaily materiálu — materiál na strih do spotov aj do reels.</p>
           <ul class="spec">
@@ -556,7 +583,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 
       <article class="work">
         <div class="work__meta">
-          <div class="work__no">06</div>
+          <div class="work__no"><i>0</i>6</div>
           <h3 class="work__title">Posledná veža</h3>
           <p class="work__desc">Filmový koncept. Ukážka, že sa dá postaviť celý svet — lokácia, kostým, svetlo aj počasie — bez produkcie v púšti.</p>
           <ul class="spec">
@@ -599,7 +626,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 
       <article class="work">
         <div class="work__meta">
-          <div class="work__no">07</div>
+          <div class="work__no"><i>0</i>7</div>
           <h3 class="work__title">Brand &amp; produkt</h3>
           <p class="work__desc">Produktové a street zábery pre značku oblečenia. Flatlay na predaj, street shot na feed, nočný záber na atmosféru.</p>
           <ul class="spec">
@@ -776,7 +803,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
     <div class="wrap">
       <div class="sec__head">
         <h2>Čo viem dodať</h2>
-        <p>Značke dodám hotový obsah na kampaň. Agentúre beriem výrobnú časť — vy riešite klienta a stratégiu, ja zábery.</p>
+        <p>Jadrom je obsah — spoty, lookbooky, b-roll. K tomu branding a web, keď značka potrebuje postaviť celok, nie jednu kampaň.</p>
       </div>
       <div class="cards">
         <div class="card"><div class="card__n">01</div><h3>Reklamné spoty</h3><p>Krátke spoty 8–30 s na výkonnostné kampane. Dodám master plus rezy na 9:16, 1:1 a 16:9.</p></div>
@@ -785,6 +812,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
         <div class="card"><div class="card__n">04</div><h3>Lookbooky a kampaňové vizuály</h3><p>Séria záberov s konzistentnou tvárou, svetlom a tónom. Kľúčový vizuál plus varianty na banner a print.</p></div>
         <div class="card"><div class="card__n">05</div><h3>B-roll a atmosféra</h3><p>Podkladové zábery na strih — mesto, pohyb, detaily, počasie. Dodám po scénach, pripravené do timeline.</p></div>
         <div class="card"><div class="card__n">06</div><h3>Koncepty a moodboardy</h3><p>Keď treba ukázať smer skôr, než sa niečo natočí. Referenčné zábery namiesto stockových obrázkov.</p></div>
+        <div class="card"><div class="card__n">07</div><h3>Branding a identita</h3><p>Logo, typografia a vizuálny smer. Pravidlá, ktoré držia naprieč formátmi, nie jeden pekný obrázok.</p></div>
+        <div class="card"><div class="card__n">08</div><h3>Web a produkt</h3><p>Stránky a landing pages, dizajn systém priamo v kóde, pohyb a interakcia. Stavané na nasadenie, nie na pitch.</p></div>
       </div>
     </div>
   </section>
@@ -812,7 +841,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
         <a class="cta__mail" href="mailto:leonard.friedmann@icloud.com">leonard.friedmann@icloud.com</a>
         <a class="cta__mail" href="tel:+421910610544">+421 910 610 544</a>
       </div>
-      <div class="cta__note">Leonard Friedmann · AI Creative · Slovensko &amp; Česko</div>
+      <div class="cta__note">Friedmann Media · AI Creative · Slovensko &amp; Česko</div>
     </div>
   </section>
 
@@ -820,7 +849,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 
 <footer>
   <div class="wrap mono">
-    <span>© 2026 Leonard Friedmann</span>
+    <span>© 2026 Friedmann Media</span>
     <span>AI Creative · Video &amp; Fashion</span>
     <span>leonard.friedmann@icloud.com</span>
   </div>
@@ -995,9 +1024,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 
 
 
+
+
+
+
+
+
 <script id="i18n">
 (function(){
-  var D = {"Práca":{"cs":"Práce","en":"Work"},"Čo dodám":{"cs":"Co dodám","en":"Services"},"Proces":{"cs":"Proces","en":"Process"},"Napíšte mi":{"cs":"Napište mi","en":"Get in touch"},"AI Creative · Video & Fashion · SK / CZ":{"cs":"AI Creative · Video & Fashion · SK / CZ","en":"AI Creative · Video & Fashion · SK / CZ"},"Robím kampaňové spoty, lookbooky, b-roll a produktové vizuály pomocou AI — v kvalite, ktorú viete rovno nasadiť. Pracujem priamo so značkami aj ako dodávateľ pre agentúry.":{"cs":"Dělám kampaňové spoty, lookbooky, b-roll a produktové vizuály pomocí AI — v kvalitě, kterou můžete rovnou nasadit. Pracuji přímo se značkami i jako dodavatel pro agentury.","en":"I make campaign spots, lookbooks, b-roll and product visuals with AI — at a quality you can run as is. I work directly with brands and as a supplier to agencies."},"Spolupráca":{"cs":"Spolupráce","en":"Work with me"},"Pozrieť práce":{"cs":"Zobrazit práce","en":"See the work"},"Reel 05 · Cinematic":{"cs":"Reel 05 · Cinematic","en":"Reel 05 · Cinematic"},"Videí v portfóliu":{"cs":"Videí v portfoliu","en":"Videos in the portfolio"},"Vybraných záberov":{"cs":"Vybraných záběrů","en":"Selected frames"},"Vertikál aj horizontál":{"cs":"Vertikál i horizontál","en":"Vertical and horizontal"},"Typov obsahu":{"cs":"Typů obsahu","en":"Content types"},"Vybrané práce":{"cs":"Vybrané práce","en":"Selected work"},"Sedem ukážok naprieč formátmi — od klientskej zákazky po produktovú fotku. Kliknutím sa záber otvorí vo veľkom.":{"cs":"Sedm ukázek napříč formáty — od klientské zakázky po produktovou fotku. Kliknutím se záběr otevře ve velkém.","en":"Seven pieces across formats — from a client commission to a product shot. Click any frame to open it large."},"Klientská zákazka":{"cs":"Klientská zakázka","en":"Client commission"},"Typ":{"cs":"Typ","en":"Type"},"Formát":{"cs":"Formát","en":"Format"},"Dĺžka":{"cs":"Délka","en":"Length"},"Výstup":{"cs":"Výstup","en":"Output"},"Počet":{"cs":"Počet","en":"Count"},"Video":{"cs":"Video","en":"Video"},"3 zábery":{"cs":"3 záběry","en":"3 frames"},"Teaser na open-air podujatie pre slovenského hudobníka. Nočná jazda mestom, POV cez prilbu a záverečná scéna z bezpečnostnej kamery — dodané vrátane strihu a logo karty, pripravené na nasadenie.":{"cs":"Teaser na open-air akci pro slovenského hudebníka. Noční jízda městem, POV přes přilbu a závěrečná scéna z bezpečnostní kamery — dodáno včetně střihu a logo karty, připravené k nasazení.","en":"Teaser for a Slovak musician's open-air event. A night ride through the city, POV through the helmet and a closing security-camera scene — delivered edited, with the logo card, ready to run."},"Teaser na podujatie":{"cs":"Teaser na akci","en":"Event teaser"},"Event promo · social":{"cs":"Event promo · social","en":"Event promo · social"},"POV":{"cs":"POV","en":"POV"},"Podchod":{"cs":"Podchod","en":"Underpass"},"Pointa":{"cs":"Pointa","en":"Payoff"},"Kampaňový spot pre streetwear značku. Model, lokácia aj potlač vznikli generatívne — od celej postavy po detail látky.":{"cs":"Kampaňový spot pro streetwearovou značku. Model, lokace i potisk vznikly generativně — od celé postavy po detail látky.","en":"Campaign spot for a streetwear label. Model, location and print are all generated — from the full figure down to the fabric detail."},"Kampaňový spot":{"cs":"Kampaňový spot","en":"Campaign spot"},"Reels · TikTok":{"cs":"Reels · TikTok","en":"Reels · TikTok"},"Celá postava":{"cs":"Celá postava","en":"Full figure"},"Široký záber":{"cs":"Široký záběr","en":"Wide shot"},"Pohyb v meste":{"cs":"Pohyb ve městě","en":"City motion"},"Detail potlače":{"cs":"Detail potisku","en":"Print detail"},"Sezónny stunt obsah pre sociálne siete. Zámerne surový, „natočené mobilom“ — aby vo feede nevyzeral ako reklama.":{"cs":"Sezónní stunt obsah pro sociální sítě. Záměrně syrový, „natočeno mobilem“ — aby ve feedu nevypadal jako reklama.","en":"Seasonal stunt content for social. Deliberately raw, shot-on-a-phone — so it does not read as an ad in the feed."},"Viral social":{"cs":"Viral social","en":"Viral social"},"Reels · Stories":{"cs":"Reels · Stories","en":"Reels · Stories"},"Kľúčový záber":{"cs":"Klíčový záběr","en":"Key frame"},"Detail kolesa":{"cs":"Detail kola","en":"Wheel detail"},"POV záber":{"cs":"POV záběr","en":"POV shot"},"Štúdiový lookbook. Jedna tvár, viac outfitov, konzistentné svetlo naprieč zábermi — bez castingu, štúdia a fotografa.":{"cs":"Studiový lookbook. Jedna tvář, více outfitů, konzistentní světlo napříč záběry — bez castingu, studia a fotografa.","en":"Studio lookbook. One face, several outfits, consistent light across every frame — no casting, no studio, no photographer."},"Fashion lookbook":{"cs":"Fashion lookbook","en":"Fashion lookbook"},"E-shop · kampaň":{"cs":"E-shop · kampaň","en":"E-commerce · campaign"},"Portrét":{"cs":"Portrét","en":"Portrait"},"Street":{"cs":"Street","en":"Street"},"Outfit":{"cs":"Outfit","en":"Outfit"},"Atmosférický b-roll pre značku oblečenia. Mesto, pohyb, detaily materiálu — materiál na strih do spotov aj do reels.":{"cs":"Atmosférický b-roll pro oděvní značku. Město, pohyb, detaily materiálu — materiál pro střih do spotů i do reels.","en":"Atmospheric b-roll for a clothing label. City, movement, material detail — footage to cut into spots and reels."},"Lifestyle b-roll":{"cs":"Lifestyle b-roll","en":"Lifestyle b-roll"},"Podklad na strih":{"cs":"Podklad pro střih","en":"Editing footage"},"Detail látky":{"cs":"Detail látky","en":"Fabric detail"},"Produkt v ruke":{"cs":"Produkt v ruce","en":"Product in hand"},"Lokácia":{"cs":"Lokace","en":"Location"},"Posledná veža":{"cs":"Poslední věž","en":"The Last Tower"},"Filmový koncept. Ukážka, že sa dá postaviť celý svet — lokácia, kostým, svetlo aj počasie — bez produkcie v púšti.":{"cs":"Filmový koncept. Ukázka, že se dá postavit celý svět — lokace, kostým, světlo i počasí — bez produkce v poušti.","en":"A cinematic concept. Proof that a whole world can be built — location, costume, light and weather — with no desert shoot."},"Cinematic film":{"cs":"Cinematic film","en":"Cinematic film"},"Teaser · intro":{"cs":"Teaser · intro","en":"Teaser · intro"},"Otvárací záber":{"cs":"Úvodní záběr","en":"Opening shot"},"Detail":{"cs":"Detail","en":"Close-up"},"Záverečný záber":{"cs":"Závěrečný záběr","en":"Closing shot"},"Brand & produkt":{"cs":"Brand & produkt","en":"Brand & product"},"Produktové a street zábery pre značku oblečenia. Flatlay na predaj, street shot na feed, nočný záber na atmosféru.":{"cs":"Produktové a street záběry pro oděvní značku. Flatlay na prodej, street shot do feedu, noční záběr na atmosféru.","en":"Product and street frames for a clothing label. A flatlay that sells, a street shot for the feed, a night frame for mood."},"Brand content":{"cs":"Brand content","en":"Brand content"},"Feed · e-shop":{"cs":"Feed · e-shop","en":"Feed · e-commerce"},"Flatlay":{"cs":"Flatlay","en":"Flatlay"},"Noc":{"cs":"Noc","en":"Night"},"Kontaktný hárok":{"cs":"Kontaktní arch","en":"Contact sheet"},"Dvadsaťjeden záberov vytiahnutých z videí — statické vizuály, thumbnaily aj podklad pre bannery. Pás sa posúva doprava.":{"cs":"Dvacet jedna záběrů vytažených z videí — statické vizuály, thumbnaily i podklad pro bannery. Pás se posouvá doprava.","en":"Twenty-one frames pulled from the videos — stills, thumbnails and banner artwork. The strip scrolls to the right."},"Ťahaj do strán alebo použi šípky · kliknutím sa záber otvorí":{"cs":"Táhni do stran nebo použij šipky · kliknutím se záběr otevře","en":"Drag sideways or use the arrow keys · click a frame to open it"},"Čo viem dodať":{"cs":"Co umím dodat","en":"What I deliver"},"Značke dodám hotový obsah na kampaň. Agentúre beriem výrobnú časť — vy riešite klienta a stratégiu, ja zábery.":{"cs":"Značce dodám hotový obsah na kampaň. Agentuře beru výrobní část — vy řešíte klienta a strategii, já záběry.","en":"For a brand I deliver finished campaign content. For an agency I take the production side — you handle the client and the strategy, I handle the frames."},"Reklamné spoty":{"cs":"Reklamní spoty","en":"Ad spots"},"Krátke spoty 8–30 s na výkonnostné kampane. Dodám master plus rezy na 9:16, 1:1 a 16:9.":{"cs":"Krátké spoty 8–30 s na výkonnostní kampaně. Dodám master plus řezy na 9:16, 1:1 a 16:9.","en":"Short 8–30 s spots for performance campaigns. You get the master plus cuts for 9:16, 1:1 and 16:9."},"Social-first a UGC":{"cs":"Social-first a UGC","en":"Social-first & UGC"},"Obsah, ktorý vo feede nevyzerá ako reklama. Surový look, POV zábery, sezónne stunt nápady.":{"cs":"Obsah, který ve feedu nevypadá jako reklama. Syrový look, POV záběry, sezónní stunt nápady.","en":"Content that does not read as an ad in the feed. A raw look, POV frames, seasonal stunt ideas."},"Produktové vizuály":{"cs":"Produktové vizuály","en":"Product visuals"},"Flatlay, detaily materiálu, produkt v ruke aj na modelovi. Bez prenájmu štúdia a zasielania vzoriek.":{"cs":"Flatlay, detaily materiálu, produkt v ruce i na modelovi. Bez pronájmu studia a posílání vzorků.","en":"Flatlays, material detail, the product in hand and on a model. No studio rental, no sample shipping."},"Lookbooky a kampaňové vizuály":{"cs":"Lookbooky a kampaňové vizuály","en":"Lookbooks & campaign visuals"},"Séria záberov s konzistentnou tvárou, svetlom a tónom. Kľúčový vizuál plus varianty na banner a print.":{"cs":"Série záběrů s konzistentní tváří, světlem a tónem. Klíčový vizuál plus varianty na banner a print.","en":"A series with one consistent face, light and tone. The key visual plus banner and print variants."},"B-roll a atmosféra":{"cs":"B-roll a atmosféra","en":"B-roll & atmosphere"},"Podkladové zábery na strih — mesto, pohyb, detaily, počasie. Dodám po scénach, pripravené do timeline.":{"cs":"Podkladové záběry pro střih — město, pohyb, detaily, počasí. Dodám po scénách, připravené do timeline.","en":"Underlying footage to cut with — city, movement, detail, weather. Delivered scene by scene, ready for the timeline."},"Koncepty a moodboardy":{"cs":"Koncepty a moodboardy","en":"Concepts & moodboards"},"Keď treba ukázať smer skôr, než sa niečo natočí. Referenčné zábery namiesto stockových obrázkov.":{"cs":"Když je potřeba ukázat směr dřív, než se něco natočí. Referenční záběry místo stockových obrázků.","en":"For showing the direction before anything is shot. Reference frames instead of stock images."},"Ako to prebieha":{"cs":"Jak to probíhá","en":"How it works"},"Krátka slučka. Čím presnejší brief, tým menej kôl korekcií.":{"cs":"Krátká smyčka. Čím přesnější brief, tím méně kol korekcí.","en":"A short loop. The sharper the brief, the fewer rounds of revisions."},"Krok 01":{"cs":"Krok 01","en":"Step 01"},"Krok 02":{"cs":"Krok 02","en":"Step 02"},"Krok 03":{"cs":"Krok 03","en":"Step 03"},"Krok 04":{"cs":"Krok 04","en":"Step 04"},"Brief":{"cs":"Brief","en":"Brief"},"Značka, produkt, kde to pôjde a aký tón. Stačí odkaz na e-shop a dve referencie.":{"cs":"Značka, produkt, kam to půjde a jaký tón. Stačí odkaz na e-shop a dvě reference.","en":"The brand, the product, where it will run and in what tone. A link to the shop and two references is enough."},"Smer":{"cs":"Směr","en":"Direction"},"Pošlem koncept: kľúčové zábery, farebný tón a štruktúru spotu. Odsúhlasíme si ho skôr, než sa začne vyrábať.":{"cs":"Pošlu koncept: klíčové záběry, barevný tón a strukturu spotu. Odsouhlasíme si ho dřív, než se začne vyrábět.","en":"I send a concept: the key frames, the colour tone and the structure of the spot. We agree on it before anything goes into production."},"Výroba":{"cs":"Výroba","en":"Production"},"Prvá verzia na pripomienky. Korekcie riešime v cykloch, nie po jednom zábere.":{"cs":"První verze na připomínky. Korekce řešíme v cyklech, ne po jednom záběru.","en":"A first version for notes. Revisions go in rounds, not frame by frame."},"Dodanie":{"cs":"Dodání","en":"Delivery"},"Master, rezy na formáty a statické zábery z videa. Súbory v kvalite na nasadenie.":{"cs":"Master, řezy na formáty a statické záběry z videa. Soubory v kvalitě na nasazení.","en":"The master, cuts for each format and stills pulled from the video. Files at production quality."},"Napíšte mi značku, produkt a formát. Do dvoch dní pošlem testovaciu ukážku — zadarmo a bez záväzku. Pracujem priamo so značkami, aj ako dodávateľ pre agentúry, kde obsah ide pod vaším menom.":{"cs":"Napište mi značku, produkt a formát. Do dvou dnů pošlu testovací ukázku — zdarma a bez závazku. Pracuji přímo se značkami i jako dodavatel pro agentury, kde obsah jde pod vaším jménem.","en":"Send me the brand, the product and the format. Within two days I will send a test piece — free, no strings. I work directly with brands and as a supplier to agencies, where the content goes out under your name."},"Leonard Friedmann · AI Creative · Slovensko & Česko":{"cs":"Leonard Friedmann · AI Creative · Slovensko & Česko","en":"Leonard Friedmann · AI Creative · Slovakia & Czechia"},"AI Creative · Video & Fashion":{"cs":"AI Creative · Video & Fashion","en":"AI Creative · Video & Fashion"},"Zavrieť ✕":{"cs":"Zavřít ✕","en":"Close ✕"},"Jazdec v noci na mokrej ceste":{"cs":"Jezdec v noci na mokré silnici","en":"Night rider on wet asphalt"},"Prejazd mestom z boku":{"cs":"Průjezd městem z boku","en":"City ride, side view"},"Celá postava na lokácii":{"cs":"Celá postava na lokaci","en":"Full figure on location"},"Široký záber na ulici":{"cs":"Široký záběr na ulici","en":"Wide street shot"},"Nočná scéna s dymom":{"cs":"Noční scéna s kouřem","en":"Night scene with smoke"},"Pointa scény":{"cs":"Pointa scény","en":"Scene payoff"},"POV záber do kamery":{"cs":"POV záběr do kamery","en":"POV to camera"},"Štúdiový portrét":{"cs":"Studiový portrét","en":"Studio portrait"},"Pohľad zozadu":{"cs":"Pohled zezadu","en":"From behind"},"Pletený outfit":{"cs":"Pletený outfit","en":"Knitted outfit"},"Street portrét":{"cs":"Street portrét","en":"Street portrait"},"Mestská lokácia":{"cs":"Městská lokace","en":"Urban location"},"Portrét v púšti":{"cs":"Portrét v poušti","en":"Desert portrait"},"Detail zvieraťa":{"cs":"Detail zvířete","en":"Animal close-up"},"Širokouhlý záber":{"cs":"Širokoúhlý záběr","en":"Wide-angle shot"},"Pozrieť v HD na YouTube":{"cs":"Zobrazit v HD na YouTube","en":"Watch in HD on YouTube"}};
+  var D = {"Práca":{"cs":"Práce","en":"Work"},"Čo dodám":{"cs":"Co dodám","en":"Services"},"Proces":{"cs":"Proces","en":"Process"},"Napíšte mi":{"cs":"Napište mi","en":"Get in touch"},"AI Creative · Video & Fashion · SK / CZ":{"cs":"AI Creative · Video & Fashion · SK / CZ","en":"AI Creative · Video & Fashion · SK / CZ"},"Robím kampaňové spoty, lookbooky, b-roll a produktové vizuály pomocou AI — v kvalite, ktorú viete rovno nasadiť. Pracujem priamo so značkami aj ako dodávateľ pre agentúry.":{"cs":"Dělám kampaňové spoty, lookbooky, b-roll a produktové vizuály pomocí AI — v kvalitě, kterou můžete rovnou nasadit. Pracuji přímo se značkami i jako dodavatel pro agentury.","en":"I make campaign spots, lookbooks, b-roll and product visuals with AI — at a quality you can run as is. I work directly with brands and as a supplier to agencies."},"Spolupráca":{"cs":"Spolupráce","en":"Work with me"},"Pozrieť práce":{"cs":"Zobrazit práce","en":"See the work"},"Reel 05 · Cinematic":{"cs":"Reel 05 · Cinematic","en":"Reel 05 · Cinematic"},"Videí v portfóliu":{"cs":"Videí v portfoliu","en":"Videos in the portfolio"},"Vybraných záberov":{"cs":"Vybraných záběrů","en":"Selected frames"},"Vertikál aj horizontál":{"cs":"Vertikál i horizontál","en":"Vertical and horizontal"},"Typov obsahu":{"cs":"Typů obsahu","en":"Content types"},"Vybrané práce":{"cs":"Vybrané práce","en":"Selected work"},"Sedem ukážok naprieč formátmi — od klientskej zákazky po produktovú fotku. Kliknutím sa záber otvorí vo veľkom.":{"cs":"Sedm ukázek napříč formáty — od klientské zakázky po produktovou fotku. Kliknutím se záběr otevře ve velkém.","en":"Seven pieces across formats — from a client commission to a product shot. Click any frame to open it large."},"Klientská zákazka":{"cs":"Klientská zakázka","en":"Client commission"},"Typ":{"cs":"Typ","en":"Type"},"Formát":{"cs":"Formát","en":"Format"},"Dĺžka":{"cs":"Délka","en":"Length"},"Výstup":{"cs":"Výstup","en":"Output"},"Počet":{"cs":"Počet","en":"Count"},"Video":{"cs":"Video","en":"Video"},"3 zábery":{"cs":"3 záběry","en":"3 frames"},"Teaser na open-air podujatie pre slovenského hudobníka. Nočná jazda mestom, POV cez prilbu a záverečná scéna z bezpečnostnej kamery — dodané vrátane strihu a logo karty, pripravené na nasadenie.":{"cs":"Teaser na open-air akci pro slovenského hudebníka. Noční jízda městem, POV přes přilbu a závěrečná scéna z bezpečnostní kamery — dodáno včetně střihu a logo karty, připravené k nasazení.","en":"Teaser for a Slovak musician's open-air event. A night ride through the city, POV through the helmet and a closing security-camera scene — delivered edited, with the logo card, ready to run."},"Teaser na podujatie":{"cs":"Teaser na akci","en":"Event teaser"},"Event promo · social":{"cs":"Event promo · social","en":"Event promo · social"},"POV":{"cs":"POV","en":"POV"},"Podchod":{"cs":"Podchod","en":"Underpass"},"Pointa":{"cs":"Pointa","en":"Payoff"},"Kampaňový spot pre streetwear značku. Model, lokácia aj potlač vznikli generatívne — od celej postavy po detail látky.":{"cs":"Kampaňový spot pro streetwearovou značku. Model, lokace i potisk vznikly generativně — od celé postavy po detail látky.","en":"Campaign spot for a streetwear label. Model, location and print are all generated — from the full figure down to the fabric detail."},"Kampaňový spot":{"cs":"Kampaňový spot","en":"Campaign spot"},"Reels · TikTok":{"cs":"Reels · TikTok","en":"Reels · TikTok"},"Celá postava":{"cs":"Celá postava","en":"Full figure"},"Široký záber":{"cs":"Široký záběr","en":"Wide shot"},"Pohyb v meste":{"cs":"Pohyb ve městě","en":"City motion"},"Detail potlače":{"cs":"Detail potisku","en":"Print detail"},"Sezónny stunt obsah pre sociálne siete. Zámerne surový, „natočené mobilom“ — aby vo feede nevyzeral ako reklama.":{"cs":"Sezónní stunt obsah pro sociální sítě. Záměrně syrový, „natočeno mobilem“ — aby ve feedu nevypadal jako reklama.","en":"Seasonal stunt content for social. Deliberately raw, shot-on-a-phone — so it does not read as an ad in the feed."},"Viral social":{"cs":"Viral social","en":"Viral social"},"Reels · Stories":{"cs":"Reels · Stories","en":"Reels · Stories"},"Kľúčový záber":{"cs":"Klíčový záběr","en":"Key frame"},"Detail kolesa":{"cs":"Detail kola","en":"Wheel detail"},"POV záber":{"cs":"POV záběr","en":"POV shot"},"Štúdiový lookbook. Jedna tvár, viac outfitov, konzistentné svetlo naprieč zábermi — bez castingu, štúdia a fotografa.":{"cs":"Studiový lookbook. Jedna tvář, více outfitů, konzistentní světlo napříč záběry — bez castingu, studia a fotografa.","en":"Studio lookbook. One face, several outfits, consistent light across every frame — no casting, no studio, no photographer."},"Fashion lookbook":{"cs":"Fashion lookbook","en":"Fashion lookbook"},"E-shop · kampaň":{"cs":"E-shop · kampaň","en":"E-commerce · campaign"},"Portrét":{"cs":"Portrét","en":"Portrait"},"Street":{"cs":"Street","en":"Street"},"Outfit":{"cs":"Outfit","en":"Outfit"},"Atmosférický b-roll pre značku oblečenia. Mesto, pohyb, detaily materiálu — materiál na strih do spotov aj do reels.":{"cs":"Atmosférický b-roll pro oděvní značku. Město, pohyb, detaily materiálu — materiál pro střih do spotů i do reels.","en":"Atmospheric b-roll for a clothing label. City, movement, material detail — footage to cut into spots and reels."},"Lifestyle b-roll":{"cs":"Lifestyle b-roll","en":"Lifestyle b-roll"},"Podklad na strih":{"cs":"Podklad pro střih","en":"Editing footage"},"Detail látky":{"cs":"Detail látky","en":"Fabric detail"},"Produkt v ruke":{"cs":"Produkt v ruce","en":"Product in hand"},"Lokácia":{"cs":"Lokace","en":"Location"},"Posledná veža":{"cs":"Poslední věž","en":"The Last Tower"},"Filmový koncept. Ukážka, že sa dá postaviť celý svet — lokácia, kostým, svetlo aj počasie — bez produkcie v púšti.":{"cs":"Filmový koncept. Ukázka, že se dá postavit celý svět — lokace, kostým, světlo i počasí — bez produkce v poušti.","en":"A cinematic concept. Proof that a whole world can be built — location, costume, light and weather — with no desert shoot."},"Cinematic film":{"cs":"Cinematic film","en":"Cinematic film"},"Teaser · intro":{"cs":"Teaser · intro","en":"Teaser · intro"},"Otvárací záber":{"cs":"Úvodní záběr","en":"Opening shot"},"Detail":{"cs":"Detail","en":"Close-up"},"Záverečný záber":{"cs":"Závěrečný záběr","en":"Closing shot"},"Brand & produkt":{"cs":"Brand & produkt","en":"Brand & product"},"Produktové a street zábery pre značku oblečenia. Flatlay na predaj, street shot na feed, nočný záber na atmosféru.":{"cs":"Produktové a street záběry pro oděvní značku. Flatlay na prodej, street shot do feedu, noční záběr na atmosféru.","en":"Product and street frames for a clothing label. A flatlay that sells, a street shot for the feed, a night frame for mood."},"Brand content":{"cs":"Brand content","en":"Brand content"},"Feed · e-shop":{"cs":"Feed · e-shop","en":"Feed · e-commerce"},"Flatlay":{"cs":"Flatlay","en":"Flatlay"},"Noc":{"cs":"Noc","en":"Night"},"Kontaktný hárok":{"cs":"Kontaktní arch","en":"Contact sheet"},"Dvadsaťjeden záberov vytiahnutých z videí — statické vizuály, thumbnaily aj podklad pre bannery. Pás sa posúva doprava.":{"cs":"Dvacet jedna záběrů vytažených z videí — statické vizuály, thumbnaily i podklad pro bannery. Pás se posouvá doprava.","en":"Twenty-one frames pulled from the videos — stills, thumbnails and banner artwork. The strip scrolls to the right."},"Ťahaj do strán alebo použi šípky · kliknutím sa záber otvorí":{"cs":"Táhni do stran nebo použij šipky · kliknutím se záběr otevře","en":"Drag sideways or use the arrow keys · click a frame to open it"},"Čo viem dodať":{"cs":"Co umím dodat","en":"What I deliver"},"Značke dodám hotový obsah na kampaň. Agentúre beriem výrobnú časť — vy riešite klienta a stratégiu, ja zábery.":{"cs":"Značce dodám hotový obsah na kampaň. Agentuře beru výrobní část — vy řešíte klienta a strategii, já záběry.","en":"For a brand I deliver finished campaign content. For an agency I take the production side — you handle the client and the strategy, I handle the frames."},"Reklamné spoty":{"cs":"Reklamní spoty","en":"Ad spots"},"Krátke spoty 8–30 s na výkonnostné kampane. Dodám master plus rezy na 9:16, 1:1 a 16:9.":{"cs":"Krátké spoty 8–30 s na výkonnostní kampaně. Dodám master plus řezy na 9:16, 1:1 a 16:9.","en":"Short 8–30 s spots for performance campaigns. You get the master plus cuts for 9:16, 1:1 and 16:9."},"Social-first a UGC":{"cs":"Social-first a UGC","en":"Social-first & UGC"},"Obsah, ktorý vo feede nevyzerá ako reklama. Surový look, POV zábery, sezónne stunt nápady.":{"cs":"Obsah, který ve feedu nevypadá jako reklama. Syrový look, POV záběry, sezónní stunt nápady.","en":"Content that does not read as an ad in the feed. A raw look, POV frames, seasonal stunt ideas."},"Produktové vizuály":{"cs":"Produktové vizuály","en":"Product visuals"},"Flatlay, detaily materiálu, produkt v ruke aj na modelovi. Bez prenájmu štúdia a zasielania vzoriek.":{"cs":"Flatlay, detaily materiálu, produkt v ruce i na modelovi. Bez pronájmu studia a posílání vzorků.","en":"Flatlays, material detail, the product in hand and on a model. No studio rental, no sample shipping."},"Lookbooky a kampaňové vizuály":{"cs":"Lookbooky a kampaňové vizuály","en":"Lookbooks & campaign visuals"},"Séria záberov s konzistentnou tvárou, svetlom a tónom. Kľúčový vizuál plus varianty na banner a print.":{"cs":"Série záběrů s konzistentní tváří, světlem a tónem. Klíčový vizuál plus varianty na banner a print.","en":"A series with one consistent face, light and tone. The key visual plus banner and print variants."},"B-roll a atmosféra":{"cs":"B-roll a atmosféra","en":"B-roll & atmosphere"},"Podkladové zábery na strih — mesto, pohyb, detaily, počasie. Dodám po scénach, pripravené do timeline.":{"cs":"Podkladové záběry pro střih — město, pohyb, detaily, počasí. Dodám po scénách, připravené do timeline.","en":"Underlying footage to cut with — city, movement, detail, weather. Delivered scene by scene, ready for the timeline."},"Koncepty a moodboardy":{"cs":"Koncepty a moodboardy","en":"Concepts & moodboards"},"Keď treba ukázať smer skôr, než sa niečo natočí. Referenčné zábery namiesto stockových obrázkov.":{"cs":"Když je potřeba ukázat směr dřív, než se něco natočí. Referenční záběry místo stockových obrázků.","en":"For showing the direction before anything is shot. Reference frames instead of stock images."},"Ako to prebieha":{"cs":"Jak to probíhá","en":"How it works"},"Krátka slučka. Čím presnejší brief, tým menej kôl korekcií.":{"cs":"Krátká smyčka. Čím přesnější brief, tím méně kol korekcí.","en":"A short loop. The sharper the brief, the fewer rounds of revisions."},"Krok 01":{"cs":"Krok 01","en":"Step 01"},"Krok 02":{"cs":"Krok 02","en":"Step 02"},"Krok 03":{"cs":"Krok 03","en":"Step 03"},"Krok 04":{"cs":"Krok 04","en":"Step 04"},"Brief":{"cs":"Brief","en":"Brief"},"Značka, produkt, kde to pôjde a aký tón. Stačí odkaz na e-shop a dve referencie.":{"cs":"Značka, produkt, kam to půjde a jaký tón. Stačí odkaz na e-shop a dvě reference.","en":"The brand, the product, where it will run and in what tone. A link to the shop and two references is enough."},"Smer":{"cs":"Směr","en":"Direction"},"Pošlem koncept: kľúčové zábery, farebný tón a štruktúru spotu. Odsúhlasíme si ho skôr, než sa začne vyrábať.":{"cs":"Pošlu koncept: klíčové záběry, barevný tón a strukturu spotu. Odsouhlasíme si ho dřív, než se začne vyrábět.","en":"I send a concept: the key frames, the colour tone and the structure of the spot. We agree on it before anything goes into production."},"Výroba":{"cs":"Výroba","en":"Production"},"Prvá verzia na pripomienky. Korekcie riešime v cykloch, nie po jednom zábere.":{"cs":"První verze na připomínky. Korekce řešíme v cyklech, ne po jednom záběru.","en":"A first version for notes. Revisions go in rounds, not frame by frame."},"Dodanie":{"cs":"Dodání","en":"Delivery"},"Master, rezy na formáty a statické zábery z videa. Súbory v kvalite na nasadenie.":{"cs":"Master, řezy na formáty a statické záběry z videa. Soubory v kvalitě na nasazení.","en":"The master, cuts for each format and stills pulled from the video. Files at production quality."},"Napíšte mi značku, produkt a formát. Do dvoch dní pošlem testovaciu ukážku — zadarmo a bez záväzku. Pracujem priamo so značkami, aj ako dodávateľ pre agentúry, kde obsah ide pod vaším menom.":{"cs":"Napište mi značku, produkt a formát. Do dvou dnů pošlu testovací ukázku — zdarma a bez závazku. Pracuji přímo se značkami i jako dodavatel pro agentury, kde obsah jde pod vaším jménem.","en":"Send me the brand, the product and the format. Within two days I will send a test piece — free, no strings. I work directly with brands and as a supplier to agencies, where the content goes out under your name."},"AI Creative · Video & Fashion":{"cs":"AI Creative · Video & Fashion","en":"AI Creative · Video & Fashion"},"Zavrieť ✕":{"cs":"Zavřít ✕","en":"Close ✕"},"Jazdec v noci na mokrej ceste":{"cs":"Jezdec v noci na mokré silnici","en":"Night rider on wet asphalt"},"Prejazd mestom z boku":{"cs":"Průjezd městem z boku","en":"City ride, side view"},"Celá postava na lokácii":{"cs":"Celá postava na lokaci","en":"Full figure on location"},"Široký záber na ulici":{"cs":"Široký záběr na ulici","en":"Wide street shot"},"Nočná scéna s dymom":{"cs":"Noční scéna s kouřem","en":"Night scene with smoke"},"Pointa scény":{"cs":"Pointa scény","en":"Scene payoff"},"POV záber do kamery":{"cs":"POV záběr do kamery","en":"POV to camera"},"Štúdiový portrét":{"cs":"Studiový portrét","en":"Studio portrait"},"Pohľad zozadu":{"cs":"Pohled zezadu","en":"From behind"},"Pletený outfit":{"cs":"Pletený outfit","en":"Knitted outfit"},"Street portrét":{"cs":"Street portrét","en":"Street portrait"},"Mestská lokácia":{"cs":"Městská lokace","en":"Urban location"},"Portrét v púšti":{"cs":"Portrét v poušti","en":"Desert portrait"},"Detail zvieraťa":{"cs":"Detail zvířete","en":"Animal close-up"},"Širokouhlý záber":{"cs":"Širokoúhlý záběr","en":"Wide-angle shot"},"Pozrieť v HD na YouTube":{"cs":"Zobrazit v HD na YouTube","en":"Watch in HD on YouTube"},"Friedmann Media · AI Creative · Slovensko & Česko":{"cs":"Friedmann Media · AI Creative · Slovensko & Česko","en":"Friedmann Media · AI Creative · Slovakia & Czechia"},"Typov služieb":{"cs":"Typů služeb","en":"Services"},"Jadrom je obsah — spoty, lookbooky, b-roll. K tomu branding a web, keď značka potrebuje postaviť celok, nie jednu kampaň.":{"cs":"Jádrem je obsah — spoty, lookbooky, b-roll. K tomu branding a web, když značka potřebuje postavit celek, ne jednu kampaň.","en":"Content is the core — spots, lookbooks, b-roll. Branding and web on top, when a brand needs to build the whole thing rather than one campaign."},"Branding a identita":{"cs":"Branding a identita","en":"Branding & identity"},"Logo, typografia a vizuálny smer. Pravidlá, ktoré držia naprieč formátmi, nie jeden pekný obrázok.":{"cs":"Logo, typografie a vizuální směr. Pravidla, která drží napříč formáty, ne jeden hezký obrázek.","en":"Logo, type and art direction. Guidelines that hold across formats, not one nice-looking image."},"Web a produkt":{"cs":"Web a produkt","en":"Web & product"},"Stránky a landing pages, dizajn systém priamo v kóde, pohyb a interakcia. Stavané na nasadenie, nie na pitch.":{"cs":"Stránky a landing pages, design systém přímo v kódu, pohyb a interakce. Stavěné na nasazení, ne na pitch.","en":"Sites and landing pages, a design system in code, motion and interaction. Built to ship, not to pitch."}};
   var H = {"hero":{"sk":"Reklamný obsah<br>bez štábu,<br>štúdia a <em>čakania</em>.","cs":"Reklamní obsah<br>bez štábu,<br>studia a <em>čekání</em>.","en":"Ad content<br>without a crew,<br>studio or <em>the wait</em>."},"cta":{"sk":"Pozrite sa,<br>ako to vyzerá<br>s <em>vaším</em> produktom.","cs":"Podívejte se,<br>jak to vypadá<br>s <em>vaším</em> produktem.","en":"See how it looks<br>on <em>your own</em><br>product."}};
   var LANGS = {sk:1, cs:1, en:1};
   var SEPS = [" \u2014 ", " \u00b7 "];
