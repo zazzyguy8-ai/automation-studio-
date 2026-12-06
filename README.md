@@ -165,6 +165,81 @@ do-not-call register checks, and a per-country legality decision. Both are far
 more restricted than email in the priority markets — their natural home is a
 client's inbound agent, not your outbound prospecting.
 
+## The events-and-music qualifier
+
+A different shape from the engine above, for the vertical that already has
+proof: the studio's one paid, published job is a promo reel for an open air, so
+every promoter, club and festival in Slovakia and Czechia can be shown a thing
+made for someone exactly like them.
+
+Here a scraper finds, this repo qualifies, and a human presses send. Two hundred
+scraped a day, twenty worth writing to.
+
+```bash
+npm run qualify -- run --sheet fixtures/sheets/events-week-1.csv --offline
+```
+
+Thirteen fixture rows, three fixture sites, no network and no keys. Nothing is
+written without `--write`.
+
+**The handoff is a Google Sheet, one row per company.** The scraper owns the
+left-hand columns and never writes to the right; this repo owns the right
+(`score`, `verdict`, `why`, `angle`, `subject`, `checked_at`, `sent_at`,
+`outcome`) and never edits the left. A sheet rather than an API because it needs
+no code on either side, and because a human can read it and overrule anything in
+it. The boundary is enforced, not trusted: a write to a scraper column is
+refused by name.
+
+**Five axes, one point each, three is the floor.** Posts video already; active
+(`posts_30d >= 4`); has something coming; their current video is beatable;
+reachable at a role address. Two of those are in the scraper's row. Two are read
+off the company's own site — video embeds, and a future date in Slovak, Czech or
+English, quoted with the line it came from. The fifth is a human's call, and it
+stays unawarded until a human makes it, which caps an unreviewed row at four on
+purpose.
+
+**An axis can be unknown, and that is not a no.** A site behind a 403 and a
+company with no website are not evidence of a company that posts no video.
+Those rows come out `later`, with what to check; `skip` is reserved for rows
+that are actually disqualified.
+
+**`why` is the test.** One line: the specific reason this company, today. If it
+could be pasted into another row unchanged the lead was not qualified, it was
+merely present — so a `why` that names nothing belonging to the company is
+refused and the row is reported instead of written.
+
+**The email is four lines, and this repo does not write them.** It writes the
+subject, in their language and about their own thing (`Váš line-up 14.
+februára`, never "Creative studio introduction"), and assembles the facts for
+each of the four lines: their quoted announcement, the one link, the piece we
+would make, a question answerable in a word. The body is yours, because the one
+thing a cold email has to prove is that a person looked.
+
+**Sending is guarded where it costs money to get it wrong.** Twenty a day
+(`--budget`), and rows over budget are left completely untouched rather than
+downgraded, so tomorrow's run sees them again. No brief is sendable without a
+working opt-out, and a `SENDER_EMAIL` on `MAIN_DOMAIN` is refused outright:
+cold volume from your main domain burns the reputation of the address real
+clients reply to.
+
+**AT and PL are not SK and CZ.** Austria (TKG §174) and Poland (PKE art. 398)
+require prior consent even B2B, so those rows are a `skip` with the regime
+quoted and the phone, their form or Instagram suggested instead.
+`--ack-consent-markets` overrides it deliberately, the way the engine handles
+Germany.
+
+Then the loop closes in the same sheet:
+
+```bash
+npm run qualify -- sent    --sheet <sheet> --lines 4,7,9 --write
+npm run qualify -- outcome --sheet <sheet> --line 4 --outcome meeting --write
+npm run qualify -- report  --sheet <sheet>   # replies by category and by angle
+```
+
+[docs/OUTREACH-EVENTS.md](docs/OUTREACH-EVENTS.md) is the whole plan: why this
+vertical, the sheet contract, the scoring, the email, the Loom, the sending
+domain, and what was deliberately left out.
+
 ## The web UI
 
 ```bash
@@ -248,11 +323,14 @@ visible rather than silently degraded.
 | `npm run pipeline -- --fixture <name>` | Offline demo run |
 | `npm run discover -- --industry X --country GB` | Find and verify companies |
 | `npm run engine -- daily\|send\|status\|stop\|start` | Outreach engine |
+| `npm run qualify -- run --sheet <csv\|url>` | Qualify the scraper's rows (add `--write`) |
+| `npm run qualify -- report\|sent\|outcome` | Replies by category and angle; close the loop |
+| `npm run test:qualify` | Qualifier end to end over 13 scraped rows |
 | `npm run test:engine` | Engine end to end over 50 demo leads |
 | `npm run experiment -- --report\|--run\|--status` | Experiment 01 (see docs/EXPERIMENT-01.md) |
 | `npm run test:discovery` | Discovery: taxonomy, markets, providers, verification, approval |
 | `npm run seed` | Populate the local store |
-| `npm test` | Typecheck + all three suites |
+| `npm test` | Typecheck + every suite |
 | `npm run test:pipeline` | Pipeline: args, provider, full run, persistence, failures |
 | `npm run test:e2e` | Full spine over three fictional businesses |
 | `npm run test:anthropic` | Claude request/response wiring, stubbed — no key needed |
@@ -290,6 +368,9 @@ Failures tell you which stage broke and what to do:
 Put `DATABASE_URL` (Supabase → Project Settings → Database) in `.env.local` and
 run `npm run db:push`. That is the only change — the store interface is
 identical. Put the app behind auth before it holds client data.
+
+[docs/OUTREACH-EVENTS.md](docs/OUTREACH-EVENTS.md) is the events and music
+qualifier: the sheet contract, the scoring and the sending rules.
 
 [docs/EXPERIMENT-01.md](docs/EXPERIMENT-01.md) is the first outbound experiment:
 the ICP, why it beat the alternatives, the offer, the price, and the exact

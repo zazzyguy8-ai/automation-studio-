@@ -118,6 +118,15 @@ export const MARKETS: Market[] = [
     required_in_message: ['sender identity', 'a working opt-out'], telco: 'telnyx',
   },
   {
+    country: 'PL', name: 'Poland', outreach_language: 'English', currency: 'PLN',
+    priority: 3, outreach_risk: 'high',
+    outreach_note:
+      'Prawo komunikacji elektronicznej art. 398 (and art. 10 of the e-services act before it): unsolicited '
+      + 'commercial communication to a subscriber or end user requires prior consent, B2B included, and UOKiK '
+      + 'has fined for it. Prefer the phone, the company form, or LinkedIn.',
+    required_in_message: ['sender identity', 'a working opt-out'], telco: 'telnyx',
+  },
+  {
     country: 'SK', name: 'Slovakia', outreach_language: 'Slovak', currency: 'EUR',
     priority: 3, outreach_risk: 'medium',
     outreach_note: 'Act 351/2011 section 62: B2B to corporate addresses with opt-out; personal addresses need consent.',

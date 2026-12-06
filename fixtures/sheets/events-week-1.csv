@@ -1,0 +1,14 @@
+found_at,company,domain,country,category,instagram,followers,last_post,posts_30d,email,source
+2027-01-28,Kabinet Klub,kabinet-klub.test,SK,club,kabinetklub,8400,2027-01-29,12,booking@kabinet-klub.test,venue-list
+2027-01-30,Kabinet Klub,www.kabinet-klub.test,SK,club,kabinetklub,8400,2027-01-29,12,booking@kabinet-klub.test,instagram-hashtag
+2027-01-30,Nocny Vlak,nocny-vlak.test,SK,promoter,nocnyvlak,2100,2027-01-28,6,info@nocny-vlak.test,instagram-hashtag
+2027-01-30,Letni Pole,letne-pole.test,CZ,festival,letnipole,12k,2027-01-27,9,produkce@letne-pole.test,festival-list
+2027-01-30,Rozhlasova Vlna,,SK,label,rozhlasovavlna,3300,2027-01-25,5,peter.novak@rozhlasovavlna.test,spotify-playlist
+2027-01-29,Stara Pumpa,stara-pumpa.test,SK,venue,starapumpa,5600,2026-06-10,1,info@stara-pumpa.test,venue-list
+2027-01-29,Wiener Nacht Booking,wiener-nacht.test,AT,agency,wienernacht,9100,2027-01-30,11,booking@wiener-nacht.test,agency-list
+2027-01-29,Fala Dzwieku,fala-dzwieku.test,PL,festival,faladzwieku,15000,2027-01-31,14,kontakt@fala-dzwieku.test,festival-list
+2027-01-29,Tiche Kino,tiche-kino.test,CZ,venue,tichekino,1200,2027-01-20,2,info@tiche-kino.test,venue-list
+2027-01-28,,no-name.test,SK,club,,0,2027-01-27,5,info@no-name.test,instagram-hashtag
+2027-01-28,Divny Email,divny-email.test,SK,promoter,divnyemail,800,2027-01-26,7,nie je,instagram-hashtag
+2027-01-27,Tramvaj Sound,,CZ,promoter,tramvajsound,4400,2027-01-26,,info@tramvaj-sound.test,instagram-hashtag
+2027-01-27,Bez Adresy,bez-adresy.test,SK,festival,bezadresy,7000,2027-01-26,8,,instagram-hashtag
