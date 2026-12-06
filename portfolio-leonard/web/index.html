@@ -911,8 +911,26 @@ setTimeout(function(){r.classList.remove("pre-i18n")},2500);}})();</script>
     try { REELS = el ? JSON.parse(el.textContent) : {}; } catch (e) { REELS = {}; }
     return REELS;
   }
+  /* Safari on iOS will not play a video from a data: URI - it wants range
+     requests, which a data URI cannot answer. The same bytes handed over as a
+     blob: URL play everywhere, so each reel is converted once and kept. */
+  var BLOBS = {};
+  function blobURL(key){
+    if (BLOBS[key]) { return BLOBS[key]; }
+    var d = reels()[key];
+    if (!d) { return ""; }
+    try {
+      var b64 = d.slice(d.indexOf(",") + 1);
+      var bin = atob(b64), n = bin.length, bytes = new Uint8Array(n);
+      for (var i = 0; i < n; i++) { bytes[i] = bin.charCodeAt(i); }
+      BLOBS[key] = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
+    } catch (e) {
+      BLOBS[key] = d;   // no Blob support: fall back to the data URI
+    }
+    return BLOBS[key];
+  }
   function source(v){
-    if (v.__key) { return reels()[v.__key] || ""; }
+    if (v.__key) { return blobURL(v.__key); }
     return v.__src || "";
   }
 
