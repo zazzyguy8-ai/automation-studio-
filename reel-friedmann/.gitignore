@@ -1,0 +1,5 @@
+# generované / odvodené – nepatrí do gitu
+frames/
+*.mp4
+# zvuková stopa vytiahnutá z referenčného videa (cudzí track) – drž ju lokálne
+audio.m4a
