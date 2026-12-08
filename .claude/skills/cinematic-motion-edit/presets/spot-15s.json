@@ -1,0 +1,30 @@
+{
+  "_": "15-second spot. The default deliverable. Replace src paths and text, keep the shape. Beats follow references/edit-grammar.md: hook / reveal / proof / offer / endcard.",
+  "name": "CHANGEME-15s",
+  "fps": 25,
+  "ratios": ["9:16", "1:1", "16:9"],
+  "grade": "editorial",
+  "looks": ["grain_light", "vignette_soft"],
+  "theme": {"ink": "#0D0D0D", "paper": "#F6F3EE", "accent": "#C8553D"},
+  "audio": {"src": "music.mp3", "gain": 0.8, "fade_in": 0.4, "fade_out": 1.2},
+  "stills": ["%8", "%26", "%45", "%64", "%92"],
+  "shots": [
+    {"src": "01.mp4", "in": 0.0, "dur": 1.4, "move": "push",        "fade_from_black": 0.4, "trans": "cut"},
+    {"src": "02.mp4", "in": 0.0, "dur": 2.6, "move": "drift_left",  "trans": "cut"},
+    {"src": "03.mp4", "in": 0.0, "dur": 1.0, "move": "still",       "trans": "cut"},
+    {"src": "04.mp4", "in": 0.0, "dur": 1.2, "move": "push",        "trans": {"type": "dissolve", "dur": 0.3}},
+    {"src": "05.mp4", "in": 0.0, "dur": 1.7, "move": "still",       "trans": "cut"},
+    {"src": "06.mp4", "in": 0.0, "dur": 2.5, "move": "drift_right", "trans": "cut"},
+    {"src": "07.mp4", "in": 0.0, "dur": 2.8, "move": "pull",        "trans": "cut"},
+    {"src": "08.mp4", "in": 0.0, "dur": 2.3, "move": "still",       "fade_to_black": 0.5}
+  ],
+  "graphics": [
+    {"kind": "kicker",      "shot": 0, "tail": 0.15, "text": "BRAND", "pos": "top-left"},
+    {"kind": "hero",        "shot": 1, "offset": 0.2, "tail": 0.3, "lines": ["NOVÁ", "KOLEKCIA"], "blur_in": true},
+    {"kind": "rule",        "shot": 1, "offset": 0.5, "tail": 0.3, "width": 0.34, "pos": "center", "dy": 0.13, "accent": true},
+    {"kind": "lower_third", "shot": 4, "offset": 0.2, "tail": 0.2, "title": "PRODUKT", "detail": "MATERIÁL / SK"},
+    {"kind": "badge",       "shot": 6, "offset": 0.15, "tail": 0.25, "text": "-30%", "pos": "top-right"},
+    {"kind": "price",       "shot": 6, "offset": 0.4, "tail": 0.25, "now": "00 €", "was": "00 €"},
+    {"kind": "endcard",     "shot": 7, "offset": 0.3, "tail": 0.1, "logo_text": "BRAND", "sub": "brand.sk"}
+  ]
+}

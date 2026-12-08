@@ -1,0 +1,20 @@
+{
+  "_": "6-second cut-down. Two graphics, nothing else fits.",
+  "name": "CHANGEME-6s",
+  "fps": 25,
+  "ratios": ["9:16", "1:1"],
+  "grade": "clean",
+  "theme": {"ink": "#1A1A1A", "paper": "#FFFFFF", "accent": "#C8553D"},
+  "stills": ["%20", "%60", "%92"],
+  "shots": [
+    {"src": "01.mp4", "in": 0.0, "dur": 1.0, "move": "push", "trans": "cut"},
+    {"src": "02.mp4", "in": 0.0, "dur": 2.5, "move": "drift_left", "trans": "cut"},
+    {"src": "03.mp4", "in": 0.0, "dur": 1.5, "move": "still", "trans": "cut"},
+    {"src": "04.mp4", "in": 0.0, "dur": 1.2, "move": "pull", "fade_to_black": 0.4}
+  ],
+  "graphics": [
+    {"kind": "hero", "shot": 1, "offset": 0.2, "tail": 0.25, "lines": ["NOVÁ KOLEKCIA"], "size": 104},
+    {"kind": "price", "shot": 2, "offset": 0.2, "tail": 0.2, "now": "00 €"},
+    {"kind": "endcard", "shot": 3, "offset": 0.1, "logo_text": "BRAND", "sub": "brand.sk"}
+  ]
+}

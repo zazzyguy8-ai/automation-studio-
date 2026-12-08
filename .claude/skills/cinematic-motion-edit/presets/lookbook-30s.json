@@ -1,0 +1,30 @@
+{
+  "_": "30-second lookbook. Three movements, no price, grade carries it.",
+  "name": "CHANGEME-lookbook",
+  "fps": 25,
+  "ratios": ["9:16", "16:9"],
+  "grade": "warm_film",
+  "looks": ["grain_light", "halation"],
+  "theme": {"ink": "#2A211C", "paper": "#FBF6EE", "accent": "#B4654A"},
+  "audio": {"src": "music.mp3", "gain": 0.75, "fade_in": 1.0, "fade_out": 1.5},
+  "stills": ["%10", "%25", "%42", "%58", "%75", "%90"],
+  "shots": [
+    {"src": "01.mp4", "dur": 2.4, "move": "drift_left",  "fade_from_black": 0.8, "trans": "cut"},
+    {"src": "02.mp4", "dur": 1.8, "move": "still",       "trans": "cut"},
+    {"src": "03.mp4", "dur": 2.6, "move": "push",        "trans": {"type": "dissolve", "dur": 0.5}},
+    {"src": "04.mp4", "dur": 2.4, "move": "drift_right", "trans": "cut"},
+    {"src": "05.mp4", "dur": 1.8, "move": "still",       "trans": "cut"},
+    {"src": "06.mp4", "dur": 2.8, "move": "pull",        "trans": {"type": "dissolve", "dur": 0.5}},
+    {"src": "07.mp4", "dur": 2.4, "move": "drift_up",    "trans": "cut"},
+    {"src": "08.mp4", "dur": 2.0, "move": "still",       "trans": "cut"},
+    {"src": "09.mp4", "dur": 2.6, "move": "push",        "trans": "cut"},
+    {"src": "10.mp4", "dur": 2.2, "move": "still",       "fade_to_black": 0.8}
+  ],
+  "graphics": [
+    {"kind": "kicker", "shot": 0, "offset": 0.6, "tail": 0.3, "text": "AUTUMN 26"},
+    {"kind": "lower_third", "shot": 1, "offset": 0.2, "tail": 0.2, "title": "LOOK 01", "detail": "MATERIÁL"},
+    {"kind": "lower_third", "shot": 4, "offset": 0.2, "tail": 0.2, "title": "LOOK 02", "detail": "MATERIÁL"},
+    {"kind": "lower_third", "shot": 7, "offset": 0.2, "tail": 0.2, "title": "LOOK 03", "detail": "MATERIÁL"},
+    {"kind": "endcard", "shot": 9, "offset": 0.4, "logo_text": "BRAND", "sub": "brand.sk"}
+  ]
+}
