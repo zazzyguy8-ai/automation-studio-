@@ -28,7 +28,7 @@ ap.add_argument("--dust", type=float, default=0.42)
 ap.add_argument("--grain", type=float, default=6)
 ap.add_argument("--vignette", type=float, default=4.6)
 ap.add_argument("--barrel", type=float, default=-0.012)
-ap.add_argument("--crf", type=int, default=20)
+ap.add_argument("--crf", type=int, default=21)
 ap.add_argument("--fps", type=int, default=24)
 a = ap.parse_args()
 
@@ -51,7 +51,9 @@ pre = ",".join(chain)
 fg = [f"[0:v]fps={a.fps},format=gbrp,{pre},split=2[main][hl]"]
 # 3. warm halation bleeding out of the highlights
 fg.append(
-    "[hl]lutyuv=y='if(gt(val,168),val,16)',gblur=sigma=26,"
+    "[hl]lutyuv=y='if(gt(val,168),val,16)',"
+    "scale=iw/4:ih/4:flags=bilinear,gblur=sigma=6.5,"
+    "scale=iw*4:ih*4:flags=bilinear,"
     "colorchannelmixer=rr=1:gg=0.46:bb=0.32[glow]")
 fg.append(f"[main][glow]blend=all_mode=screen:all_opacity={a.halation}[v1]")
 # 4. paper under the blacks, so nothing is ever dead black
@@ -70,6 +72,22 @@ fg.append(
     f"vignette=angle=PI/{a.vignette},"
     "format=yuv420p[out]")
 
+def probe_duration(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
+                        "format=duration", "-of", "csv=p=0", path],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        sys.exit(f"cannot read duration of {path}")
+
+# The paper, halftone and dust inputs are -loop 1, so they never end. The
+# overlay and blend filters hold their last frame and keep emitting, which
+# means the output has no natural end and ffmpeg encodes until the disk is
+# full. Always bound it: -t on the output, measured from the source.
+src_dur = probe_duration(a.src) - a.ss
+out_dur = min(src_dur, a.preview) if a.preview else src_dur
+
 cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
 if a.ss:
     cmd += ["-ss", str(a.ss)]
@@ -79,12 +97,14 @@ cmd += ["-i", a.src,
         "-framerate", str(a.fps), "-loop", "1",
         "-i", os.path.join(a.ov, "dust%02d.png")]
 cmd += ["-filter_complex", ";".join(fg), "-map", "[out]"]
-if a.preview:
-    cmd += ["-t", str(a.preview)]
-# Heavy grain is expensive to encode: x264's grain tuning stops the
-# deblocker from smearing it, which keeps both the look and the file size.
-cmd += ["-c:v", "libx264", "-preset", "medium", "-tune", "grain",
-        "-crf", str(a.crf), "-pix_fmt", "yuv420p",
+cmd += ["-t", f"{out_dur:.5f}"]
+# Halftone, dust and grain are per-pixel noise, which is the worst case
+# for x264. Do NOT add -tune grain here: it disables the deblocker and sent
+# this chain to 25 Mbit/s. aq-mode=3 spends the bits where the picture is
+# dark, which is most of this film.
+cmd += ["-c:v", "libx264", "-preset", "medium",
+        "-crf", str(a.crf), "-x264-params", "aq-mode=3",
+        "-pix_fmt", "yuv420p",
         "-movflags", "+faststart", a.dst]
 
 p = subprocess.run(cmd, capture_output=True, text=True)

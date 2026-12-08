@@ -167,6 +167,28 @@ python3 scripts/look.py in.mp4 test.mp4 --ov ov/ --ss 8 --preview 4
 Dust must be a **loop of frames**, not one plate — a static dust layer
 reads as a dirty lens rather than as film. `overlays.py` writes sixteen.
 
+### Two traps in the chain
+
+**Bound the output duration.** The paper, halftone and dust plates come in
+as `-loop 1` image inputs, so they never end. `overlay` and `blend` hold
+their last frame and keep emitting, which means the output has no natural
+end: ffmpeg encodes until the disk fills. On this film it quietly wrote
+417 MB of a 32-second piece before anyone looked. `look.py` now probes the
+source and always passes `-t`. If you build a chain like this yourself,
+pass `-t` or `-shortest` every time, and sanity-check the finished
+duration against the source rather than trusting the encoder to stop.
+
+**Do not use `-tune grain`.** It is the obvious choice for a grainy picture
+and it is wrong here. It disables the deblocker, and on top of halftone,
+dust and grain — three layers of per-pixel noise — it sent this chain to
+25 Mbit/s. Plain `-crf 21 -x264-params aq-mode=3` gives the same picture at
+6.9 Mbit/s: 28 MB instead of several hundred.
+
+**Blur at quarter resolution.** Halation is a soft glow, so there is no
+reason to run `gblur=sigma=26` at 1080x1920. Scale down 4x, blur with
+`sigma=6.5`, scale back up: identical on screen, and the whole look pass
+drops from 28 minutes to 90 seconds for a 32-second film.
+
 ## References
 
 - `references/staging.md` — act structures, camera moves, density

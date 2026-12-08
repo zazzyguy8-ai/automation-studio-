@@ -383,8 +383,12 @@ elif ACT == "face":
 elif ACT == "stars":
     # The camera lifts out of the collage and goes star shopping.
     backdrop(34.0, 0.42, 0.05)
+    # The tilt used to clear the collage wall out of frame by ~f40 and not
+    # reach the constellations until ~f90, leaving 2.5s of empty black in
+    # the middle of the film. Hold on the wall longer, then lift.
     camkey(1, loc=(0, -5.6, -1.4), rot=(math.radians(-18), 0, 0))
-    camkey(74, loc=(0, -5.6, 0.4), rot=(math.radians(-2), 0, 0))
+    camkey(58, loc=(0, -5.6, -0.7), rot=(math.radians(-11), 0, 0))
+    camkey(104, loc=(0, -5.6, 0.7), rot=(math.radians(4), 0, 0))
     camkey(NFRAMES, loc=(0, -5.6, 2.8),
            rot=(math.radians(22), 0, math.radians(2.5)))
     ease(cam, ex='EASE_IN_OUT')
@@ -394,19 +398,22 @@ elif ACT == "stars":
         ob = plane(nm, 2.8, (x, 3.2 + (i % 3) * 1.2, -4.6),
                    rot=(math.radians(-60), 0, math.radians(rng.uniform(-9, 9))),
                    strength=0.7)
-        opa(ob, 1, 1.0); opa(ob, 112, 0.4); opa(ob, NFRAMES, 0.0)
+        opa(ob, 1, 1.0); opa(ob, 128, 0.45); opa(ob, NFRAMES, 0.0)
 
-    for i in range(22):                     # his own symbol, as the stars
+    for i in range(34):                     # his own symbol, as the stars
         ang = rng.uniform(-1.1, 1.1)
         rad = rng.uniform(7, 20)
         x = math.sin(ang) * rad * 0.6
         y = rad
-        z = rng.uniform(0, 13) + rad * 0.3
+        # z used to start at 0, which put every star above the down-tilted
+        # camera. Let a third of them sit low enough to be in frame from
+        # the first second, so the sky is never empty.
+        z = rng.uniform(-6.0, 13.0) + rad * 0.3
         sz = rng.uniform(1.4, 3.2) * (rad / 14)
         st = plane("13.png", sz, (x, y, z),
                    rot=(0, 0, math.radians(rng.uniform(0, 360))),
                    strength=rng.uniform(1.6, 3.0), opacity=0.0)
-        t0 = rng.randint(26, 118)
+        t0 = rng.randint(2, 80)
         opa(st, t0, 0.0); opa(st, t0 + rng.randint(8, 24),
                               rng.uniform(0.6, 1.0))
         key(st, 1, rot=(0, 0, 0))
@@ -415,10 +422,10 @@ elif ACT == "stars":
                     (1.0, 0.42, 0.34))
         opa(g, t0, 0.0); opa(g, t0 + 16, 0.8)
 
-    hp = plane("8.png", 2.9, (0.35, 6.0, -8.0), opacity=0.0)
-    opa(hp, 38, 0.0); opa(hp, 60, 1.0)
+    hp = plane("8.png", 2.9, (0.35, 6.0, -7.0), opacity=0.0)
+    opa(hp, 24, 0.0); opa(hp, 44, 1.0)
     opa(hp, NFRAMES - 26, 1.0); opa(hp, NFRAMES, 0.35)
-    key(hp, 38, loc=(0.35, 6.0, -8.0), rot=(0, 0, math.radians(-18)))
+    key(hp, 24, loc=(0.35, 6.0, -7.0), rot=(0, 0, math.radians(-18)))
     key(hp, NFRAMES, loc=(-0.15, 6.0, 6.0), rot=(0, 0, math.radians(15)))
     ease(hp, ex='EASE_IN_OUT')
 

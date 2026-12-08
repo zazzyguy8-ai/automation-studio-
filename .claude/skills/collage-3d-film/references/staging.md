@@ -66,6 +66,36 @@ In a travel act, spacing along the axis of travel matters more than count.
 Objects evenly spaced read as a corridor; clustered with gaps read as
 places passed through.
 
+### Sample the middle of an act, not just its ends
+
+Density is not one number per act, it is a curve, and the hole is always
+in the middle. The stars act of this film was staged as "the camera lifts
+off the collage wall into a sky of constellations". Both ends were right:
+frame 1 was the wall, frame 180 was a full sky. Between them the tilt
+cleared the wall out of the bottom of the frame by about frame 40, and the
+stars did not finish fading in until about frame 90 — two and a half
+seconds of near-black in the middle of a thirty-second film, which on a
+feed is exactly where a viewer leaves.
+
+Nothing in the code looks wrong. It is only visible in a contact sheet
+sampled **every half second through the act**, not at the start and end.
+Pull that sheet for every act before you commit to a full render.
+
+### Overlap every hand-off
+
+When one group of elements leaves the frame and another arrives, the two
+must overlap. The fix in that act was three changes, none of them clever:
+
+- hold the departing wall longer by adding a middle camera key, so the
+  tilt starts slow and accelerates rather than clearing the frame at once
+- start the arriving elements far earlier (`t0` from frames 26-118 down to
+  2-80) so the first of them are up while the wall is still there
+- let a third of them sit **below** the camera's starting angle, so they
+  are in frame from the first second instead of waiting for the tilt
+
+The rule: at no point should the only thing in the frame be the thing that
+is leaving. Something must already be arriving.
+
 ## Letting an element be a character
 
 The difference between collage animation and a slideshow with effects is
