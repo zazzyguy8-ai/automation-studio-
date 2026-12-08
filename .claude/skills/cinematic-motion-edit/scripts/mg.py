@@ -83,6 +83,7 @@ class Doc:
         self.W, self.H = W, H
         self.theme = theme
         self.events = []
+        self.warnings = []
         # Every size is authored against a 1080px short edge. Scaling off
         # min(W,H) keeps type the same optical size in 9:16, 1:1 and 16:9;
         # scaling off width would make the 16:9 headline ~1.8x too big.
@@ -90,6 +91,26 @@ class Doc:
 
     def px(self, v):
         return max(1, int(round(v * self.k)))
+
+    def check_width(self, text, size_px, spacing_px, label):
+        """Warn when a single line will not fit across the frame.
+
+        A line that overflows is clipped silently by libass - the first and
+        last words simply are not there - and that is hard to spot.
+
+        The coefficients are fitted to measured renders, not taken from the
+        font metrics: libass does not apply \\fsp at face value, and a
+        nominal 30px line with 18px tracking measures 23.8px per character,
+        not the 36px the metrics suggest. This is a rough bound for
+        catching a line that is wildly too long. It is not a substitute for
+        looking at a frame.
+        """
+        est = len(text) * (size_px * 0.45 + spacing_px * 0.70)
+        if est > self.W * 0.92:
+            self.warnings.append(
+                f"{label}: {len(text)} characters at {size_px}px with "
+                f"{spacing_px}px tracking needs about {int(est)}px but the "
+                f"frame is {self.W}px - it will be clipped")
 
     def add(self, layer, start, end, style, text):
         self.events.append((layer, start, end, style, text))
@@ -175,7 +196,9 @@ def g_kicker(doc, g):
     sp_from = doc.px(g.get("track_from", 24))
     sp_to = doc.px(g.get("track_to", 10))
     style = _ink_variant(g, "Kicker")
-    tags = (f"\\an{a}\\pos({x},{y})\\fad({fin},{fout})"
+    size = doc.px(g.get("size", 30))
+    doc.check_width(txt, size, sp_from, f"kicker {txt[:24]!r}")
+    tags = (f"\\an{a}\\pos({x},{y})\\fs{size}\\fad({fin},{fout})"
             f"\\fsp{sp_from}\\t(0,{ms(min(dur*0.75, 0.9))},0.6,\\fsp{sp_to})")
     doc.add(g.get("layer", 20), t0, t0 + dur, style, "{" + tags + "}" + txt)
 
@@ -211,6 +234,8 @@ def g_hero(doc, g):
             f"\\t(0,{ms(rvl)},0.55,\\clip({cx1},{cy1},{cx2},{cy2}))"
             f"\\fad({fin},{fout})"
         )
+        doc.check_width(line, size, doc.px(g.get("track", 0)),
+                        f"hero line {line[:24]!r}")
         if g.get("blur_in"):
             tags += f"\\blur{doc.px(6)}\\t(0,{ms(rvl)},\\blur0)"
         doc.add(g.get("layer", 22), st, t0 + dur, style,
@@ -562,6 +587,8 @@ def build(spec, W, H):
         gg = dict(g)
         gg.update(g.get("override", {}).get(ratio_key, {}))
         fn(doc, gg)
+    for w in doc.warnings:
+        print(f"  ! {w}")
     return doc.render()
 
 
