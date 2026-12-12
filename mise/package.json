@@ -1,0 +1,40 @@
+{
+  "name": "mise",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Food cost, margin and allergen truth for independent restaurants.",
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
+    "cost": "tsx --env-file-if-exists=.env.local scripts/cost.ts",
+    "margin": "tsx --env-file-if-exists=.env.local scripts/margin.ts",
+    "prices": "tsx --env-file-if-exists=.env.local scripts/prices.ts",
+    "variance": "tsx --env-file-if-exists=.env.local scripts/variance.ts",
+    "allergens": "tsx --env-file-if-exists=.env.local scripts/allergens.ts",
+    "ingest": "tsx --env-file-if-exists=.env.local scripts/ingest.ts",
+    "test": "npm run typecheck && npm run test:units && npm run test:costing && npm run test:allergens && npm run test:analysis && npm run test:ingest && npm run test:e2e",
+    "test:units": "tsx scripts/test-units.ts",
+    "test:costing": "tsx scripts/test-costing.ts",
+    "test:allergens": "tsx scripts/test-allergens.ts",
+    "test:analysis": "tsx scripts/test-analysis.ts",
+    "test:ingest": "tsx --env-file-if-exists=.env.local scripts/test-ingest.ts",
+    "test:e2e": "tsx --env-file-if-exists=.env.local scripts/test-e2e.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.65.0",
+    "next": "15.5.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,17 @@
+BIDFOOD SLOVAKIA s.r.o.                 Faktúra č. BF-2026-11241
+Piešťanská 2321/71, 915 01 Nové Mesto   Dátum: 24.11.2026
+IČO: 34152199  IČ DPH: SK2020381416     Odberateľ: Bistro Podhradie s.r.o.
+
+Kód        Názov                                 Balenie      Množ.   Cena/bal.   Spolu bez DPH
+BF-2201    MASLO 82% 250G                        10 x 250 g       6       29.15           174.90
+BF-2310    SMOTANA NA ŠĽAHANIE 33%               12 x 1 l         2       44.05            88.10
+BF-2301    MLIEKO PLNOTUČNÉ 3,5%                 12 x 1 l         1       12.62            12.62
+BF-2440    BRYNDZA OVČIA                         5 kg             2       54.38           108.76
+BF-7781    PSTRUH DÚHOVÝ CELÝ CHLAD              4 kg             4       39.44           157.76
+BF-9020    VÍNO ČERVENÉ SUCHÉ 0,75L              6 x 0,75 l       1       18.90            18.90
+BF-3390    OMÁČKA DEMI GLACE KONCENTRÁT 1KG      1 kg             2       18.40            36.80
+BF-2201    MASLO 82% 250G - DOBROPIS VRÁTENIE    10 x 250 g       1      -29.15           -29.15
+
+                                                 Základ dane:                            568.69
+                                                 DPH 19%:                                108.05
+                                                 Celkom s DPH:                           676.74
