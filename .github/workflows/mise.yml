@@ -1,10 +1,19 @@
 name: mise
 
 on:
+  # A branch with an open PR would otherwise run this twice for one commit,
+  # so pushes are only checked on the default branch; everywhere else the
+  # pull_request event covers it.
   push:
+    branches: [claude/ai-automation-agency-os-hvqw17]
     paths: ['mise/**', '.github/workflows/mise.yml']
   pull_request:
     paths: ['mise/**', '.github/workflows/mise.yml']
+
+# A new push supersedes the run in flight for the same ref.
+concurrency:
+  group: mise-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   check:
