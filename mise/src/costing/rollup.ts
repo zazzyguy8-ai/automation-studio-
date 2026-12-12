@@ -86,6 +86,16 @@ export interface CostLine {
   readonly priceAsOf?: string;
   /** Components of a nested sub-recipe, for a drill-down. */
   readonly children?: readonly CostLine[];
+  /**
+   * For a sub-recipe line: the batch `children` are costed against, and what
+   * that whole batch costs.
+   *
+   * The children are the prep's FULL batch -- 500 g of butter inside a garlic
+   * butter that a single plate takes 20 g of. Without the batch stated beside
+   * them, a drill-down reads as if one portion of chicken contained half a kilo
+   * of butter, which is both alarming and wrong.
+   */
+  readonly batch?: { readonly yield: Quantity; readonly cost: Micro };
 }
 
 export interface CostResult {
@@ -191,6 +201,7 @@ function costNode(
         yieldFactor: 1,
         cost: 0,
         children: sub.lines,
+        batch: { yield: sub.batchYield, cost: sub.batchCost },
       });
       continue;
     }
@@ -202,6 +213,7 @@ function costNode(
       yieldFactor: 1,
       cost: share.cost,
       children: sub.lines,
+      batch: { yield: sub.batchYield, cost: sub.batchCost },
     });
     if (sub.complete) resolvedCount++;
   }

@@ -80,7 +80,7 @@ export function buildWorkspace(data: Dataset, asOf?: string): Workspace {
   const points = [];
   const gaps: Extract<PriceExtraction, { ok: false }>[] = [];
   for (const invoice of data.invoices) {
-    for (const extraction of extractPricePoints(invoice, products)) {
+    for (const extraction of extractPricePoints(invoice, products, ingredients)) {
       if (extraction.ok) points.push(extraction.point);
       else gaps.push(extraction);
     }

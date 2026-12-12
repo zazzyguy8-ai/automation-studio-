@@ -28,15 +28,25 @@ export type PriceExtraction =
 /**
  * Turn invoice lines into price observations.
  *
- * A line is only usable once three things are known: which product it is, which
- * ingredient that product is, and how much is in the pack. Anything missing
- * comes back as a named gap for a human to close -- it is never estimated,
- * because a wrong pack size silently repricing every recipe that uses an
- * ingredient is the worst failure this system can have.
+ * A line is only usable once four things are known: which product it is, which
+ * ingredient that product is, how much is in the pack, and how that pack's unit
+ * relates to the unit the ingredient is kept in. Anything missing comes back as
+ * a named gap for a human to close -- it is never estimated, because a wrong
+ * pack size silently repricing every recipe that uses an ingredient is the
+ * worst failure this system can have.
+ *
+ * Every point leaves here denominated in the INGREDIENT's base unit, never the
+ * pack's. Parsley arrives as bunches and is cooked in grams; if the point kept
+ * the bunch, every downstream sum -- purchase volume, annual exposure, the
+ * stock-movement identity in the variance report -- would be adding bunches to
+ * grams and reporting the result in euros with a straight face. Normalising
+ * here, once, is what stops that: a conversion that cannot be proven produces a
+ * gap, not a number.
  */
 export function extractPricePoints(
   invoice: Invoice,
   products: ReadonlyMap<string, SupplierProduct>,
+  ingredients: ReadonlyMap<string, Ingredient>,
 ): PriceExtraction[] {
   const out: PriceExtraction[] = [];
 
@@ -84,8 +94,8 @@ export function extractPricePoints(
       continue;
     }
 
-    const baseUnits = pack.total.value * line.packQty;
-    if (baseUnits <= 0) {
+    const purchased = pack.total.value * line.packQty;
+    if (purchased <= 0) {
       out.push({
         ok: false,
         invoiceId: invoice.id,
@@ -97,6 +107,47 @@ export function extractPricePoints(
       continue;
     }
 
+    const ingredient = ingredients.get(product.ingredientId);
+    if (!ingredient) {
+      out.push({
+        ok: false,
+        invoiceId: invoice.id,
+        line: line.line,
+        description: product.description,
+        reason: `"${product.description}" is linked to ingredient ` +
+          `"${product.ingredientId}", which is not in the catalogue`,
+        needs: 'ingredient_link',
+      });
+      continue;
+    }
+
+    // The pack's unit and the ingredient's unit are different things. Restate
+    // the purchase in the ingredient's unit before anyone can add it to
+    // anything, and refuse the line outright if that restatement needs a
+    // density or a unit weight nobody has supplied.
+    const inIngredientUnit = convert(
+      { value: purchased, unit: pack.total.unit },
+      ingredient.baseUnit,
+      {
+        densityGPerMl: ingredient.densityGPerMl,
+        unitWeightG: ingredient.unitWeightG,
+        label: ingredient.name,
+      },
+    );
+    if (!inIngredientUnit.ok) {
+      out.push({
+        ok: false,
+        invoiceId: invoice.id,
+        line: line.line,
+        description: product.description,
+        reason: inIngredientUnit.reason,
+        needs: inIngredientUnit.needs === 'density' ? 'review' : 'weight',
+      });
+      continue;
+    }
+
+    const baseUnits = inIngredientUnit.quantity.value;
+
     out.push({
       ok: true,
       point: {
@@ -104,7 +155,7 @@ export function extractPricePoints(
         ingredientId: product.ingredientId,
         date: invoice.date,
         perBaseUnit: divide(line.lineNet, baseUnits),
-        baseUnit: pack.total.unit,
+        baseUnit: ingredient.baseUnit,
         baseUnitsPurchased: baseUnits,
         invoiceId: invoice.id,
       },

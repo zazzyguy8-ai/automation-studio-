@@ -162,8 +162,17 @@ export interface DerivedAllergens {
   readonly contains: readonly AllergenKey[];
   /** Declared cross-contamination risk, kept separate from `contains`. */
   readonly mayContain: readonly AllergenKey[];
-  /** Named sources per allergen, for "contains wheat" rather than "contains gluten". */
+  /** Named CONFIRMED sources per allergen, for "contains wheat" rather than "contains gluten". */
   readonly sources: Readonly<Record<string, readonly string[]>>;
+  /**
+   * Named sources per allergen that are only a declared trace risk.
+   *
+   * Kept apart from `sources` because the two make different promises. Walnuts
+   * that a supplier packs on a line also handling hazelnuts contain walnut and
+   * may contain hazelnut; printing both inside one "contains" line tells a
+   * hazelnut-allergic guest something the supplier never said.
+   */
+  readonly traceSources: Readonly<Record<string, readonly string[]>>;
   /** Which ingredient put each allergen in the dish. The audit trail. */
   readonly attribution: Readonly<Record<string, readonly string[]>>;
   /** Ingredients nobody has reviewed. While this is non-empty, nothing is safe to publish. */
@@ -198,6 +207,7 @@ export function deriveAllergens(
   const contains = new Set<AllergenKey>();
   const mayContain = new Set<AllergenKey>();
   const sources = new Map<string, Set<string>>();
+  const traceSources = new Map<string, Set<string>>();
   const attribution = new Map<string, Set<string>>();
   const unreviewed: { id: string; name: string; via: readonly string[] }[] = [];
   const seenUnreviewed = new Set<string>();
@@ -212,9 +222,10 @@ export function deriveAllergens(
       else mayContain.add(e.allergen);
 
       if (e.source) {
-        const set = sources.get(e.allergen) ?? new Set<string>();
+        const into = e.status === 'contains' ? sources : traceSources;
+        const set = into.get(e.allergen) ?? new Set<string>();
         set.add(e.source);
-        sources.set(e.allergen, set);
+        into.set(e.allergen, set);
       }
       const who = attribution.get(e.allergen) ?? new Set<string>();
       who.add(c.ingredientName);
@@ -222,9 +233,21 @@ export function deriveAllergens(
     }
   }
 
+  // A source confirmed present is no longer a trace risk.
+  for (const [allergen, set] of traceSources) {
+    for (const confirmed of sources.get(allergen) ?? []) set.delete(confirmed);
+    if (set.size === 0) traceSources.delete(allergen);
+  }
+
   // An allergen that is definitely present outranks the same allergen flagged
-  // only as a trace risk: reporting both would be noise on the menu.
-  for (const a of contains) mayContain.delete(a);
+  // only as a trace risk: reporting both would be noise on the menu. The
+  // exception is a trace source the dish does NOT confirm -- walnuts that may
+  // carry hazelnut are "contains tree nuts (walnut), may contain traces of
+  // tree nuts (hazelnut)", and collapsing that loses the warning a
+  // hazelnut-allergic guest needs.
+  for (const a of contains) {
+    if (!traceSources.has(a)) mayContain.delete(a);
+  }
 
   const uniqueUnconfirmed = [
     ...new Map(unconfirmedRecipes.map((r) => [r.id, r])).values(),
@@ -234,6 +257,7 @@ export function deriveAllergens(
     contains: sortByAnnex([...contains]),
     mayContain: sortByAnnex([...mayContain]),
     sources: Object.fromEntries([...sources].map(([k, v]) => [k, [...v].sort()])),
+    traceSources: Object.fromEntries([...traceSources].map(([k, v]) => [k, [...v].sort()])),
     attribution: Object.fromEntries([...attribution].map(([k, v]) => [k, [...v].sort()])),
     unreviewed,
     unconfirmedRecipes: uniqueUnconfirmed,
@@ -309,8 +333,8 @@ export function menuDeclaration(
 
   const mayContainLine = derived.mayContain.length > 0
     ? (lang === 'sk'
-        ? `Môže obsahovať stopy: ${derived.mayContain.map((a) => describeAllergen(a, derived.sources[a], lang)).join(', ')}.`
-        : `May contain traces of: ${derived.mayContain.map((a) => describeAllergen(a, derived.sources[a], lang)).join(', ')}.`)
+        ? `Môže obsahovať stopy: ${derived.mayContain.map((a) => describeAllergen(a, derived.traceSources[a], lang)).join(', ')}.`
+        : `May contain traces of: ${derived.mayContain.map((a) => describeAllergen(a, derived.traceSources[a], lang)).join(', ')}.`)
     : undefined;
 
   return mayContainLine

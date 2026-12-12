@@ -82,11 +82,36 @@ describe('"may contain" is a different claim and survives as one');
     reviewed('Oats', { allergen: 'gluten', status: 'may_contain', source: 'oats' }),
   ]);
   equal(d.contains, ['nuts'], 'walnut is present');
-  equal(d.mayContain, ['gluten'], 'and the oat trace risk is kept separately');
-  ok(!d.mayContain.includes('nuts'), 'a definite presence outranks a trace of the same allergen');
+  equal(d.sources['nuts'], ['walnut'], 'walnut is a confirmed source');
+  equal(d.traceSources['nuts'], ['hazelnut'], 'hazelnut is only a trace risk');
+  ok(d.mayContain.includes('gluten'), 'the oat trace risk is kept separately');
+
+  // Walnut and hazelnut are both Annex II number 8. An earlier version of this
+  // collapsed the trace into the "contains" line, which told a hazelnut-
+  // allergic guest that the dish definitely contained hazelnut -- a claim no
+  // supplier had made. Both claims survive, each as what it is.
+  ok(d.mayContain.includes('nuts'),
+    'a trace source the dish does not confirm survives alongside the confirmed one');
+
   const decl = menuDeclaration(d, 'en');
+  ok(decl.ok && decl.line.includes('walnut'), 'the contains line names walnut');
+  ok(decl.ok && !decl.line.includes('hazelnut'), 'and never names hazelnut as present');
   ok(decl.ok && decl.mayContainLine !== undefined, 'the declaration carries a traces line');
-  ok(decl.ok && decl.mayContainLine!.includes('oats'), 'naming the oat source');
+  ok(decl.ok && decl.mayContainLine!.includes('hazelnut'), 'naming hazelnut there instead');
+  ok(decl.ok && decl.mayContainLine!.includes('oats'), 'and the oat source too');
+}
+
+describe('A trace of an allergen already confirmed present is not repeated');
+{
+  const d = deriveAllergens([
+    reviewed('Flour', { allergen: 'gluten', status: 'contains', source: 'wheat' }),
+    reviewed('Dusting flour', { allergen: 'gluten', status: 'may_contain', source: 'wheat' }),
+  ]);
+  equal(d.contains, ['gluten'], 'wheat is present');
+  ok(!d.mayContain.includes('gluten'),
+    'and "may contain wheat" adds nothing once wheat is confirmed');
+  const decl = menuDeclaration(d, 'en');
+  equal(decl.ok && decl.mayContainLine, undefined, 'so there is no traces line at all');
 }
 
 describe('Annex II requires the specific source to be named');

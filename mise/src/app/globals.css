@@ -1,0 +1,209 @@
+/*
+ * A kitchen office tool. Dense, typographic, printable.
+ *
+ * Numbers are the content, so they get tabular figures everywhere and the
+ * layout is built around columns of them rather than around cards. The palette
+ * carries one job: cost going the wrong way is red, the right way is green,
+ * and something a person has to decide is amber. Nothing else is coloured.
+ */
+
+:root {
+  --paper: #fbfaf8;
+  --surface: #ffffff;
+  --sunken: #f4f2ee;
+  --ink: #1a1816;
+  --ink-2: #4a4542;
+  --ink-3: #7c7570;
+  --rule: #e3dfd8;
+  --rule-strong: #cdc7bd;
+
+  --bad: #a8261f;
+  --bad-bg: #fbeceb;
+  --good: #1f6b43;
+  --good-bg: #ecf5ef;
+  --warn: #8a5a09;
+  --warn-bg: #fcf3e2;
+  --accent: #27478a;
+
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Inter, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.shell { display: flex; min-height: 100vh; }
+
+/* --- Navigation --- */
+.nav {
+  width: 208px;
+  flex: 0 0 208px;
+  border-right: 1px solid var(--rule);
+  background: var(--surface);
+  padding: 22px 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.nav-brand { padding: 0 20px 18px; }
+.nav-brand .mark {
+  font-size: 19px; font-weight: 600; letter-spacing: -0.015em;
+}
+.nav-brand .sub {
+  font-size: 11.5px; color: var(--ink-3); line-height: 1.35; margin-top: 3px;
+}
+.nav-group { margin-top: 14px; }
+.nav-group-label {
+  font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em;
+  color: var(--ink-3); padding: 0 20px 5px; font-weight: 600;
+}
+.nav a.nav-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 20px; color: var(--ink-2); font-size: 14px;
+  border-left: 2px solid transparent;
+}
+.nav a.nav-item:hover { background: var(--sunken); text-decoration: none; color: var(--ink); }
+.nav a.nav-item.on { border-left-color: var(--ink); color: var(--ink); font-weight: 550; }
+.nav-count {
+  font-size: 11px; font-family: var(--mono); color: var(--ink-3);
+  background: var(--sunken); border-radius: 9px; padding: 1px 6px;
+}
+.nav-count.attention { background: var(--warn-bg); color: var(--warn); }
+
+/* --- Page --- */
+.main { flex: 1; min-width: 0; }
+.page { max-width: 1080px; padding: 30px 40px 72px; }
+.page-head { border-bottom: 1px solid var(--rule); padding-bottom: 16px; margin-bottom: 26px; }
+h1 { font-size: 25px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 5px; }
+.page-head .meta { font-size: 13px; color: var(--ink-3); }
+h2 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em;
+  color: var(--ink-3); font-weight: 600; margin: 34px 0 12px;
+}
+h2:first-of-type { margin-top: 0; }
+h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+p { margin: 0 0 10px; }
+.note { font-size: 13px; color: var(--ink-3); line-height: 1.55; }
+.note-block {
+  font-size: 13px; color: var(--ink-2); line-height: 1.6;
+  border-left: 2px solid var(--rule-strong); padding: 2px 0 2px 13px; margin: 12px 0;
+  max-width: 68ch;
+}
+
+/* --- The headline figure --- */
+.headline {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-bottom: 8px;
+}
+.figure { background: var(--surface); padding: 14px 16px; }
+.figure .label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--ink-3); font-weight: 600; margin-bottom: 5px;
+}
+.figure .value {
+  font-size: 25px; font-weight: 600; letter-spacing: -0.02em;
+  font-family: var(--mono);
+}
+.figure .value.sm { font-size: 20px; }
+.figure .sub { font-size: 12px; color: var(--ink-3); margin-top: 3px; }
+.figure.is-bad .value { color: var(--bad); }
+.figure.is-good .value { color: var(--good); }
+.figure.is-warn .value { color: var(--warn); }
+
+/* --- Tables --- */
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+thead th {
+  text-align: left; font-size: 10.5px; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--ink-3); font-weight: 600;
+  padding: 0 10px 6px; border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap;
+}
+thead th.num, td.num { text-align: right; font-family: var(--mono); }
+tbody td { padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tbody tr:hover { background: var(--surface); }
+td.name { font-weight: 500; }
+.t-bad { color: var(--bad); }
+.t-good { color: var(--good); }
+.t-warn { color: var(--warn); }
+.t-dim { color: var(--ink-3); }
+.t-small { font-size: 12px; }
+
+/* --- Tags --- */
+.tag {
+  display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; padding: 1.5px 6px; border-radius: 3px;
+  background: var(--sunken); color: var(--ink-2); white-space: nowrap;
+}
+.tag.star { background: var(--good-bg); color: var(--good); }
+.tag.plowhorse { background: var(--warn-bg); color: var(--warn); }
+.tag.puzzle { background: #eaeefa; color: var(--accent); }
+.tag.dog { background: var(--bad-bg); color: var(--bad); }
+.tag.bad { background: var(--bad-bg); color: var(--bad); }
+.tag.good { background: var(--good-bg); color: var(--good); }
+.tag.warn { background: var(--warn-bg); color: var(--warn); }
+
+/* --- Panels --- */
+.panel {
+  border: 1px solid var(--rule); background: var(--surface); padding: 16px 18px; margin-bottom: 14px;
+}
+.panel.attention { border-left: 3px solid var(--warn); }
+.panel.danger { border-left: 3px solid var(--bad); }
+.panel.ok { border-left: 3px solid var(--good); }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+
+/* --- The recipe cost tree --- */
+.tree { font-size: 13.5px; }
+.tree-row {
+  display: grid; grid-template-columns: 1fr 108px 92px 1fr;
+  gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--rule); align-items: baseline;
+}
+.tree-row.depth-1 { padding-left: 18px; background: linear-gradient(90deg, var(--sunken) 0 2px, transparent 2px); }
+.tree-row.depth-2 { padding-left: 36px; background: linear-gradient(90deg, var(--sunken) 0 2px, transparent 2px); }
+.tree-row .qty, .tree-row .cost { font-family: var(--mono); text-align: right; }
+.tree-row .why { font-size: 12px; color: var(--ink-3); }
+.tree-row.total {
+  border-bottom: none; border-top: 2px solid var(--rule-strong);
+  margin-top: 4px; padding-top: 8px; font-weight: 600;
+}
+
+/* --- Allergen matrix --- */
+.matrix td.cell { text-align: center; font-family: var(--mono); width: 30px; padding: 7px 2px; }
+.matrix .yes { color: var(--bad); font-weight: 700; }
+.matrix .trace { color: var(--warn); font-weight: 700; }
+.matrix .no { color: var(--rule-strong); }
+.matrix .unknown { color: var(--ink-3); font-weight: 700; }
+
+.declaration {
+  font-family: var(--mono); font-size: 12.5px; background: var(--sunken);
+  padding: 9px 11px; border-left: 2px solid var(--rule-strong); line-height: 1.55;
+}
+.declaration.withheld { background: var(--bad-bg); border-left-color: var(--bad); color: var(--bad); }
+
+.bar { height: 5px; background: var(--sunken); overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--ink-3); }
+.bar > span.bad { background: var(--bad); }
+
+ul.plain { margin: 6px 0; padding-left: 18px; }
+ul.plain li { margin-bottom: 4px; font-size: 13.5px; }
+
+.empty { color: var(--ink-3); font-size: 13.5px; padding: 14px 0; }
+
+@media print {
+  .nav { display: none; }
+  .page { max-width: none; padding: 0; }
+}

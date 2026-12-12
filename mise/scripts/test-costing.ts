@@ -2,7 +2,7 @@ import type { Ingredient, Recipe } from '../src/catalog/types.js';
 import { costRecipe, type CostingContext, type PriceQuote } from '../src/costing/rollup.js';
 import { PriceBook, extractPricePoints, detectPriceMoves, median, perIngredientUnit } from '../src/costing/price.js';
 import { explodeUsage } from '../src/costing/usage.js';
-import { eur, formatEur, toEur } from '../src/domain/money.js';
+import { eur, formatEur, toEur, divide } from '../src/domain/money.js';
 import { UNREVIEWED, reviewedProfile } from '../src/domain/allergens.js';
 import { describe, ok, equal, close, report } from '../src/lib/expect.js';
 
@@ -194,6 +194,10 @@ describe('Invoice lines become prices, or named gaps');
       ],
     },
     products,
+    new Map([
+      ['i1', base({ id: 'i1', name: 'A', baseUnit: 'g' })],
+      ['i2', base({ id: 'i2', name: 'B', baseUnit: 'g' })],
+    ]),
   );
   const good = results.filter((r) => r.ok);
   equal(good.length, 1, 'one line produced a price');
@@ -205,6 +209,39 @@ describe('Invoice lines become prices, or named gaps');
   ok(bad.some((b) => !b.ok && b.needs === 'ingredient_link'), 'an unlinked product is another');
   ok(bad.some((b) => !b.ok && b.needs === 'product'), 'an unknown product is the third');
   ok(!results.some((r) => r.ok && r.point.perBaseUnit < 0), 'and the credit note produced no price at all');
+}
+
+describe('A purchase is restated in the ingredient unit, or refused');
+{
+  // The bug this exists to prevent: parsley is BOUGHT in bunches and COOKED in
+  // grams. A price point that kept the bunch gets added to a gram stock figure
+  // in the variance report, and the dish then reads as 92% under-used. Nothing
+  // throws; the number is simply wrong, in euros, on a page a chef acts on.
+  const products = new Map([
+    ['bunch', { id: 'bunch', supplierId: 's', description: 'Parsley', packSpec: '1 bunch', ingredientId: 'parsley' }],
+  ]);
+  const invoice = {
+    id: 'inv', supplierId: 's', number: 'N', date: '2026-11-01',
+    provenance: { kind: 'seed' as const },
+    lines: [{ line: 1, supplierProductId: 'bunch', packQty: 10, lineNet: eur(6.5) }],
+  };
+
+  const weighed = extractPricePoints(invoice, products,
+    new Map([['parsley', base({ id: 'parsley', name: 'Parsley', baseUnit: 'g', unitWeightG: 30 })]]));
+  ok(weighed[0]!.ok, 'ten bunches with a known bunch weight produce a price');
+  if (weighed[0]!.ok) {
+    const point = weighed[0]!.point;
+    equal(point.baseUnit, 'g', 'denominated in grams, the unit the recipe uses');
+    equal(point.baseUnitsPurchased, 300, 'ten bunches of 30 g is 300 g, not 10');
+    // EUR 6.50 for 300 g. Per bunch it would have read EUR 0.65 -- thirty times
+    // the real per-gram cost, and indistinguishable from a correct figure.
+    equal(point.perBaseUnit, divide(eur(6.5), 300), 'and priced per gram');
+  }
+
+  const unweighed = extractPricePoints(invoice, products,
+    new Map([['parsley', base({ id: 'parsley', name: 'Parsley', baseUnit: 'g' })]]));
+  ok(!unweighed[0]!.ok, 'without a bunch weight the line is refused, not guessed');
+  ok(!unweighed[0]!.ok && unweighed[0]!.needs === 'weight', 'and it asks for the weight by name');
 }
 
 describe('Price moves are ranked by money and resist seasonal noise');
