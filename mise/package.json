@@ -15,13 +15,17 @@
     "variance": "tsx --env-file-if-exists=.env.local scripts/variance.ts",
     "allergens": "tsx --env-file-if-exists=.env.local scripts/allergens.ts",
     "ingest": "tsx --env-file-if-exists=.env.local scripts/ingest.ts",
-    "test": "npm run typecheck && npm run test:units && npm run test:costing && npm run test:allergens && npm run test:analysis && npm run test:ingest && npm run test:e2e",
+    "test": "npm run typecheck && npm run test:units && npm run test:costing && npm run test:allergens && npm run test:mutate && npm run test:analysis && npm run test:ingest && npm run test:worksheet && npm run test:e2e",
     "test:units": "tsx scripts/test-units.ts",
     "test:costing": "tsx scripts/test-costing.ts",
     "test:allergens": "tsx scripts/test-allergens.ts",
     "test:analysis": "tsx scripts/test-analysis.ts",
     "test:ingest": "tsx --env-file-if-exists=.env.local scripts/test-ingest.ts",
-    "test:e2e": "tsx --env-file-if-exists=.env.local scripts/test-e2e.ts"
+    "test:e2e": "tsx --env-file-if-exists=.env.local scripts/test-e2e.ts",
+    "test:mutate": "tsx scripts/test-mutate.ts",
+    "new": "tsx scripts/new-restaurant.ts",
+    "import": "tsx scripts/import.ts",
+    "test:worksheet": "tsx scripts/test-worksheet.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.65.0",

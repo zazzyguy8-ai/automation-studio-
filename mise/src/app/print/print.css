@@ -1,0 +1,101 @@
+/* Paper, not screen. A4 with real margins; everything sized in points so the
+   printed result matches what the browser shows. */
+@page { size: A4; margin: 14mm 13mm; }
+
+.print-root {
+  background: #fff;
+  color: #000;
+  font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.38;
+  max-width: 190mm;
+  margin: 0 auto;
+  padding: 10mm 8mm 16mm;
+}
+
+.print-root h1 { font-size: 16pt; margin: 0; letter-spacing: -0.01em; }
+.print-root h2 { font-size: 11pt; margin: 14pt 0 5pt; }
+.sheet-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  border-bottom: 1.2pt solid #000; padding-bottom: 6pt; margin-bottom: 10pt;
+}
+.sheet-sub { font-size: 10pt; margin-top: 2pt; }
+.sheet-meta { font-size: 8pt; text-align: right; line-height: 1.5; }
+
+.sheet-table { width: 100%; border-collapse: collapse; }
+.sheet-table th {
+  text-align: left; font-size: 7.5pt; text-transform: uppercase;
+  letter-spacing: 0.05em; border-bottom: 0.6pt solid #000;
+  padding: 3pt 5pt 3pt 0; font-weight: 600;
+}
+.sheet-table td {
+  padding: 3.5pt 5pt 3.5pt 0; border-bottom: 0.4pt solid #ccc;
+  vertical-align: top;
+}
+.sheet-table tr { break-inside: avoid; }
+.sheet-table td.dish { font-weight: 600; width: 32%; }
+.sheet-table .nums, .sheet-table .n {
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.sheet-table th.nums, .sheet-table th.n, .sheet-table td.n { text-align: right; }
+.sheet-table td.nums { width: 13%; font-weight: 600; }
+.sheet-table .decl { font-size: 9pt; }
+.sheet-table .trace { margin-top: 1.5pt; font-style: italic; }
+
+.sheet-key { margin-top: 12pt; break-inside: avoid; }
+.key-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5pt 16pt; font-size: 8.5pt;
+}
+.key-grid .n {
+  display: inline-block; min-width: 13pt; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.en { font-size: 8pt; color: #555; }
+
+.sheet-blocked {
+  margin-top: 14pt; border: 1pt solid #000; padding: 7pt 9pt; break-inside: avoid;
+}
+.sheet-blocked h2 { margin-top: 0; }
+.sheet-blocked ul { margin: 5pt 0 0; padding-left: 14pt; }
+.sheet-blocked li { margin-bottom: 2.5pt; }
+
+.costing { margin-top: 14pt; break-inside: avoid; }
+.costing-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 0.8pt solid #000; padding-bottom: 3pt;
+}
+.costing-head h2 { margin: 0; }
+.costing-figures {
+  display: flex; gap: 11pt; font-size: 8.5pt; font-variant-numeric: tabular-nums;
+}
+.costing-table { margin-top: 4pt; }
+.costing-table tr.nested td { color: #444; }
+.costing-table tr.total td {
+  border-top: 0.8pt solid #000; border-bottom: none; font-weight: 700; padding-top: 4pt;
+}
+.costing-warn { font-size: 8.5pt; font-weight: 600; margin: 4pt 0 0; }
+.costing-note { font-size: 8pt; color: #555; margin: 3pt 0 0; }
+
+.sheet-foot {
+  margin-top: 16pt; padding-top: 5pt; border-top: 0.4pt solid #999;
+  font-size: 7.5pt; color: #444;
+}
+
+@media screen {
+  .print-root {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.14); margin: 22px auto; border: 1px solid #ddd;
+  }
+  body { background: #eceae6; }
+}
+
+/* The app shell still wraps these routes; stop its surfaces printing. */
+@media print {
+  html, body, .shell, .main, .print-root {
+    background: #fff !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

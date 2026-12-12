@@ -126,6 +126,8 @@ export interface Recipe {
   readonly provenance: Provenance;
   /** Set when the chef has signed off the recipe as accurate. */
   readonly confirmedAt?: string;
+  /** Who signed it off. A sign-off nobody's name is on is not a sign-off. */
+  readonly confirmedBy?: string;
 }
 
 /** POS sales for a period: how many of each dish actually sold. */

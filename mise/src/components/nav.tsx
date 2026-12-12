@@ -21,6 +21,13 @@ const GROUPS: { label: string; items: { href: string; label: string }[] }[] = [
     label: 'Data',
     items: [{ href: '/inbox', label: 'Needs a person' }],
   },
+  {
+    label: 'Hand over',
+    items: [
+      { href: '/print/allergens', label: 'Allergen sheet' },
+      { href: '/print/dishes', label: 'Costing sheets' },
+    ],
+  },
 ];
 
 export function Nav() {

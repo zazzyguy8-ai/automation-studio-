@@ -70,6 +70,16 @@ export type CostAssumption =
   | { kind: 'no_yield_factor'; ingredientId: string; name: string; note: string }
   | { kind: 'stale_price'; ingredientId: string; name: string; asOf: string; daysOld: number };
 
+/**
+ * One assumption in words. Three call sites formatted this by hand and each
+ * had to narrow the union itself; one more would have been a fourth copy.
+ */
+export function describeAssumption(a: CostAssumption): string {
+  return a.kind === 'no_yield_factor'
+    ? `${a.name}: ${a.note}`
+    : `${a.name}: price is ${a.daysOld} days old, from ${a.asOf}`;
+}
+
 export interface CostLine {
   readonly label: string;
   readonly ref: RecipeComponent['ref'];

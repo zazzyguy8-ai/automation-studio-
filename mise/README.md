@@ -9,8 +9,16 @@ platforms price out and over-build for.
 ```bash
 npm install
 npm run seed      # build the demo restaurant: 16 weeks of invoices and sales
-npm test          # 435 assertions
+npm test          # 503 assertions
 npm run dev       # http://localhost:3100
+```
+
+For a real restaurant instead of the demo:
+
+```bash
+npm run new -- --name "Bistro Example"   # empty dataset + a worksheet to fill in
+npm run import worksheet.txt             # load its ingredients and recipes
+npm run ingest <invoice file>            # prices, from supplier invoices
 ```
 
 No API key is needed for any of the above. One is needed only for the AI
@@ -60,6 +68,13 @@ Each is a CLI (`npm run cost`, `margin`, `variance`, `prices`, `allergens`,
 `ingest`) and a page in the web UI. The web layer does no analysis of its own —
 it renders what the CLI prints, from the same functions, so the two can never
 tell an operator different things about the same month.
+
+**Everything the reports ask for can be answered in the app.** *Needs a person*
+is a work queue, not a list of complaints: each item opens the form that closes
+it — review an ingredient's allergens, sign off a recipe, link a supplier
+product, state what is in a pack, record a weighed yield, change a menu price.
+Every change is validated by the same rules the engine enforces and recorded
+with the name of whoever made it and what they read.
 
 ## The rules this codebase enforces
 
@@ -113,9 +128,11 @@ is flagged as an assumption with its age.
   pretending otherwise is how these products get abandoned.
 - **No ordering, no supplier EDI, no labour scheduling, no reservations.**
 - **No multi-site roll-up.** One restaurant, done properly.
-- **No authentication, no database.** The store is a JSON file. Both are
-  straightforward and neither teaches you anything about whether the costing is
-  right.
+- **No authentication, no database, no multi-tenancy.** The store is a JSON
+  file. All three are straightforward and none teaches you anything about
+  whether the costing is right — but see `docs/SELLING.md`: a shared ingredient
+  and allergen library across restaurants is the one missing piece that changes
+  the economics, and it needs all three first.
 
 ## Known limits
 
@@ -143,15 +160,19 @@ src/domain/      money, units, allergens  — no dependency on anything else
 src/catalog/     the data model
 src/costing/     recipe rollup, price history, usage explosion
 src/analysis/    menu engineering, usage variance
-src/ingest/      Claude-backed invoice and recipe reading, product matching
-src/store/       JSON persistence, workspace assembly
-src/app/         Next.js pages — presentation only
-scripts/         six CLIs, six test suites, the seed
+src/ingest/      Claude-backed invoice and recipe reading, worksheet import,
+                 product matching
+src/store/       JSON persistence, workspace assembly, the validated writes
+src/app/         Next.js pages and server actions — presentation only
+scripts/         CLIs, eight test suites, the seed, onboarding and import
 fixtures/        the demo restaurant
 ```
 
-`docs/ARCHITECTURE.md` explains the parts where the reasoning is not obvious
-from the code.
+- `docs/ARCHITECTURE.md` — the parts where the reasoning is not obvious from
+  the code.
+- `docs/SELLING.md` — what this is worth, what it can be sold as, what must be
+  true before taking money, and why EUR 500 a month is the wrong price while
+  EUR 500 once is the right one.
 
 ## Tests
 
@@ -159,7 +180,8 @@ from the code.
 npm test
 ```
 
-435 assertions across six suites, plus `tsc --noEmit` under `strict` with
-`noUncheckedIndexedAccess`. The end-to-end suite runs the full seeded dataset
-through every analysis and asserts on the actual figures, which is what catches
-the unit bugs: they do not throw, they produce a plausible wrong number.
+503 assertions across eight suites, plus `tsc --noEmit` under `strict` with
+`noUncheckedIndexedAccess`, run on every push by `.github/workflows/mise.yml`.
+The end-to-end suite runs the full seeded dataset through every analysis and
+asserts on the actual figures, which is what catches the unit bugs: they do not
+throw, they produce a plausible wrong number.

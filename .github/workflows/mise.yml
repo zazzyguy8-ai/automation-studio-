@@ -1,0 +1,39 @@
+name: mise
+
+on:
+  push:
+    paths: ['mise/**', '.github/workflows/mise.yml']
+  pull_request:
+    paths: ['mise/**', '.github/workflows/mise.yml']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mise
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: mise/package-lock.json
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      # The seed is part of the test: it solves closing stock from the sales
+      # mix and exits non-zero if the arithmetic cannot balance, which has
+      # caught two real unit bugs.
+      - name: Seed the demo restaurant
+        run: npx tsx scripts/seed.ts
+
+      - name: Tests
+        run: npm test
+
+      - name: Production build
+        run: npx next build

@@ -286,3 +286,77 @@ Six suites, 435 assertions, run with `tsx` against a tiny harness in
 asserts on the actual figures. That is deliberate. The unit bugs in this domain
 do not throw — they produce a plausible wrong number — so the only test that
 catches them is one that knows what the number should be.
+
+## Writes
+
+`src/store/mutate.ts` is the only module that changes anything. Every analysis
+is read-only; this exists because reports are worthless to a restaurant that
+cannot answer them, and before it the only way to resolve an item on *Needs a
+person* was to edit a TypeScript fixture.
+
+Three rules hold across all six operations:
+
+1. **Every change carries provenance.** Who decided, when, on what evidence.
+   An allergen review with no cited source is refused — the point of a review
+   is that somebody looked at something.
+2. **Validation lives in the store, not the form.** `setPackSpec` runs the new
+   text through the same `parsePack` the engine uses and rejects it there, so
+   a spec that will not read never becomes a fresh gap. The CLI, the importer
+   and the web forms cannot drift apart on what is allowed.
+3. **Nothing is mutated in place.** Each operation returns a new `Dataset`, so
+   a rejected change leaves the file untouched. There is a test for exactly
+   that.
+
+The refusals are written to be read by a chef and shown verbatim in the UI. A
+yield of 8% is refused as a probable unit mix-up rather than as "invalid
+input", because 8% is what you get dividing grams by kilograms and the person
+needs to know that is what probably happened.
+
+### Why a success redirects
+
+Server actions return their result to the form, which works for a refusal: the
+form is still on screen next to the field that was wrong. It does not work for
+a success, because the queue re-renders without the item that was just
+resolved — taking the form, and its confirmation, with it. The item appears to
+vanish silently.
+
+So a success redirects back to the originating page with the summary as a
+flash message. The redirect happens outside the `try`, because `redirect`
+signals by throwing and catching it there would swallow the navigation.
+
+## Onboarding
+
+`scripts/new-restaurant.ts` writes an empty dataset and a worksheet;
+`src/ingest/worksheet.ts` reads the worksheet back.
+
+The format is pipe-separated text because a chef will fill that in and will
+not fill in JSON, and because a model can draft it from a photographed menu
+for a human to correct. Indentation marks a component; a component naming a
+recipe defined earlier becomes a sub-recipe reference.
+
+Two properties matter more than the format:
+
+**Every problem is reported at once, with line numbers.** A person fixing a
+worksheet wants one list, not twenty runs that each reveal the next typo.
+
+**Nothing is written unless the whole file parses.** A half-imported catalogue
+is worse than none: the costing would run, produce numbers, and be missing
+exactly the recipes whose lines had a typo — and nothing on screen would say
+so.
+
+An imported ingredient is `UNREVIEWED`, never allergen-free. A worksheet says
+what an ingredient *is*; it does not say what a supplier declares is in it.
+A brand new restaurant can therefore declare nothing until somebody reviews
+something, and `scripts/import.ts` says that out loud rather than letting it
+be discovered.
+
+## Print
+
+`/print/allergens` and `/print/dishes` are the handover: A4, bilingual
+Slovak/English, sized in points so the screen matches the paper.
+
+The allergen sheet shows only what can be stated. A dish with an unverified
+ingredient goes in a separate bordered block saying it cannot be declared and
+naming what blocks it, rather than being quietly left off a page where nobody
+would notice it was missing — which is the failure mode that makes a printed
+allergen list dangerous rather than merely incomplete.
