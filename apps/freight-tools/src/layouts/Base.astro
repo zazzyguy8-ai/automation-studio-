@@ -1,5 +1,5 @@
 ---
-import { SITE, NAV, UPDATED } from '../site.js';
+import { SITE, NAV, UPDATED, href } from '../site.js';
 import '../styles/global.css';
 
 interface Props {
@@ -54,7 +54,7 @@ const baseSchema = [
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary" />
 
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href={href('/sitemap-index.xml')} />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2310161d'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%237fb2e8' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E"
@@ -91,13 +91,13 @@ const baseSchema = [
 
     <header class="site-head">
       <div class="wrap">
-        <a class="brand" href="/">FreightClass<span>.tools</span></a>
+        <a class="brand" href={href('/')}>FreightClass<span>.tools</span></a>
         <nav class="site-nav" aria-label="Primary">
           {
             NAV.map((item) => (
               <a
-                href={item.href}
-                aria-current={Astro.url.pathname === item.href ? 'page' : undefined}
+                href={href(item.href)}
+                aria-current={Astro.url.pathname === href(item.href) ? 'page' : undefined}
               >
                 {item.label}
               </a>
@@ -119,27 +119,27 @@ const baseSchema = [
           <div>
             <h2>Calculators</h2>
             <ul>
-              <li><a href="/">Freight class calculator</a></li>
-              <li><a href="/tools/density-calculator/">Density calculator</a></li>
-              <li><a href="/tools/chargeable-weight-calculator/">Chargeable weight</a></li>
-              <li><a href="/tools/linear-feet-calculator/">Linear feet</a></li>
+              <li><a href={href('/')}>Freight class calculator</a></li>
+              <li><a href={href('/tools/density-calculator/')}>Density calculator</a></li>
+              <li><a href={href('/tools/chargeable-weight-calculator/')}>Chargeable weight</a></li>
+              <li><a href={href('/tools/linear-feet-calculator/')}>Linear feet</a></li>
             </ul>
           </div>
           <div>
             <h2>Reference</h2>
             <ul>
-              <li><a href="/freight-class-chart/">Freight class chart</a></li>
-              <li><a href="/what-is-freight-class/">What is freight class</a></li>
-              <li><a href="/how-to-calculate-freight-class/">How to calculate it</a></li>
-              <li><a href="/freight-class/">Every class explained</a></li>
+              <li><a href={href('/freight-class-chart/')}>Freight class chart</a></li>
+              <li><a href={href('/what-is-freight-class/')}>What is freight class</a></li>
+              <li><a href={href('/how-to-calculate-freight-class/')}>How to calculate it</a></li>
+              <li><a href={href('/freight-class/')}>Every class explained</a></li>
             </ul>
           </div>
           <div>
             <h2>About</h2>
             <ul>
-              <li><a href="/about/">About this site</a></li>
-              <li><a href="/methodology/">Sources and method</a></li>
-              <li><a href="/privacy/">Privacy</a></li>
+              <li><a href={href('/about/')}>About this site</a></li>
+              <li><a href={href('/methodology/')}>Sources and method</a></li>
+              <li><a href={href('/privacy/')}>Privacy</a></li>
             </ul>
           </div>
         </div>

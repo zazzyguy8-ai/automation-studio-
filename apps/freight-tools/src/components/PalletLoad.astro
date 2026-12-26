@@ -1,0 +1,226 @@
+---
+import { PALLETS, EQUIPMENT } from '../lib/loading.ts';
+
+const pallets = Object.entries(PALLETS).map(([key, p]) => ({
+  key,
+  label: p.label,
+  length: p.length,
+  width: p.width,
+  deckHeight: p.deckHeight,
+}));
+const equipment = Object.entries(EQUIPMENT).map(([key, e]) => ({
+  key,
+  label: e.label,
+  length: e.length,
+  width: e.width,
+  height: e.height,
+  note: e.note,
+}));
+---
+
+<div class="tool" data-pl>
+  <div class="tool-head">
+    <span>Pallet and load calculator</span>
+    <span class="hint">Cartons per pallet, pallets per load</span>
+  </div>
+
+  <div class="tool-body">
+    <h3 style="margin-top:0;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-2)">
+      1. Your carton
+    </h3>
+    <div class="field-row">
+      <div class="field">
+        <label for="pl-cl">Carton length (in)</label>
+        <input id="pl-cl" type="number" inputmode="decimal" min="0" step="any" value="12" />
+      </div>
+      <div class="field">
+        <label for="pl-cw">Carton width (in)</label>
+        <input id="pl-cw" type="number" inputmode="decimal" min="0" step="any" value="12" />
+      </div>
+      <div class="field">
+        <label for="pl-ch">Carton height (in)</label>
+        <input id="pl-ch" type="number" inputmode="decimal" min="0" step="any" value="12" />
+      </div>
+      <div class="field">
+        <label for="pl-max">Max loaded height (in)</label>
+        <input id="pl-max" type="number" inputmode="decimal" min="1" step="any" value="60" />
+      </div>
+    </div>
+
+    <h3 style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-2)">
+      2. Pallet and equipment
+    </h3>
+    <div class="field-row" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="field">
+        <label for="pl-pallet">Pallet</label>
+        <select id="pl-pallet">
+          {pallets.map((p) => <option value={p.key}>{p.label}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="pl-equip">Loading into</label>
+        <select id="pl-equip">
+          {equipment.map((e) => <option value={e.key}>{e.label}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label id="pl-stack-label">Pallets stackable</label>
+        <div class="unit-toggle" role="group" aria-labelledby="pl-stack-label">
+          <button type="button" data-plstack data-value="no" aria-pressed="true">No</button>
+          <button type="button" data-plstack data-value="yes" aria-pressed="false">Yes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result" data-pl-result hidden>
+    <div class="result-top">
+      <div>
+        <span class="result-label">Cartons per pallet</span>
+        <span class="result-class" style="font-size:clamp(1.9rem,1.4rem + 1.8vw,2.6rem)" data-plout="perpallet">—</span>
+      </div>
+      <div>
+        <span class="result-label">Layers × per layer</span>
+        <span class="result-figure" data-plout="layers">—</span>
+      </div>
+      <div>
+        <span class="result-label">Loaded height</span>
+        <span class="result-figure" data-plout="height">—</span>
+      </div>
+    </div>
+
+    <div class="result-top" style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)">
+      <div>
+        <span class="result-label">Pallets per load</span>
+        <span class="result-class" style="font-size:clamp(1.9rem,1.4rem + 1.8vw,2.6rem)" data-plout="pallets">—</span>
+      </div>
+      <div>
+        <span class="result-label">Layout</span>
+        <span class="result-figure" data-plout="layout">—</span>
+      </div>
+      <div>
+        <span class="result-label">Cartons per load</span>
+        <span class="result-figure" data-plout="totalcartons">—</span>
+      </div>
+    </div>
+
+    <div data-plout="note"></div>
+  </div>
+
+  <div class="result" data-pl-error hidden>
+    <p class="note warn" style="margin:0" data-plout="error">—</p>
+  </div>
+</div>
+
+<script define:vars={{ pallets, equipment }}>
+  document.querySelectorAll('[data-pl]').forEach((root) => {
+    const out = (n) => root.querySelector(`[data-plout="${n}"]`);
+    const el = (id) => root.querySelector(id);
+    const result = root.querySelector('[data-pl-result]');
+    const errBox = root.querySelector('[data-pl-error]');
+    let stackable = false;
+
+    const fmt = (n) => n.toLocaleString('en-US');
+
+    function floorFit(unit, floor) {
+      const opt = (l, w, orientation) => {
+        const perRow = Math.floor(floor.width / w);
+        const rows = Math.floor(floor.length / l);
+        return { perRow, rows, total: perRow * rows, orientation, l, w };
+      };
+      const a = opt(unit.length, unit.width, 'lengthwise');
+      const b = opt(unit.width, unit.length, 'crosswise');
+      return b.total > a.total ? b : a;
+    }
+
+    function compute() {
+      const cl = Number.parseFloat(el('#pl-cl').value);
+      const cw = Number.parseFloat(el('#pl-cw').value);
+      const ch = Number.parseFloat(el('#pl-ch').value);
+      const max = Number.parseFloat(el('#pl-max').value);
+      const pallet = pallets.find((p) => p.key === el('#pl-pallet').value);
+      const equip = equipment.find((e) => e.key === el('#pl-equip').value);
+
+      if (![cl, cw, ch, max].every((v) => Number.isFinite(v) && v > 0)) {
+        result.hidden = true;
+        errBox.hidden = false;
+        out('error').textContent = 'Every carton dimension and the maximum height need a number greater than zero.';
+        return;
+      }
+
+      const layerFit = floorFit({ length: cl, width: cw }, pallet);
+      const usable = max - pallet.deckHeight;
+      const layers = Math.max(0, Math.floor(usable / ch));
+      const perPallet = layerFit.total * layers;
+      const loadedHeight = pallet.deckHeight + layers * ch;
+
+      if (perPallet === 0) {
+        result.hidden = true;
+        errBox.hidden = false;
+        out('error').textContent =
+          layerFit.total === 0
+            ? `A ${cl} × ${cw} in carton does not fit on a ${pallet.label} pallet in either orientation.`
+            : `A ${ch} in carton does not fit under a ${max} in maximum height once the ${pallet.deckHeight} in pallet deck is counted.`;
+        return;
+      }
+
+      errBox.hidden = true;
+      result.hidden = false;
+
+      const palletFit = floorFit(pallet, equip);
+      const tiers = stackable ? Math.max(1, Math.floor(equip.height / loadedHeight)) : 1;
+      const palletsTotal = palletFit.total * tiers;
+
+      out('perpallet').textContent = fmt(perPallet);
+      out('layers').textContent = `${layers} × ${layerFit.total}`;
+      out('height').textContent = `${loadedHeight.toFixed(1)} in`;
+      out('pallets').textContent = fmt(palletsTotal);
+      out('layout').textContent = `${palletFit.perRow} across × ${palletFit.rows} rows${tiers > 1 ? ` × ${tiers} tiers` : ''}`;
+      out('totalcartons').textContent = fmt(perPallet * palletsTotal);
+
+      const unused = Math.max(0, max - loadedHeight);
+      const headroom = equip.height - tiers * loadedHeight;
+      const notes = [];
+
+      if (unused >= ch) {
+        notes.push(
+          `<p class="note good">There is ${unused.toFixed(1)} in of unused height under your ` +
+            `${max} in cap — enough for another layer. Raising the cap would add ` +
+            `${layerFit.total} cartons per pallet.</p>`,
+        );
+      }
+
+      if (!stackable && headroom >= loadedHeight) {
+        notes.push(
+          `<p class="note plain">The ${equip.label.toLowerCase()} has ${headroom.toFixed(0)} in ` +
+            `of headroom above these pallets — room for a second tier. If the freight can take ` +
+            `weight on top, switching to stackable doubles the load.</p>`,
+        );
+      }
+
+      notes.push(
+        `<p class="note plain"><strong>How this is calculated.</strong> Pallets are laid in one ` +
+          `orientation throughout (${palletFit.orientation}), whichever of the two fits more. ` +
+          `Mixing orientations within a load can fit more — a 20 ft container takes 10 standard ` +
+          `pallets that way against the 8 counted here — so treat this as a conservative floor. ` +
+          `${equip.note}</p>`,
+      );
+
+      out('note').innerHTML = notes.join('');
+    }
+
+    root.querySelectorAll('[data-plstack]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stackable = btn.dataset.value === 'yes';
+        root
+          .querySelectorAll('[data-plstack]')
+          .forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        compute();
+      });
+    });
+
+    root.querySelectorAll('input').forEach((i) => i.addEventListener('input', compute));
+    root.querySelectorAll('select').forEach((s) => s.addEventListener('change', compute));
+    compute();
+  });
+</script>

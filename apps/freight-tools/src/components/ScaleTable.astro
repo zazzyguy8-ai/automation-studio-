@@ -1,4 +1,5 @@
 ---
+import { href } from '../site.js';
 import { DENSITY_SCALE, describeBand, formatClass } from '../lib/freight.ts';
 
 interface Props {
@@ -49,7 +50,7 @@ const examples: Record<number, string> = {
               {describeBand(band)}
             </th>
             <td class="num">
-              <a href={`/freight-class/${formatClass(band.freightClass).replace('.', '-')}/`}>
+              <a href={href(`/freight-class/${formatClass(band.freightClass).replace('.', '-')}/`)}>
                 {formatClass(band.freightClass)}
               </a>
             </td>

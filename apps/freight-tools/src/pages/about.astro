@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site.js';
+import { SITE, href } from '../site.js';
 ---
 
 <Base
@@ -48,7 +48,7 @@ import { SITE } from '../site.js';
   <h2>Corrections</h2>
   <p>
     If something here is wrong, it should be fixed. The density scale is stated with its effective
-    date and source on the <a href="/methodology/">methodology page</a> so that any error is
+    date and source on the <a href={href('/methodology/')}>methodology page</a> so that any error is
     checkable rather than a matter of trust. Write to
     <a href={`mailto:${SITE.operator.email}`}>{SITE.operator.email}</a>.
   </p>

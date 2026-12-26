@@ -1,4 +1,5 @@
 ---
+import { href } from '../../site.js';
 import Base from '../../layouts/Base.astro';
 import ChargeableWeight from '../../components/ChargeableWeight.astro';
 ---
@@ -43,6 +44,6 @@ import ChargeableWeight from '../../components/ChargeableWeight.astro';
   </div>
 
   <p>
-    <a href="/">For US domestic LTL you want freight class instead →</a>
+    <a href={href('/')}>For US domestic LTL you want freight class instead →</a>
   </p>
 </Base>

@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --experimental-strip-types --test src/lib/*.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/*.test.ts",
+    "check-links": "node scripts/check-links.mjs",
+    "verify": "npm test && npm run build && npm run check-links"
   },
   "dependencies": {
     "astro": "^5.1.1",

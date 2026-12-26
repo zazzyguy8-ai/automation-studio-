@@ -1,4 +1,5 @@
 ---
+import { href } from '../site.js';
 import Base from '../layouts/Base.astro';
 import ClassCalculator from '../components/ClassCalculator.astro';
 
@@ -93,5 +94,5 @@ const schema = [
     classification desk is the practical one.
   </p>
 
-  <p><a href="/freight-class-chart/">Full density chart →</a></p>
+  <p><a href={href('/freight-class-chart/')}>Full density chart →</a></p>
 </Base>

@@ -1,4 +1,5 @@
 ---
+import { href } from '../../site.js';
 import Base from '../../layouts/Base.astro';
 import LinearFeet from '../../components/LinearFeet.astro';
 ---
@@ -45,5 +46,5 @@ import LinearFeet from '../../components/LinearFeet.astro';
     stacked, ends in a rebill.
   </p>
 
-  <p><a href="/">Freight class calculator →</a></p>
+  <p><a href={href('/')}>Freight class calculator →</a></p>
 </Base>

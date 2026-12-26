@@ -1,4 +1,5 @@
 ---
+import { href } from '../site.js';
 import Base from '../layouts/Base.astro';
 import ClassCalculator from '../components/ClassCalculator.astro';
 import ScaleTable from '../components/ScaleTable.astro';
@@ -131,18 +132,18 @@ const schema = [
       <div class="card">
         <h2>Other calculators</h2>
         <ul>
-          <li><a href="/tools/density-calculator/">Density only</a></li>
-          <li><a href="/tools/chargeable-weight-calculator/">Chargeable / dimensional weight</a></li>
-          <li><a href="/tools/linear-feet-calculator/">Linear feet and the 12-foot rule</a></li>
+          <li><a href={href('/tools/density-calculator/')}>Density only</a></li>
+          <li><a href={href('/tools/chargeable-weight-calculator/')}>Chargeable / dimensional weight</a></li>
+          <li><a href={href('/tools/linear-feet-calculator/')}>Linear feet and the 12-foot rule</a></li>
         </ul>
       </div>
       <div class="card">
         <h2>Reference</h2>
         <ul>
-          <li><a href="/freight-class-chart/">Full freight class chart</a></li>
-          <li><a href="/what-is-freight-class/">What freight class is</a></li>
-          <li><a href="/how-to-calculate-freight-class/">Step by step, with examples</a></li>
-          <li><a href="/freight-class/">Every class, one page each</a></li>
+          <li><a href={href('/freight-class-chart/')}>Full freight class chart</a></li>
+          <li><a href={href('/what-is-freight-class/')}>What freight class is</a></li>
+          <li><a href={href('/how-to-calculate-freight-class/')}>Step by step, with examples</a></li>
+          <li><a href={href('/freight-class/')}>Every class, one page each</a></li>
         </ul>
       </div>
       <div class="card">

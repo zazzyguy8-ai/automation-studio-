@@ -1,4 +1,5 @@
 ---
+import { href } from '../../site.js';
 import Base from '../../layouts/Base.astro';
 import ClassCalculator from '../../components/ClassCalculator.astro';
 ---
@@ -37,7 +38,7 @@ import ClassCalculator from '../../components/ClassCalculator.astro';
   </p>
 
   <p>
-    <a href="/">Get the estimated class as well →</a> &nbsp;·&nbsp;
-    <a href="/freight-class-chart/">See the full density chart →</a>
+    <a href={href('/')}>Get the estimated class as well →</a> &nbsp;·&nbsp;
+    <a href={href('/freight-class-chart/')}>See the full density chart →</a>
   </p>
 </Base>

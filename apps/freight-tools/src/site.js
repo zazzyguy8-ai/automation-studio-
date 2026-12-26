@@ -9,9 +9,12 @@
 export const SITE = {
   name: 'FreightClass Tools',
   shortName: 'FreightClass',
-  // Placeholder until the domain is registered. Changing this one line
-  // re-points canonicals, the sitemap and structured data.
-  url: 'https://freightclass.tools',
+  // Host origin. GitHub Pages serves this repo's project site under /base,
+  // so the two are kept separate: changing them re-points canonicals, the
+  // sitemap, structured data and every internal link.
+  url: 'https://zazzyguy8-ai.github.io',
+  /** Sub-path the site is served from. '' when it owns the whole origin. */
+  base: '/automation-studio-',
   tagline: 'Freight class, density and chargeable weight, calculated correctly.',
   description:
     'Free LTL freight tools built on the current NMFTA density scale: freight class, density, dimensional weight and linear feet. No signup, no quote wall.',
@@ -21,7 +24,8 @@ export const SITE = {
   operator: {
     name: 'Friedmann Media s.r.o.',
     country: 'Slovakia',
-    email: 'hello@freightclass.tools',
+    // A role address on the site's own domain, never a personal inbox.
+    email: 'contact@example.com',
   },
   adsense: {
     /** e.g. 'ca-pub-1234567890123456'. Empty disables all ad markup. */
@@ -43,3 +47,14 @@ export const NAV = [
 ];
 
 export const UPDATED = '2026-12-26';
+
+/**
+ * Prefix an internal path with the base the site is served from.
+ * Every internal link goes through this, so moving the site to its own domain
+ * is a one-line change rather than a find-and-replace across every page.
+ */
+export const href = (path) => {
+  const base = SITE.base.replace(/\/$/, '');
+  if (!path.startsWith('/')) return path;
+  return `${base}${path}` || '/';
+};

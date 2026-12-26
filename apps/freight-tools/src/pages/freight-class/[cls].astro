@@ -1,4 +1,5 @@
 ---
+import { href } from '../../site.js';
 import Base from '../../layouts/Base.astro';
 import ClassCalculator from '../../components/ClassCalculator.astro';
 import ScaleTable from '../../components/ScaleTable.astro';
@@ -105,7 +106,7 @@ const schema = [
     {
       denser ? (
         <>
-          Denser freight rates <a href={`/freight-class/${denser.slug}/`}>class {formatClass(denser.freightClass)}</a>,
+          Denser freight rates <a href={href(`/freight-class/${denser.slug}/`)}>class {formatClass(denser.freightClass)}</a>,
           which is cheaper.
         </>
       ) : (
@@ -116,7 +117,7 @@ const schema = [
     {
       lighter ? (
         <>
-          Lighter, bulkier freight rates <a href={`/freight-class/${lighter.slug}/`}>class {formatClass(lighter.freightClass)}</a>,
+          Lighter, bulkier freight rates <a href={href(`/freight-class/${lighter.slug}/`)}>class {formatClass(lighter.freightClass)}</a>,
           which costs more.
         </>
       ) : (
@@ -134,5 +135,5 @@ const schema = [
     your carrier before committing a class to a bill of lading.
   </div>
 
-  <p><a href="/freight-class/">All classes →</a> &nbsp;·&nbsp; <a href="/">Calculator →</a></p>
+  <p><a href={href('/freight-class/')}>All classes →</a> &nbsp;·&nbsp; <a href={href('/')}>Calculator →</a></p>
 </Base>

@@ -1,0 +1,61 @@
+name: Deploy freight tools site
+
+on:
+  push:
+    branches: [claude/dreamy-curie-q7zorj]
+    paths:
+      - 'apps/freight-tools/**'
+      - '.github/workflows/deploy-freight-tools.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a running deploy finish rather than cancelling it mid-publish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/freight-tools
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/freight-tools/package-lock.json
+
+      - run: npm ci
+
+      # The density scale is the product. A build that ships a wrong class is
+      # worse than no deploy at all, so the tests gate the publish.
+      - run: npm test
+
+      - run: npm run build
+
+      - name: Verify no internal link 404s under the Pages sub-path
+        run: node scripts/check-links.mjs
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/freight-tools/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

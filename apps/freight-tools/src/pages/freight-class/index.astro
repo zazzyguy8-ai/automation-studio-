@@ -1,4 +1,5 @@
 ---
+import { href } from '../../site.js';
 import Base from '../../layouts/Base.astro';
 import { CLASS_PROFILES, weightRangeOnPallet } from '../../lib/classes.ts';
 import { describeBand, formatClass } from '../../lib/freight.ts';
@@ -22,7 +23,7 @@ import { describeBand, formatClass } from '../../lib/freight.ts';
         const r = weightRangeOnPallet(p.band);
         return (
           <li>
-            <a href={`/freight-class/${p.slug}/`}>
+            <a href={href(`/freight-class/${p.slug}/`)}>
               <strong>Class {formatClass(p.freightClass)}</strong>
               <span>
                 {describeBand(p.band)}
@@ -43,5 +44,5 @@ import { describeBand, formatClass } from '../../lib/freight.ts';
     density scale, and dense freight is what carriers want.
   </p>
 
-  <p><a href="/freight-class-chart/">See the whole scale as one chart →</a></p>
+  <p><a href={href('/freight-class-chart/')}>See the whole scale as one chart →</a></p>
 </Base>

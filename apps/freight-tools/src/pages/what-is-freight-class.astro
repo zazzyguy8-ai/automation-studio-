@@ -1,4 +1,5 @@
 ---
+import { href } from '../site.js';
 import Base from '../layouts/Base.astro';
 import ScaleTable from '../components/ScaleTable.astro';
 ---
@@ -73,7 +74,7 @@ import ScaleTable from '../components/ScaleTable.astro';
   </p>
 
   <p>
-    <a href="/">Calculate your class →</a> &nbsp;·&nbsp;
-    <a href="/how-to-calculate-freight-class/">See it worked through step by step →</a>
+    <a href={href('/')}>Calculate your class →</a> &nbsp;·&nbsp;
+    <a href={href('/how-to-calculate-freight-class/')}>See it worked through step by step →</a>
   </p>
 </Base>
