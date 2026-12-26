@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../site.js';
+import { PALLETS, EQUIPMENT, floorFit } from '../lib/loading.ts';
+
+// Every figure below is computed from the same tested module the calculators
+// use, so the reference tables cannot drift from the tools.
+const cm = (inches: number) => Math.round(inches * 2.54 * 10) / 10;
+// Short display names; PALLETS.label carries the dimensions, which are
+// already their own columns here.
+const NAMES: Record<string, string> = {
+  us48x40: 'US standard',
+  euro: 'Euro EUR-1',
+  eur2: 'Euro EUR-2',
+  us48x48: 'US square',
+};
+const rows = Object.entries(PALLETS).map(([key, p]) => ({
+  key,
+  label: NAMES[key] ?? p.label,
+  length: p.length,
+  width: p.width,
+  deckHeight: p.deckHeight,
+  sqft: Math.round((p.length * p.width) / 144 * 100) / 100,
+  inVan: floorFit(p, EQUIPMENT.trailer53).total,
+  in40: floorFit(p, EQUIPMENT.container40).total,
+}));
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Standard pallet sizes and how many fit in a trailer or container',
+  about: 'Pallet dimensions',
+}];
+---
+
+<Base
+  title="Standard Pallet Sizes (and How Many Fit in a Trailer)"
+  description="Standard pallet dimensions in inches and centimetres: the US 48x40, Euro EUR-1 and EUR-2, and the 48x48, with deck heights, footprints, and how many of each fit in a 53 ft trailer and a 40 ft container."
+  schema={schema}
+  wide
+>
+  <h1>Standard pallet sizes</h1>
+  <p class="lede">
+    Four pallets cover most freight. Their differences look small and matter a lot, because a
+    couple of inches decides whether two fit side by side across a trailer.
+  </p>
+
+  <div class="table-scroll">
+    <table>
+      <caption>Footprints and fit. Pallet counts are single-orientation floor loading, calculated the same way as the pallet calculator.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Pallet</th>
+          <th scope="col" class="num">Inches</th>
+          <th scope="col" class="num">Centimetres</th>
+          <th scope="col" class="num">Deck height</th>
+          <th scope="col" class="num">Sq ft</th>
+          <th scope="col" class="num">53 ft van</th>
+          <th scope="col" class="num">40 ft box</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem">{r.label}</th>
+            <td class="num">{r.length} × {r.width}</td>
+            <td class="num">{cm(r.length)} × {cm(r.width)}</td>
+            <td class="num">{r.deckHeight} in</td>
+            <td class="num">{r.sqft}</td>
+            <td class="num">{r.inVan}</td>
+            <td class="num">{r.in40}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>The US 48 × 40</h2>
+  <p>
+    Roughly a third of all new pallets made in North America, and the one the grocery trade
+    standardised on. Two of them sit across a 98-inch trailer with the 40-inch side forward, which
+    is why the dimension is what it is. A standard deck is about 5.5&nbsp;inches tall, and that
+    height counts towards your loaded height and your freight class.
+  </p>
+
+  <h2>The Euro EUR-1, 120 × 80 cm</h2>
+  <p>
+    The European standard, 47.2 × 31.5&nbsp;inches. It is narrower than the US pallet, which suits
+    European lorries and doorways but wastes space in a 98-inch American trailer: three across
+    needs 94.5&nbsp;inches, so they fit, but awkwardly. If you are importing on EUR-1 pallets and
+    cross-docking to domestic LTL, expect to lose deck efficiency.
+  </p>
+
+  <h2>The EUR-2, 120 × 100 cm</h2>
+  <p>
+    47.2 × 39.4&nbsp;inches, near enough the US footprint to behave like it. This is the one that
+    travels between the two systems with the least friction.
+  </p>
+
+  <h2>The 48 × 48</h2>
+  <p>
+    Square, common for drums and for freight that needs turning without changing its footprint.
+    Only two fit across a trailer and they waste the remaining two inches, so it is chosen for the
+    load rather than for the deck.
+  </p>
+
+  <h2>Why the pallet counts here look low</h2>
+  <p>
+    These are single-orientation figures: every pallet laid the same way round. Mixing
+    orientations fits more — the familiar "10 pallets in a 20&nbsp;ft container" needs one turned
+    beside one straight — but it is not something to assume before you have seen the load plan.
+    Treat the table as a floor that a good loader will beat.
+  </p>
+
+  <h2>What this costs you in freight class</h2>
+  <p>
+    The pallet is part of the shipment. Its 5.5&nbsp;inches of height and its 35 to 50&nbsp;pounds
+    both go into the density calculation, and leaving them out is a common way to declare a class
+    the carrier then corrects.
+  </p>
+
+  <p>
+    <a href={href('/tools/pallet-calculator/')}>Pallet and load calculator →</a> &nbsp;·&nbsp;
+    <a href={href('/')}>Freight class calculator →</a> &nbsp;·&nbsp;
+    <a href={href('/trailer-dimensions/')}>Trailer dimensions →</a>
+  </p>
+</Base>

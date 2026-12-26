@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../site.js';
+import { EQUIPMENT, PALLETS, floorFit } from '../lib/loading.ts';
+
+const ft = (inches: number) => `${Math.floor(inches / 12)}' ${Math.round(inches % 12)}"`;
+const m = (inches: number) => (Math.round(inches * 2.54) / 100).toFixed(2);
+const keys = ['container20', 'container40', 'container40hc'] as const;
+const rows = keys.map((k) => {
+  const e = EQUIPMENT[k];
+  const cuft = Math.round((e.length * e.width * e.height) / 1728);
+  return {
+    label: e.label,
+    e,
+    cuft,
+    cbm: Math.round(cuft * 0.0283168 * 10) / 10,
+    us: floorFit(PALLETS.us48x40, e).total,
+    euro: floorFit(PALLETS.euro, e).total,
+  };
+});
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Shipping container dimensions: 20 ft, 40 ft and 40 ft high cube',
+}];
+---
+
+<Base
+  title="Shipping Container Dimensions: 20 ft, 40 ft and High Cube"
+  description="Internal dimensions, cubic capacity and pallet counts for 20 ft, 40 ft and 40 ft high cube dry containers, in feet, metres and cubic metres, with the reason the usual pallet figures assume mixed orientations."
+  schema={schema}
+  wide
+>
+  <h1>Shipping container dimensions</h1>
+  <p class="lede">
+    Internal dimensions, not external. The steel is a couple of inches thick on each side and the
+    difference is what decides whether your pallets fit.
+  </p>
+
+  <div class="table-scroll">
+    <table>
+      <caption>Typical internal dimensions for standard dry boxes. Individual containers vary by a little; measure if a load is tight.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Container</th>
+          <th scope="col" class="num">Length</th>
+          <th scope="col" class="num">Width</th>
+          <th scope="col" class="num">Height</th>
+          <th scope="col" class="num">Cu ft</th>
+          <th scope="col" class="num">CBM</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem">{r.label}</th>
+            <td class="num">{ft(r.e.length)} / {m(r.e.length)} m</td>
+            <td class="num">{ft(r.e.width)} / {m(r.e.width)} m</td>
+            <td class="num">{ft(r.e.height)} / {m(r.e.height)} m</td>
+            <td class="num">{r.cuft.toLocaleString('en-US')}</td>
+            <td class="num">{r.cbm}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pallets per container</h2>
+  <div class="table-scroll">
+    <table>
+      <caption>Single-orientation floor loading: every pallet laid the same way round. See the caveat below.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Container</th>
+          <th scope="col" class="num">US 48 × 40</th>
+          <th scope="col" class="num">Euro 120 × 80</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem">{r.label}</th>
+            <td class="num">{r.us}</td>
+            <td class="num">{r.euro}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Why this says 8 US pallets in a 20 ft and not 10.</strong> Ten is the figure everyone
+    quotes, and it is achievable — but only by mixing orientations. The internal width is about
+    92&nbsp;inches. Two 48-inch pallet sides need 96 and will not go. One pallet turned
+    40&nbsp;inches across beside one at 48&nbsp;inches comes to 88 and fits. The table gives the
+    single-orientation number because it is the one that holds when you have not seen the load
+    plan.
+  </div>
+
+  <h2>Standard 40 ft or high cube</h2>
+  <p>
+    They share a footprint. The high cube adds about a foot of internal height, roughly
+    {rows[2].cuft - rows[1].cuft} extra cubic feet, for freight that cubes out before it weighs
+    out. If you are shipping anything light and bulky the high cube is usually worth the premium;
+    if you are shipping dense goods it is wasted money, because you will hit the weight limit with
+    the box half empty.
+  </p>
+
+  <h2>What the table does not tell you</h2>
+  <ul>
+    <li>
+      <strong>Door openings are smaller than the interior</strong>, typically a few inches
+      narrower and lower. A load that fits the box may not fit through the doors.
+    </li>
+    <li>
+      <strong>Payload limits bite before volume does</strong> for dense cargo, and road weight
+      limits on the drayage leg are often stricter than the container's own rating.
+    </li>
+    <li>
+      <strong>Individual containers vary.</strong> These are typical figures for standard dry
+      boxes. Reefers, open tops and flat racks are different, and a reefer loses significant
+      internal space to the machinery.
+    </li>
+  </ul>
+
+  <p>
+    <a href={href('/tools/pallet-calculator/')}>Work out your own load →</a> &nbsp;·&nbsp;
+    <a href={href('/pallet-sizes/')}>Pallet sizes →</a> &nbsp;·&nbsp;
+    <a href={href('/trailer-dimensions/')}>Trailer dimensions →</a>
+  </p>
+</Base>

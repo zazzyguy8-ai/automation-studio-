@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../site.js';
+import { EQUIPMENT, PALLETS, floorFit } from '../lib/loading.ts';
+
+const ft = (inches: number) => `${Math.floor(inches / 12)}' ${Math.round(inches % 12)}"`;
+const keys = ['trailer53', 'trailer48'] as const;
+const rows = keys.map((k) => {
+  const e = EQUIPMENT[k];
+  const fit = floorFit(PALLETS.us48x40, e);
+  const straight = Math.floor(e.width / 40) * Math.floor(e.length / 48);
+  return {
+    e,
+    cuft: Math.round((e.length * e.width * e.height) / 1728),
+    best: fit.total,
+    straight,
+    orientation: fit.orientation,
+  };
+});
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Dry van trailer dimensions and pallet capacity',
+}];
+---
+
+<Base
+  title="Trailer Dimensions: 53 ft and 48 ft Dry Van Capacity"
+  description="Internal dimensions and pallet capacity for 53 ft and 48 ft dry van trailers, including why a 53 ft trailer holds 30 pallets turned rather than the 26 usually quoted."
+  schema={schema}
+  wide
+>
+  <h1>Dry van trailer dimensions</h1>
+  <p class="lede">
+    A 53&nbsp;ft trailer holds 26 pallets or 30, depending on which way round you load them. Both
+    numbers are correct and the difference is worth money.
+  </p>
+
+  <div class="table-scroll">
+    <table>
+      <caption>Typical internal loading dimensions. Trailers vary between makes and ages.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Trailer</th>
+          <th scope="col" class="num">Length</th>
+          <th scope="col" class="num">Width</th>
+          <th scope="col" class="num">Height</th>
+          <th scope="col" class="num">Cu ft</th>
+          <th scope="col" class="num">Pallets straight</th>
+          <th scope="col" class="num">Pallets turned</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem">{r.e.label}</th>
+            <td class="num">{ft(r.e.length)}</td>
+            <td class="num">{r.e.width}"</td>
+            <td class="num">{r.e.height}"</td>
+            <td class="num">{r.cuft.toLocaleString('en-US')}</td>
+            <td class="num">{r.straight}</td>
+            <td class="num">{r.best}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Straight or turned</h2>
+  <p>
+    Load a US 48 × 40 pallet <strong>straight</strong> — 40-inch side across the trailer — and two
+    fit side by side in rows 48&nbsp;inches deep. A 630-inch deck takes 13 such rows, so 26
+    pallets.
+  </p>
+  <p>
+    <strong>Turn</strong> them so the 48-inch side runs across and the rows are only
+    40&nbsp;inches deep. Two 48-inch sides need 96&nbsp;inches and the trailer is about 98, so
+    they still fit two across — and now you get 15 rows. That is
+    <strong>{rows[0].best} pallets</strong>, four more, for nothing but orientation.
+  </p>
+  <p>
+    Whether you can use it depends on the freight: overhang, forklift access and whether the
+    cartons tolerate being turned. But it is worth asking before paying for a second truck.
+  </p>
+
+  <h2>The 48 ft trailer</h2>
+  <p>
+    Shorter deck, same width. It survives mostly on routes and docks where a 53 cannot manoeuvre.
+    If you are offered one at the same price as a 53, you are losing
+    {rows[0].best - rows[1].best} pallet positions.
+  </p>
+
+  <h2>Weight limits usually bite first</h2>
+  <p>
+    A 53&nbsp;ft van cubes out at around 30 pallets but will rarely carry 30 heavy ones. US
+    highway limits put the typical maximum payload near 42,000 to 45,000&nbsp;pounds, which is
+    about 1,400&nbsp;pounds per pallet position at 30 positions. Dense freight hits that long
+    before the deck fills, which is exactly why LTL prices on density rather than space.
+  </p>
+
+  <h2>Height, and the door</h2>
+  <p>
+    Internal height runs about {rows[0].e.height}&nbsp;inches, but the door opening is lower,
+    usually by several inches. A load built to the roof will not go through the back. Build to
+    the door, not to the ceiling.
+  </p>
+
+  <p>
+    <a href={href('/tools/pallet-calculator/')}>Pallet and load calculator →</a> &nbsp;·&nbsp;
+    <a href={href('/tools/linear-feet-calculator/')}>Linear feet and the 12-foot rule →</a> &nbsp;·&nbsp;
+    <a href={href('/shipping-container-dimensions/')}>Container dimensions →</a>
+  </p>
+</Base>

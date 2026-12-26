@@ -89,3 +89,55 @@ Identity-verified accounts cannot be created by an agent. AdSense address
 verification arrives by post and can take 2-4 weeks, so it goes first.
 
 Running cost: about $12/year for the domain, $0 hosting on free tiers.
+
+---
+
+## Revised monetization, 26 December 2026
+
+The original plan led with display ads and treated the paid tier as later
+upside. Two findings reverse that order.
+
+**Ezoic is no longer available to a new site.** Sites added after
+19 February 2026 need roughly 250,000 monthly users to join directly; smaller
+publishers are routed to its Incubator. Mediavine needs 50,000 sessions. That
+leaves AdSense as the only realistic network for a site of this age, at a
+typical $3–12 RPM rather than the $10–25 an Ezoic-class network pays.
+
+**So the ad path needs traffic we will not have by March.** At $8 RPM, $100 a
+month is about 12,500 monthly pageviews. For a site that is not yet indexed,
+that is not a three-month outcome. Stating it plainly now is better than
+discovering it at the deadline.
+
+**The paid tier needs roughly a tenth of that.** $100/month is four customers
+at $25. A site drawing 1,000–2,000 monthly visitors with a 0.3–0.5% conversion
+to a paid plan reaches four customers; the same traffic earns $8–16 in ads.
+The paid tier is therefore the primary route to the target, not the upside.
+
+### What that changes
+
+- The free tools are the funnel, not the product. The bulk CSV classifier is
+  the demonstration; the paid tier is API access, larger batches and a saved
+  SKU library.
+- Ads stay, because they cost nothing to run once approved and they compound
+  with the content. They are no longer the plan.
+- Lead generation is worth testing: brokers reportedly pay $150–500 for a
+  booked shipper appointment, and affiliate programmes in adjacent freight
+  services advertise around $25 per lead. Four qualified leads a month would
+  match the target. This needs a partner, so it needs the owner.
+
+### What is still blocked on the owner
+
+1. **Enabling GitHub Pages** — one dropdown. Nothing is indexed until then,
+   and every path above depends on traffic.
+2. **A reachable contact address** for the site. `contact@example.com` is a
+   placeholder; ad networks require a real one, and a paid tier needs somewhere
+   for customers to write.
+3. **Stripe**, when the paid tier is ready. Identity-verified, as all payment
+   processing is.
+
+### Honest odds, revised
+
+Ads alone to $100/month by late March 2027: low, perhaps 10%. Paid tier plus
+ads: materially better, but it depends on the site being live within days
+rather than weeks, because indexing is the long pole and nothing else starts
+until it does.
