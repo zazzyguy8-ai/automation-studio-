@@ -205,6 +205,52 @@ await page.waitForTimeout(250);
 const metricClass = await page.locator('[data-bout="rows"] tr').first().locator('td').nth(5).innerText();
 ok('metric input matches the imperial class', metricClass === '100', metricClass);
 
+// ---------- reverse calculator ----------
+console.log('\nWeight needed for a class');
+await page.goto(`${BASE}/freight-class-chart/`, { waitUntil: 'networkidle' });
+// Rows are read as a grid: hasText matches a row's concatenated text, which
+// makes "50" match any row containing it.
+const twGrid = () =>
+  page.locator('[data-tout="rows"] tr').evaluateAll((trs) =>
+    trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => td.textContent.trim())));
+const needFor = async (cls) => {
+  const row = (await twGrid()).find((r) => r[0] === String(cls));
+  return row ? row[1] : `no row for class ${cls}`;
+};
+
+ok('lists all 13 bands', (await twGrid()).length === 13, String((await twGrid()).length));
+
+// 48x40x48 is 53.33 cu ft, so class 50 starts at 50 pcf x 53.33 = 2,667 lb.
+ok('class 50 needs 2,667 lb on a standard pallet', (await needFor(50)) === '2,667 lb', await needFor(50));
+ok('class 100 needs 427 lb', (await needFor(100)) === '427 lb', await needFor(100));
+ok('the bottom band needs no minimum', (await needFor(400)) === 'any weight', await needFor(400));
+
+await page.click('[data-tunit="cm"]');
+await page.fill('#tw-l', '121.92');
+await page.fill('#tw-w', '101.6');
+await page.fill('#tw-h', '121.92');
+await page.waitForTimeout(150);
+ok('metric gives the same pallet in kg', (await needFor(100)) === '194 kg', await needFor(100));
+
+await page.click('[data-tunit="in"]');
+await page.fill('#tw-l', '48');
+await page.fill('#tw-w', '40');
+await page.fill('#tw-h', '48');
+await page.fill('#tw-p', '2');
+await page.waitForTimeout(150);
+ok('two pieces double the weight needed', (await needFor(100)) === '853 lb', await needFor(100));
+
+await page.fill('#tw-l', '0');
+await page.waitForTimeout(150);
+ok('a zero dimension asks for a real one', /greater than zero/.test(await page.locator('[data-tout="volume"]').innerText()));
+
+await page.goto(`${BASE}/freight-class/100/`, { waitUntil: 'networkidle' });
+const hlStyle = await page.locator('[data-tout="rows"] tr').evaluateAll((trs) => {
+  const row = trs.find((tr) => tr.querySelector('td')?.textContent.trim() === '100');
+  return row ? row.getAttribute('style') ?? '' : '';
+});
+ok('the class page highlights its own band', hlStyle.includes('accent-wash'), hlStyle);
+
 // ---------- base path integrity ----------
 console.log('\nBase path');
 await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });

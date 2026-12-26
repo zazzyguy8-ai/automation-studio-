@@ -2,6 +2,7 @@
 import { href } from '../site.js';
 import Base from '../layouts/Base.astro';
 import ScaleTable from '../components/ScaleTable.astro';
+import TargetWeight from '../components/TargetWeight.astro';
 import { DENSITY_SCALE, LEGACY_ONLY_CLASSES, formatClass } from '../lib/freight.ts';
 
 const PALLET_CF = 53.33; // 48 x 40 x 48 inches
@@ -67,6 +68,15 @@ const PALLET_CF = 53.33; // 48 x 40 x 48 inches
       </tbody>
     </table>
   </div>
+
+  <h2>Work the chart backwards</h2>
+  <p>
+    The chart answers "what class is this?". The more useful question when you are planning a
+    load is the reverse: how much would it have to weigh to rate at a cheaper class? Consolidating
+    two part-filled pallets into one often moves a shipment two or three bands.
+  </p>
+
+  <TargetWeight />
 
   <h2>The classes that are no longer density outcomes</h2>
   <p>

@@ -1,0 +1,151 @@
+---
+import { DENSITY_SCALE } from '../lib/freight.ts';
+
+interface Props {
+  heading?: string;
+  /** Ring this class in the output, for the per-class pages. */
+  highlight?: number;
+}
+const { heading = 'What weight changes the class?', highlight = null } = Astro.props;
+
+// Serialised from the tested module, so the page and the test suite cannot
+// disagree about where a band begins.
+const scale = DENSITY_SCALE.map((b) => ({
+  freightClass: b.freightClass,
+  minInclusive: b.minInclusive,
+  maxExclusive: b.maxExclusive,
+}));
+---
+
+<div class="tool" data-target>
+  <div class="tool-head">
+    <span>{heading}</span>
+    <span class="hint">Enter the shipment's size; see the weight each class needs.</span>
+  </div>
+
+  <div class="tool-body">
+    <div class="field-row">
+      <div class="field">
+        <label for="tw-l">Length</label>
+        <input id="tw-l" type="number" inputmode="decimal" min="0" step="any" value="48" />
+      </div>
+      <div class="field">
+        <label for="tw-w">Width</label>
+        <input id="tw-w" type="number" inputmode="decimal" min="0" step="any" value="40" />
+      </div>
+      <div class="field">
+        <label for="tw-h">Height</label>
+        <input id="tw-h" type="number" inputmode="decimal" min="0" step="any" value="48" />
+      </div>
+      <div class="field">
+        <label for="tw-p">Pieces</label>
+        <input id="tw-p" type="number" inputmode="numeric" min="1" step="1" value="1" />
+      </div>
+      <div class="field">
+        <label id="tw-unit-label">Units</label>
+        <div class="unit-toggle" role="group" aria-labelledby="tw-unit-label">
+          <button type="button" data-tunit="in" aria-pressed="true">in / lb</button>
+          <button type="button" data-tunit="cm" aria-pressed="false">cm / kg</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result">
+    <p class="note plain" style="margin-top:0" data-tout="volume">—</p>
+    <div class="table-scroll" style="margin-bottom:0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" class="num">Class</th>
+            <th scope="col" class="num">Needs at least</th>
+            <th scope="col">Density band</th>
+          </tr>
+        </thead>
+        <tbody data-tout="rows"></tbody>
+      </table>
+    </div>
+    <p class="meta" style="margin-top:0.7rem">
+      Lower classes cost less to ship, so adding weight to a pallet can lower the bill. The
+      thresholds are the bottom of each density band, so sit a little above one rather than
+      exactly on it.
+    </p>
+  </div>
+</div>
+
+<script define:vars={{ scale, highlight }}>
+  document.querySelectorAll('[data-target]').forEach((root) => {
+    const el = (id) => root.querySelector(`#${id}`);
+    const out = (n) => root.querySelector(`[data-tout="${n}"]`);
+    let unit = 'in';
+
+    const fmt = (n, dp = 0) =>
+      n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+
+    function run() {
+      const l = parseFloat(el('tw-l').value);
+      const w = parseFloat(el('tw-w').value);
+      const h = parseFloat(el('tw-h').value);
+      const pieces = Math.max(1, Math.floor(parseFloat(el('tw-p').value) || 1));
+
+      const tbody = out('rows');
+      tbody.textContent = '';
+
+      if (![l, w, h].every((v) => Number.isFinite(v) && v > 0)) {
+        out('volume').textContent = 'Enter a length, width and height greater than zero.';
+        return;
+      }
+
+      const toIn = unit === 'cm' ? 1 / 2.54 : 1;
+      const cuFt = ((l * toIn) * (w * toIn) * (h * toIn) * pieces) / 1728;
+      const wtLabel = unit === 'cm' ? 'kg' : 'lb';
+      const fromLb = unit === 'cm' ? 0.45359237 : 1;
+
+      out('volume').innerHTML =
+        `<strong>${fmt(cuFt, 2)} cubic feet</strong> across ${pieces} ` +
+        `piece${pieces === 1 ? '' : 's'}. Each class below needs at least this much weight:`;
+
+      // Densest first reads as "cheapest class first", which is the order
+      // someone trying to drop a class wants to scan.
+      for (const band of scale) {
+        const minWeight = band.minInclusive * cuFt * fromLb;
+        const tr = document.createElement('tr');
+
+        const cls = document.createElement('td');
+        cls.className = 'num';
+        cls.textContent = String(band.freightClass);
+
+        const need = document.createElement('td');
+        need.className = 'num';
+        need.textContent =
+          band.minInclusive === 0 ? 'any weight' : `${fmt(minWeight, 0)} ${wtLabel}`;
+
+        const range = document.createElement('td');
+        range.textContent =
+          band.maxExclusive === null
+            ? `${band.minInclusive} pcf and over`
+            : `${band.minInclusive} to under ${band.maxExclusive} pcf`;
+
+        tr.append(cls, need, range);
+        if (highlight !== null && band.freightClass === highlight) {
+          tr.style.background = 'var(--accent-wash)';
+          tr.style.fontWeight = '600';
+        }
+        tbody.append(tr);
+      }
+    }
+
+    root.querySelectorAll('[data-tunit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        unit = btn.dataset.tunit;
+        root
+          .querySelectorAll('[data-tunit]')
+          .forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        run();
+      });
+    });
+
+    root.querySelectorAll('input').forEach((i) => i.addEventListener('input', run));
+    run();
+  });
+</script>

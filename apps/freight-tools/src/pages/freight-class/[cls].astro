@@ -3,6 +3,7 @@ import { href } from '../../site.js';
 import Base from '../../layouts/Base.astro';
 import ClassCalculator from '../../components/ClassCalculator.astro';
 import ScaleTable from '../../components/ScaleTable.astro';
+import TargetWeight from '../../components/TargetWeight.astro';
 import { CLASS_PROFILES, weightRangeOnPallet, PALLET_CF } from '../../lib/classes.ts';
 import { describeBand, formatClass } from '../../lib/freight.ts';
 
@@ -76,6 +77,14 @@ const schema = [
       </div>
     </div>
   </div>
+
+  <h2>What it takes to reach class {label}</h2>
+  <p>
+    Class follows density, so for a given size there is a weight at which the shipment lands in
+    this band. Enter your dimensions to see that figure, and the thresholds either side of it.
+  </p>
+
+  <TargetWeight heading={`Weight needed for class ${label}`} highlight={profile.freightClass} />
 
   <h2>What typically ships at class {label}</h2>
   <ul>
