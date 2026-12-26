@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import BulkClassifier from '../../components/BulkClassifier.astro';
+import { href } from '../../site.js';
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Bulk freight class calculator',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: [
+    'Classify a whole CSV of shipments at once',
+    'Runs entirely in the browser with no upload',
+    'Flags shipments sitting near a density band edge',
+    'Exports results as CSV',
+  ],
+}];
+---
+
+<Base
+  title="Bulk Freight Class Calculator: Classify a Whole CSV at Once"
+  description="Paste or upload a spreadsheet of shipments and get a freight class for every row, with the rows most at risk of reclassification flagged. Runs entirely in your browser; nothing is uploaded."
+  schema={schema}
+  wide
+>
+  <h1>Bulk freight class calculator</h1>
+  <p class="lede">
+    Every other freight class calculator does one shipment at a time. Paste a whole
+    spreadsheet into this one and get a class for every row, plus a flag on the rows a
+    dimensioner is most likely to reclassify.
+  </p>
+
+  <BulkClassifier />
+
+  <h2>Nothing you paste leaves your computer</h2>
+  <p>
+    The classification runs in your browser. There is no upload, no account, no server
+    receiving the file. You can confirm that by disconnecting from the network and using the
+    tool anyway — it will still work, because the entire density scale and the arithmetic were
+    delivered with the page.
+  </p>
+  <p>
+    That matters because a shipment file usually carries customer names, addresses and order
+    references, and pasting those into a stranger's web form is a worse idea than most tools
+    admit.
+  </p>
+
+  <h2>What the file needs</h2>
+  <p>
+    A header row and four columns: <strong>length</strong>, <strong>width</strong>,
+    <strong>height</strong> and <strong>weight</strong>. Two more are optional:
+    <strong>pieces</strong> (or qty, handling units, pallets) and a
+    <strong>description</strong> (or SKU, item, reference) to label the output.
+  </p>
+  <p>
+    Header names do not have to be exact. <code>L (in)</code>, <code>Wgt</code>,
+    <code>Total Weight</code>, <code>Qty</code> and <code>SKU</code> are all understood, in any
+    capitalisation. Comma, semicolon and tab separated files all work, which covers pasting
+    straight out of Excel, Google Sheets or a European CSV export.
+  </p>
+  <p>
+    Weight is the total for the line, not the per-piece weight. If a row says 2 pieces and
+    600&nbsp;lb, that is read as 600&nbsp;lb across both.
+  </p>
+
+  <h2>Why some rows get flagged</h2>
+  <p>
+    The class comes from density, and density bands have hard edges. A shipment at
+    10.1&nbsp;pcf is class 92.5; the same shipment at 9.9&nbsp;pcf is class 100. Carriers run
+    freight through dimensioners that measure to the quarter inch, so a row sitting within a
+    few per cent of an edge is one tape measure away from being reclassified and billed
+    differently.
+  </p>
+  <p>
+    Those rows are highlighted and counted. They are where your correction fees come from, and
+    they are usually a small fraction of the file — which makes them worth checking by hand
+    before a bill of lading goes out.
+  </p>
+
+  <h2>Rows that cannot be read</h2>
+  <p>
+    A missing dimension or a zero weight does not stop the batch. That row comes back with an
+    explanation and a line number matching the file, and every other row is still classified.
+    The exported CSV keeps the failures in place so you can fix them in the original.
+  </p>
+
+  <h2>Limits worth knowing</h2>
+  <ul>
+    <li>
+      This computes class from density. Commodities with their own fixed classification in the
+      NMFC will not match, however carefully you measure.
+      <a href={href('/nmfc-codes/')}>More on that →</a>
+    </li>
+    <li>It does not know about your tariff's linear foot rule, which can override class rating entirely.</li>
+    <li>Every result is an estimate. The carrier's measurement is what gets billed.</li>
+  </ul>
+
+  <p>
+    <a href={href('/')}>Single shipment calculator →</a> &nbsp;·&nbsp;
+    <a href={href('/freight-class-chart/')}>The density chart →</a> &nbsp;·&nbsp;
+    <a href={href('/how-to-calculate-freight-class/')}>How the calculation works →</a>
+  </p>
+</Base>

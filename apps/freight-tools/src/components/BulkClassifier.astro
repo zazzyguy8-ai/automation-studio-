@@ -1,0 +1,274 @@
+---
+// The client script imports the tested module directly rather than
+// reimplementing the parsing or the scale, so the browser runs exactly what
+// the test suite asserts against.
+---
+
+<div class="tool" data-bulk>
+  <div class="tool-head">
+    <span>Bulk freight class calculator</span>
+    <span class="hint">Runs in your browser. Nothing is uploaded.</span>
+  </div>
+
+  <div class="tool-body">
+    <div class="field" style="margin-bottom:0.85rem">
+      <label for="bulk-input">Paste rows from a spreadsheet, or a CSV</label>
+      <textarea
+        id="bulk-input"
+        rows="7"
+        spellcheck="false"
+        style="font:0.88rem/1.5 var(--mono);padding:0.6rem;border:1px solid var(--line);border-radius:6px;width:100%;resize:vertical"
+        placeholder="description,length,width,height,weight,pieces&#10;Blue widget,48,40,48,500,1"></textarea>
+    </div>
+
+    <div class="field-row" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+      <div class="field">
+        <label for="bulk-file">Or choose a file</label>
+        <input id="bulk-file" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" />
+      </div>
+      <div class="field">
+        <label id="bulk-dim-label">Dimensions in</label>
+        <div class="unit-toggle" role="group" aria-labelledby="bulk-dim-label">
+          <button type="button" data-bunit="dim" data-value="in" aria-pressed="true">inches</button>
+          <button type="button" data-bunit="dim" data-value="cm" aria-pressed="false">cm</button>
+        </div>
+      </div>
+      <div class="field">
+        <label id="bulk-wt-label">Weight in</label>
+        <div class="unit-toggle" role="group" aria-labelledby="bulk-wt-label">
+          <button type="button" data-bunit="wt" data-value="lb" aria-pressed="true">lb</button>
+          <button type="button" data-bunit="wt" data-value="kg" aria-pressed="false">kg</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button
+          type="button"
+          data-bulk-sample
+          style="font:inherit;padding:0.5rem 0.8rem;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;align-self:flex-start"
+        >Load sample data</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result" data-bulk-result hidden>
+    <div class="result-top">
+      <div>
+        <span class="result-label">Rows classified</span>
+        <span class="result-class" style="font-size:clamp(1.8rem,1.4rem + 1.6vw,2.4rem)" data-bout="classified">—</span>
+      </div>
+      <div>
+        <span class="result-label">Could not read</span>
+        <span class="result-figure" data-bout="failed">—</span>
+      </div>
+      <div>
+        <span class="result-label">Near a band edge</span>
+        <span class="result-figure" data-bout="atrisk">—</span>
+      </div>
+      <div>
+        <span class="result-label">Classes used</span>
+        <span class="result-figure" data-bout="spread">—</span>
+      </div>
+    </div>
+
+    <div data-bout="note"></div>
+
+    <div style="margin:0.9rem 0 0.6rem;display:flex;gap:0.6rem;flex-wrap:wrap">
+      <button
+        type="button"
+        data-bulk-download
+        style="font:inherit;font-weight:600;padding:0.5rem 0.9rem;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#fff;cursor:pointer"
+      >Download results as CSV</button>
+    </div>
+
+    <div class="table-scroll" style="margin-bottom:0;max-height:460px;overflow-y:auto">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" class="num">Line</th>
+            <th scope="col">Reference</th>
+            <th scope="col" class="num">Pieces</th>
+            <th scope="col" class="num">Cu ft</th>
+            <th scope="col" class="num">Density</th>
+            <th scope="col" class="num">Class</th>
+            <th scope="col">Note</th>
+          </tr>
+        </thead>
+        <tbody data-bout="rows"></tbody>
+      </table>
+    </div>
+    <p class="meta" data-bout="truncated" style="margin-top:0.6rem"></p>
+  </div>
+
+  <div class="result" data-bulk-error hidden>
+    <p class="note warn" style="margin:0" data-bout="error">—</p>
+  </div>
+</div>
+
+<script>
+  import {
+    classifyRows,
+    detectColumns,
+    missingColumns,
+    parseCsv,
+    summarise,
+    toCsv,
+  } from '../lib/bulk.ts';
+
+  const SAMPLE = `description,length,width,height,weight,pieces
+Blue widget cartons,48,40,48,500,1
+Assembled chairs,48,40,60,120,1
+Ceramic tile,48,40,24,1500,1
+Mattresses,80,60,40,90,1
+Machined parts,48,40,48,533,1
+Bar stock,48,40,20,2200,1
+Lampshades,48,40,70,55,1
+Boxed hardware,40,32,36,310,2`;
+
+  const MAX_SHOWN = 200;
+
+  document.querySelectorAll('[data-bulk]').forEach((root) => {
+    const out = (n) => root.querySelector(`[data-bout="${n}"]`);
+    const input = root.querySelector('#bulk-input');
+    const fileEl = root.querySelector('#bulk-file');
+    const result = root.querySelector('[data-bulk-result]');
+    const errBox = root.querySelector('[data-bulk-error]');
+
+    let dimUnit = 'in';
+    let wtUnit = 'lb';
+    let lastRows = [];
+
+    function fail(message) {
+      result.hidden = true;
+      errBox.hidden = false;
+      out('error').innerHTML = message;
+    }
+
+    function run() {
+      const text = input.value;
+      if (text.trim() === '') {
+        result.hidden = true;
+        errBox.hidden = true;
+        return;
+      }
+
+      const grid = parseCsv(text);
+      if (grid.length < 2) {
+        fail('That looks like a header with no data rows, or a single row with no header. Include a header line naming the columns.');
+        return;
+      }
+
+      const [header, ...body] = grid;
+      const map = detectColumns(header);
+
+      if (!map) {
+        const missing = missingColumns(header);
+        fail(
+          `<strong>Could not find ${missing.length === 1 ? 'a column' : 'columns'} for ${missing.join(', ')}.</strong> ` +
+            `The header needs length, width, height and weight. Pieces and a description are optional. ` +
+            `Names like "L (in)", "Wgt", "Qty" and "SKU" are understood. Your header was: ${header.map((h) => `<code>${h}</code>`).join(', ')}`,
+        );
+        return;
+      }
+
+      const rows = classifyRows(body, map, { dimensionUnit: dimUnit, weightUnit: wtUnit });
+      const summary = summarise(rows);
+      lastRows = rows;
+
+      errBox.hidden = true;
+      result.hidden = false;
+
+      out('classified').textContent = String(summary.classified);
+      out('failed').textContent = String(summary.failed);
+      out('atrisk').textContent = String(summary.atRisk);
+      out('spread').textContent = String(summary.distribution.length);
+
+      const notes = [];
+      if (summary.atRisk > 0) {
+        notes.push(
+          `<p class="note warn"><strong>${summary.atRisk} of ${summary.classified} rows sit within ` +
+            `5% of a band edge.</strong> Those are the shipments a dimensioner is most likely to ` +
+            `reclassify. They are marked in the table below.</p>`,
+        );
+      }
+      if (summary.failed > 0) {
+        notes.push(
+          `<p class="note plain">${summary.failed} row${summary.failed === 1 ? '' : 's'} could not ` +
+            `be read. Each one says why in the table, and the rest were classified regardless.</p>`,
+        );
+      }
+      if (summary.distribution.length > 0) {
+        const spread = summary.distribution
+          .map((d) => `class ${d.freightClass} (${d.count})`)
+          .join(', ');
+        notes.push(`<p class="note plain"><strong>Spread:</strong> ${spread}.</p>`);
+      }
+      out('note').innerHTML = notes.join('');
+
+      const tbody = out('rows');
+      tbody.textContent = '';
+      for (const r of rows.slice(0, MAX_SHOWN)) {
+        const tr = document.createElement('tr');
+        const cell = (text, cls) => {
+          const td = document.createElement('td');
+          if (cls) td.className = cls;
+          td.textContent = text;
+          return td;
+        };
+        tr.append(
+          cell(String(r.line), 'num'),
+          cell(r.reference || '—'),
+          cell(String(r.pieces), 'num'),
+          cell(r.cubicFeet === null ? '—' : r.cubicFeet.toFixed(2), 'num'),
+          cell(r.density === null ? '—' : r.density.toFixed(2), 'num'),
+          cell(r.freightClass === null ? '—' : String(r.freightClass), 'num'),
+          cell(r.error ? r.error : r.nearBandEdge ? 'Near band edge' : ''),
+        );
+        if (r.error) tr.style.background = 'var(--warn-wash)';
+        else if (r.nearBandEdge) tr.style.background = 'var(--accent-wash)';
+        tbody.append(tr);
+      }
+
+      out('truncated').textContent =
+        rows.length > MAX_SHOWN
+          ? `Showing the first ${MAX_SHOWN} of ${rows.length} rows. The download contains all of them.`
+          : '';
+    }
+
+    root.querySelector('[data-bulk-sample]').addEventListener('click', () => {
+      input.value = SAMPLE;
+      run();
+    });
+
+    root.querySelector('[data-bulk-download]').addEventListener('click', () => {
+      const blob = new Blob([toCsv(lastRows)], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'freight-classes.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    fileEl.addEventListener('change', async () => {
+      const file = fileEl.files?.[0];
+      if (!file) return;
+      input.value = await file.text();
+      run();
+    });
+
+    root.querySelectorAll('[data-bunit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.bunit;
+        if (group === 'dim') dimUnit = btn.dataset.value;
+        else wtUnit = btn.dataset.value;
+        root
+          .querySelectorAll(`[data-bunit="${group}"]`)
+          .forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        run();
+      });
+    });
+
+    input.addEventListener('input', run);
+  });
+</script>

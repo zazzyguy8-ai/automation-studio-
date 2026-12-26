@@ -157,6 +157,54 @@ await page.waitForTimeout(150);
 const plErr = await page.locator('[data-plout="error"]').innerText();
 ok('oversized carton explains the problem', /does not fit on a/i.test(plErr), plErr);
 
+// ---------- bulk classifier ----------
+console.log('\nBulk classifier');
+await page.goto(`${BASE}/tools/bulk-freight-class-calculator/`, { waitUntil: 'networkidle' });
+const bo = (n) => page.locator(`[data-bout="${n}"]`).first().innerText();
+
+await page.click('[data-bulk-sample]');
+await page.waitForTimeout(250);
+
+ok('classifies all 8 sample rows', (await bo('classified')) === '8', await bo('classified'));
+ok('no sample row fails', (await bo('failed')) === '0', await bo('failed'));
+ok('finds the one row on a band edge', (await bo('atrisk')) === '1', await bo('atrisk'));
+ok('spans 5 distinct classes', (await bo('spread')) === '5', await bo('spread'));
+
+const bodyRows = await page.locator('[data-bout="rows"] tr').count();
+ok('renders a row per shipment', bodyRows === 8, String(bodyRows));
+
+const firstClass = await page.locator('[data-bout="rows"] tr').first().locator('td').nth(5).innerText();
+ok('first sample row classes at 100', firstClass === '100', firstClass);
+
+const edgeRow = await page.locator('[data-bout="rows"] tr', { hasText: 'Machined parts' }).innerText();
+ok('the 9.99 pcf row is the flagged one', /Near band edge/.test(edgeRow), edgeRow);
+
+// A header missing a required column must say which, not guess.
+await page.fill('#bulk-input', 'description,length,width,weight\nThing,48,40,500');
+await page.waitForTimeout(250);
+const bErr = await bo('error');
+ok('names the missing column', /height/i.test(bErr), bErr);
+ok('does not show results for an unusable header', await page.locator('[data-bulk-result]').isHidden());
+
+// "length" ends in h: it must not be mistaken for a height column.
+ok('does not mistake length for height', !/could not find a column for weight\b/i.test(bErr));
+
+// Bad rows must not take the good ones down with them.
+await page.fill('#bulk-input', 'ref,l,w,h,wgt\nGood,48,40,48,500\nBad,48,,48,500\nAlsoGood,48,40,24,1500');
+await page.waitForTimeout(250);
+ok('classifies around a broken row', (await bo('classified')) === '2', await bo('classified'));
+ok('counts the broken row', (await bo('failed')) === '1', await bo('failed'));
+const brokenRow = await page.locator('[data-bout="rows"] tr', { hasText: 'Bad' }).innerText();
+ok('explains why the row failed', /width/.test(brokenRow), brokenRow);
+
+// Metric input must reach the same class as its imperial equivalent.
+await page.fill('#bulk-input', 'ref,l,w,h,wgt\nMetric,121.92,101.6,121.92,226.796');
+await page.click('[data-bunit="dim"][data-value="cm"]');
+await page.click('[data-bunit="wt"][data-value="kg"]');
+await page.waitForTimeout(250);
+const metricClass = await page.locator('[data-bout="rows"] tr').first().locator('td').nth(5).innerText();
+ok('metric input matches the imperial class', metricClass === '100', metricClass);
+
 // ---------- base path integrity ----------
 console.log('\nBase path');
 await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });

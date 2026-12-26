@@ -39,6 +39,7 @@ export const SITE = {
 /** Primary navigation, also used to build the footer and internal link blocks. */
 export const NAV = [
   { href: '/', label: 'Freight class' },
+  { href: '/tools/bulk-freight-class-calculator/', label: 'Bulk CSV' },
   { href: '/freight-class-chart/', label: 'Class chart' },
   { href: '/tools/pallet-calculator/', label: 'Pallet' },
   { href: '/tools/chargeable-weight-calculator/', label: 'Chargeable weight' },
