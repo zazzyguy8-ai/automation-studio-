@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import ClassCalculator from '../components/ClassCalculator.astro';
+import ScaleTable from '../components/ScaleTable.astro';
+
+const faq = [
+  {
+    q: 'How do you calculate freight class?',
+    a: 'Measure the loaded pallet, multiply length by width by height to get cubic inches, divide by 1728 for cubic feet, then divide the total weight in pounds by the cubic feet. That gives density in pounds per cubic foot. Look the density up on the standard density schedule to get the class.',
+  },
+  {
+    q: 'Did freight class change in 2025?',
+    a: 'Yes. NMFTA Docket 2025-1 took effect on 19 July 2025 and moved more than 2,000 commodities onto a fully density-based classification. It also expanded the standard density scale from 11 subprovisions to 13 by splitting the old "30 pcf or greater equals class 60" band into 30 to 35 (class 60), 35 to 50 (class 55) and 50 or greater (class 50).',
+  },
+  {
+    q: 'What happened to classes 77.5, 110, 150, 200 and 500?',
+    a: 'They are not part of the current standard density schedule. You will still meet them in legacy tariffs and in commodity-specific NMFC items, so an old bill of lading showing class 110 is not necessarily wrong, but a density lookup will never produce one.',
+  },
+  {
+    q: 'Is the class from a density calculator binding?',
+    a: 'No. Density gives the class for commodities rated on the standard density schedule. A commodity with its own NMFC item can classify differently whatever its density, and an individual carrier tariff can override that again. Treat any calculator result, including this one, as an estimate to check against ClassIT or your carrier.',
+  },
+  {
+    q: 'Why did I get a reclassification charge when my class looked right?',
+    a: 'Almost always because the carrier measured the pallet differently than you did. Shrink wrap bulges, pallets overhang, and a load that is 48 inches tall on your floor can read 50 inches on a dimensioner. If your density sits near a band edge, round the dimensions up and the weight down before you book.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Freight class calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<Base
+  title="Freight Class Calculator (2025 NMFC Density Scale)"
+  description="Free freight class calculator built on the current 13-step NMFTA density scale effective 19 July 2025. Enter pallet dimensions and weight for density, cubic feet and estimated class. No signup, no quote form."
+  schema={schema}
+  wide
+>
+  <div class="cols with-aside">
+    <div>
+      <h1>Freight class calculator</h1>
+      <p class="lede">
+        Enter the dimensions and weight of your pallet. You get density, cubic feet and the
+        estimated class from the NMFTA standard density schedule in force since
+        19&nbsp;July&nbsp;2025 — not the pre-2025 scale most charts still show.
+      </p>
+
+      <ClassCalculator />
+
+      <div class="ad-slot" data-ad="below-tool"></div>
+
+      <h2>The density scale this uses</h2>
+      <p>
+        Docket&nbsp;2025-1 expanded the standard density schedule from 11 subprovisions to 13.
+        The old scale stopped at "30&nbsp;pcf or greater&nbsp;=&nbsp;class&nbsp;60"; dense freight
+        now splits three ways, which is why a steel shipment that used to rate class&nbsp;60 may
+        now rate 55 or 50.
+      </p>
+
+      <ScaleTable />
+
+      <p>
+        Each band includes its lower bound and runs up to but not including the next, so a
+        shipment at exactly 15.0&nbsp;pcf is class&nbsp;70, not class&nbsp;85. Calculators that
+        get this backwards will put you one class out at every boundary.
+      </p>
+
+      <h2>How the calculation works</h2>
+      <ol>
+        <li>
+          <strong>Measure the handling unit as the carrier will.</strong> Loaded, wrapped, at its
+          widest point, including the pallet deck and any overhang.
+        </li>
+        <li>
+          <strong>Cubic feet.</strong> Length × width × height in inches, divided by 1728. For
+          several identical units, multiply by the piece count.
+        </li>
+        <li>
+          <strong>Density.</strong> Total weight in pounds divided by total cubic feet.
+        </li>
+        <li>
+          <strong>Class.</strong> Read the density off the schedule above.
+        </li>
+      </ol>
+      <p>
+        Worked example: a pallet 48&nbsp;×&nbsp;40&nbsp;×&nbsp;48&nbsp;inches is 92,160 cubic
+        inches, or 53.33&nbsp;cubic&nbsp;feet. At 500&nbsp;lb that is 9.38&nbsp;pcf, which falls in
+        the "8 but less than 10" band: <strong>class&nbsp;100</strong>.
+      </p>
+
+      <div class="disclaimer">
+        <strong>What this tool is not.</strong> Density is only one route into the
+        classification. Commodities with their own NMFC item can be classed differently whatever
+        they weigh, and a carrier's tariff can override that. We do not reproduce the NMFC
+        itself — it is NMFTA's licensed publication, and ClassIT is the authoritative lookup.
+        Use this to sanity-check a quote and to spot a reclassification risk before it bills,
+        not as the final word on a bill of lading.
+      </div>
+
+      <h2>Questions shippers actually ask</h2>
+      <dl class="faq">
+        {
+          faq.map((f) => (
+            <>
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h2>Other calculators</h2>
+        <ul>
+          <li><a href="/tools/density-calculator/">Density only</a></li>
+          <li><a href="/tools/chargeable-weight-calculator/">Chargeable / dimensional weight</a></li>
+          <li><a href="/tools/linear-feet-calculator/">Linear feet and the 12-foot rule</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="/freight-class-chart/">Full freight class chart</a></li>
+          <li><a href="/what-is-freight-class/">What freight class is</a></li>
+          <li><a href="/how-to-calculate-freight-class/">Step by step, with examples</a></li>
+          <li><a href="/freight-class/">Every class, one page each</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Before you book</h2>
+        <ul>
+          <li>Round dimensions up, not down.</li>
+          <li>Weigh the pallet, don't estimate.</li>
+          <li>Check whether you cross 12 linear feet.</li>
+          <li>Watch for density within 5% of a band edge.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</Base>

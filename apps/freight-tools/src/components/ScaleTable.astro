@@ -1,0 +1,62 @@
+---
+import { DENSITY_SCALE, describeBand, formatClass } from '../lib/freight.ts';
+
+interface Props {
+  /** Highlight the row for this class. */
+  highlight?: number;
+  caption?: string;
+}
+const {
+  highlight,
+  caption = 'NMFTA standard density schedule, 13 subprovisions, effective 19 July 2025.',
+} = Astro.props;
+
+// Lightest first reads more naturally as a lookup table.
+const rows = [...DENSITY_SCALE].reverse();
+
+const examples: Record<number, string> = {
+  400: 'Lampshades, inflated goods, empty crates, foam packing',
+  300: 'Assembled furniture, kayaks, light fixtures',
+  250: 'Mattresses, bulky plastic items, bagged insulation',
+  175: 'Clothing on racks, upholstered seating, large appliances',
+  125: 'Small appliances, boxed housewares',
+  100: 'Boxed hardware, cabinets, wine cases',
+  92.5: 'Books, canned goods, machined parts',
+  85: 'Crated machinery, engines, dense assemblies',
+  70: 'Car parts, flooring, tyres',
+  65: 'Bottled drinks, bricks, boxed tooling',
+  60: 'Steel sheet, ceramic tile, cement board',
+  55: 'Dense construction materials, stone slab',
+  50: 'Bar stock, ingots, sand and aggregate',
+};
+---
+
+<div class="table-scroll">
+  <table>
+    <caption>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Density (lb per cubic foot)</th>
+        <th scope="col" class="num">Class</th>
+        <th scope="col">Typically looks like</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((band) => (
+          <tr class={highlight === band.freightClass ? 'is-current' : undefined}>
+            <th scope="row" style="font-weight:inherit;text-transform:none;letter-spacing:0;background:transparent;font-size:0.92rem">
+              {describeBand(band)}
+            </th>
+            <td class="num">
+              <a href={`/freight-class/${formatClass(band.freightClass).replace('.', '-')}/`}>
+                {formatClass(band.freightClass)}
+              </a>
+            </td>
+            <td>{examples[band.freightClass]}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

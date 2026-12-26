@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.js';
+---
+
+<Base
+  title="About"
+  description="Who runs FreightClass.tools, why it exists, and what it does and does not claim to tell you."
+>
+  <h1>About this site</h1>
+  <p class="lede">
+    Free LTL freight calculators that implement the current classification rules, with the
+    arithmetic shown and the limits stated.
+  </p>
+
+  <h2>Why it exists</h2>
+  <p>
+    Nearly every freight class calculator online is published by a carrier or a broker, and exists
+    to get you into a quote form. Many still implement the pre-2025 density scale. Some get the
+    band boundaries backwards, which puts them one class out at every edge.
+  </p>
+  <p>
+    This site does the calculation, shows the working, flags when a shipment is close enough to a
+    band edge to be at risk of reclassification, and tells you plainly when density is not the
+    right answer. There is no quote form and no signup.
+  </p>
+
+  <h2>How it is funded</h2>
+  <p>
+    Advertising, and in due course a paid tier for people who need to classify in bulk rather than
+    one shipment at a time. Nothing on the free tools is gated and nothing you type is transmitted
+    anywhere — every calculator runs entirely in your browser.
+  </p>
+
+  <h2>What it is not</h2>
+  <p>
+    It is not NMFTA, not a carrier, and not affiliated with either. It does not reproduce the
+    National Motor Freight Classification: NMFC item numbers and commodity descriptions are
+    NMFTA's licensed publication, and ClassIT is where you look them up. What this site
+    implements is the published density arithmetic, which is a matter of fact rather than
+    copyright.
+  </p>
+  <p>
+    Every result is an estimate for checking a quote or spotting a risk before it bills. It is not
+    a classification you can rely on for a bill of lading.
+  </p>
+
+  <h2>Corrections</h2>
+  <p>
+    If something here is wrong, it should be fixed. The density scale is stated with its effective
+    date and source on the <a href="/methodology/">methodology page</a> so that any error is
+    checkable rather than a matter of trust. Write to
+    <a href={`mailto:${SITE.operator.email}`}>{SITE.operator.email}</a>.
+  </p>
+
+  <h2>Operator</h2>
+  <p>{SITE.operator.name}, {SITE.operator.country}.</p>
+</Base>

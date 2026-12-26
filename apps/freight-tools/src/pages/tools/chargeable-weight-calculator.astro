@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChargeableWeight from '../../components/ChargeableWeight.astro';
+---
+
+<Base
+  title="Chargeable Weight Calculator (Air, Courier, Ocean LCL)"
+  description="Calculate chargeable and volumetric weight for air freight, courier and ocean LCL shipments. Supports the IATA 1:6000 divisor, courier 1:139 and 1:166, in centimetres or inches."
+>
+  <h1>Chargeable weight calculator</h1>
+  <p class="lede">
+    Air and courier shipments bill on whichever is greater: what the freight weighs, or what its
+    volume says it should weigh. This works out both and tells you which one governs.
+  </p>
+
+  <ChargeableWeight />
+
+  <h2>How volumetric weight works</h2>
+  <p>
+    Every air and courier tariff carries a volumetric divisor. Multiply the three dimensions in
+    centimetres and divide by that number to get a weight in kilograms. The IATA standard for
+    general air cargo is 6000, equivalently 166 cubic inches per pound. Express couriers commonly
+    use 5000 (1:139 in imperial), which produces a higher volumetric weight on the same box and so
+    a higher bill.
+  </p>
+  <p>
+    Ocean LCL works differently again: it is usually rated per cubic metre or per revenue ton,
+    taking whichever of one cubic metre or one tonne is greater. The ocean option above uses that
+    convention.
+  </p>
+
+  <h2>Worked example</h2>
+  <p>
+    A crate 120&nbsp;×&nbsp;80&nbsp;×&nbsp;100&nbsp;cm is 0.96&nbsp;cbm. On the IATA 1:6000 divisor
+    that is 160&nbsp;kg of volumetric weight. If the crate actually weighs 180&nbsp;kg, you pay on
+    180. If it weighs 90&nbsp;kg, you still pay on 160 — the empty space is the product you are
+    buying.
+  </p>
+
+  <div class="disclaimer">
+    Divisors are commercial terms, not regulation, and they vary by carrier, lane and contract.
+    Check the divisor written into your rate agreement before quoting a customer from this.
+  </div>
+
+  <p>
+    <a href="/">For US domestic LTL you want freight class instead →</a>
+  </p>
+</Base>

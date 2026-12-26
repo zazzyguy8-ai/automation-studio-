@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import ScaleTable from '../components/ScaleTable.astro';
+import { DENSITY_SCALE_EFFECTIVE } from '../lib/freight.ts';
+---
+
+<Base
+  title="Sources and Method"
+  description="The exact density scale this site implements, its effective date and source, the formulas used, and the known limits of each calculator."
+>
+  <h1>Sources and method</h1>
+  <p class="lede">
+    Every number this site produces comes from the rules below. They are stated here so you can
+    check them rather than take them on faith.
+  </p>
+
+  <h2>The density scale</h2>
+  <p>
+    The standard density schedule implemented here is the one amended by NMFTA Docket 2025-1
+    (Disposition Bulletin 1371), effective <strong>{DENSITY_SCALE_EFFECTIVE}</strong>. It carries
+    13 subprovisions. It replaced an 11-subprovision scale, the change being that the former top
+    band, "30 pcf or greater equals class 60", was split into 30 to 35, 35 to 50, and 50 or
+    greater.
+  </p>
+  <ScaleTable />
+  <p>
+    Bands are lower-bound inclusive: a shipment at exactly 15.0&nbsp;pcf is class&nbsp;70. The
+    scale is continuous from 0&nbsp;pcf upward with no gaps, and the test suite for this site
+    asserts that property directly, so a future edit that opens a gap fails rather than silently
+    returning a wrong class.
+  </p>
+
+  <h2>Formulas</h2>
+  <ul>
+    <li><strong>Cubic feet</strong> = (L × W × H in inches × pieces) ÷ 1728</li>
+    <li><strong>Density</strong> = total pounds ÷ total cubic feet</li>
+    <li><strong>Volumetric weight (metric)</strong> = (L × W × H in cm) ÷ divisor</li>
+    <li><strong>Chargeable weight</strong> = greater of gross weight and volumetric weight</li>
+    <li><strong>Linear feet</strong> = rows × row depth in inches ÷ 12, two units across a 96-inch deck where they fit</li>
+  </ul>
+  <p>
+    Volumetric divisors (6000, 5000) are commercial conventions set by carriers and IATA, not
+    regulation, and they vary by contract. The linear foot threshold defaults to 12&nbsp;feet
+    because that is the commonest tariff value, but it is editable in the calculator because it is
+    not universal.
+  </p>
+
+  <h2>Known limits</h2>
+  <ul>
+    <li>
+      Density-based classification does not apply to every commodity. Items with their own NMFC
+      entry can classify differently whatever the density.
+    </li>
+    <li>
+      Carrier tariffs can override the classification, and many do for specific lanes or
+      commodities.
+    </li>
+    <li>
+      Stowability, handling and liability are part of classification and cannot be derived from
+      dimensions. A calculator cannot see that your freight is fragile or cannot be stacked.
+    </li>
+    <li>
+      Legacy classes (77.5, 110, 150, 200, 500) are not density outcomes under the current scale,
+      but remain in use elsewhere.
+    </li>
+  </ul>
+
+  <h2>Authoritative sources</h2>
+  <ul>
+    <li>NMFTA ClassIT — the authoritative NMFC lookup, by subscription.</li>
+    <li>NMFTA dockets and disposition bulletins — the record of what changed and when.</li>
+    <li>Your carrier's published tariff and rules circular.</li>
+  </ul>
+  <p>
+    Where this site and any of those disagree, they are right and this is wrong. Please report it.
+  </p>
+</Base>

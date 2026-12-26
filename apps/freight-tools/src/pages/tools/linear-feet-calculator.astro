@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import LinearFeet from '../../components/LinearFeet.astro';
+---
+
+<Base
+  title="Linear Feet Calculator for LTL Freight"
+  description="Calculate how many linear feet of trailer deck your pallets occupy, how many fit per row, and whether the shipment crosses the linear foot threshold that triggers a volume rate."
+>
+  <h1>Linear feet calculator</h1>
+  <p class="lede">
+    Class is only half of an LTL bill. The other half is how much deck length you occupy — and
+    past a threshold written into the tariff, class rating stops applying altogether.
+  </p>
+
+  <LinearFeet />
+
+  <h2>What linear feet means</h2>
+  <p>
+    A standard dry van deck is 96&nbsp;inches of usable width, so two 40-inch-wide pallets sit side
+    by side. Each row of pallets loaded 48&nbsp;inches deep consumes 4&nbsp;linear&nbsp;feet,
+    whatever the pallets weigh. Six pallets at 48&nbsp;×&nbsp;40 come to three rows, so
+    12&nbsp;linear&nbsp;feet.
+  </p>
+
+  <h2>Why the threshold matters more than the class</h2>
+  <p>
+    Most LTL tariffs contain a linear foot rule — frequently at 12&nbsp;feet, sometimes 10 or
+    20 — and crossing it changes how the shipment is priced. The carrier may apply a linear foot
+    charge, treat it as a capacity load, or move it onto a volume rate. The effect is that a
+    shipment can get meaningfully more expensive by adding one pallet, while its class does not
+    change at all.
+  </p>
+  <p>
+    If you are near the threshold, get a volume or partial-truckload quote alongside the LTL one.
+    Between roughly 12 and 20&nbsp;linear&nbsp;feet the two are often close, and past that
+    partial truckload usually wins.
+  </p>
+
+  <h2>Stacking</h2>
+  <p>
+    Double stacking halves the deck space, which is why carriers ask. But it only counts if the
+    freight can genuinely take the weight on top and the bill of lading does not say otherwise.
+    Marking a shipment stackable to get a better rate, then presenting freight that cannot be
+    stacked, ends in a rebill.
+  </p>
+
+  <p><a href="/">Freight class calculator →</a></p>
+</Base>

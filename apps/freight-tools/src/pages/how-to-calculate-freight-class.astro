@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import ClassCalculator from '../components/ClassCalculator.astro';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to calculate freight class',
+    step: [
+      { '@type': 'HowToStep', name: 'Measure the loaded handling unit', text: 'Measure length, width and height of the wrapped pallet at its widest point, including the pallet and any overhang.' },
+      { '@type': 'HowToStep', name: 'Convert to cubic feet', text: 'Multiply length by width by height in inches and divide by 1728.' },
+      { '@type': 'HowToStep', name: 'Divide weight by volume', text: 'Divide the total weight in pounds by the total cubic feet to get density in pounds per cubic foot.' },
+      { '@type': 'HowToStep', name: 'Look up the density band', text: 'Find the density on the NMFTA standard density schedule to get the class.' },
+      { '@type': 'HowToStep', name: 'Check for a commodity-specific item', text: 'Confirm in ClassIT or with your carrier whether the commodity has its own NMFC item that overrides density.' },
+    ],
+  },
+];
+---
+
+<Base
+  title="How to Calculate Freight Class (Step by Step, With Examples)"
+  description="Calculate freight class in four steps: measure the loaded pallet, convert to cubic feet, divide weight by volume for density, then read the class off the current NMFC density scale."
+  schema={schema}
+>
+  <h1>How to calculate freight class</h1>
+  <p class="lede">Four steps. The arithmetic is easy; the measuring is where money is lost.</p>
+
+  <h2>Step 1 — Measure the handling unit, not the goods</h2>
+  <p>
+    Measure the pallet as the carrier will see it: loaded, wrapped, at its widest and tallest
+    point. Include the pallet deck in the height. Include any carton overhanging the pallet edge
+    in the width. If you measure the product and the carrier measures the pallet, you will
+    disagree, and their number wins.
+  </p>
+
+  <h2>Step 2 — Convert to cubic feet</h2>
+  <p>
+    Multiply the three dimensions in inches, then divide by 1728 (that is 12&nbsp;×&nbsp;12&nbsp;×&nbsp;12).
+    For several identical pallets, multiply by the count.
+  </p>
+  <p class="mono">
+    48 × 40 × 48 = 92,160 cubic inches ÷ 1728 = 53.33 cubic feet
+  </p>
+
+  <h2>Step 3 — Divide weight by volume</h2>
+  <p class="mono">500 lb ÷ 53.33 cu ft = 9.38 lb per cubic foot</p>
+
+  <h2>Step 4 — Read the class off the scale</h2>
+  <p>
+    9.38&nbsp;pcf falls in the "8 but less than 10" band, so the estimated class is
+    <strong>100</strong>. Note that bands include their lower bound: at exactly 10.0&nbsp;pcf this
+    shipment would be class&nbsp;92.5 instead.
+  </p>
+
+  <ClassCalculator heading="Check your own shipment" />
+
+  <h2>Three worked examples</h2>
+
+  <h3>Light and bulky</h3>
+  <p class="mono">48 × 40 × 60 in, 120 lb → 66.67 cu ft → 1.80 pcf → class 300</p>
+  <p>
+    Furniture and anything inflated or hollow lands here. The freight is paying for air, which is
+    exactly what the classification system is designed to charge for.
+  </p>
+
+  <h3>Typical boxed goods</h3>
+  <p class="mono">48 × 40 × 48 in, 500 lb → 53.33 cu ft → 9.38 pcf → class 100</p>
+  <p>The commonest shape of LTL shipment there is.</p>
+
+  <h3>Dense materials</h3>
+  <p class="mono">48 × 40 × 24 in, 1,500 lb → 26.67 cu ft → 56.25 pcf → class 50</p>
+  <p>
+    Before July 2025 this would have been class&nbsp;60, because the old scale ended at
+    "30&nbsp;pcf or greater". The 2025 split into 30-35, 35-50 and 50+ is why dense shippers saw
+    their classes drop.
+  </p>
+
+  <h2>The mistake that costs the most</h2>
+  <p>
+    Rounding in your own favour. If a pallet measures 47.5&nbsp;inches tall, enter 48. If it
+    weighs 498&nbsp;lb, do not call it 500 to get into a better band. Carriers reweigh and
+    redimension, and a reclassification charge plus the corrected freight cost is always worse than
+    the class you were trying to avoid. Our calculator flags shipments sitting within 5% of a band
+    edge for this reason.
+  </p>
+
+  <h2>When density is not the answer</h2>
+  <p>
+    Density gives you the class for commodities rated on the standard density schedule. Some
+    commodities carry their own NMFC item with a fixed class whatever the density, and individual
+    carrier tariffs can override either. ClassIT is the authoritative lookup; your carrier's
+    classification desk is the practical one.
+  </p>
+
+  <p><a href="/freight-class-chart/">Full density chart →</a></p>
+</Base>

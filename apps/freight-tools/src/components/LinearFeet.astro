@@ -1,0 +1,127 @@
+---
+---
+
+<div class="tool" data-lf>
+  <div class="tool-head">
+    <span>Linear feet calculator</span>
+    <span class="hint">Deck space, and whether you trip the 12-foot rule</span>
+  </div>
+
+  <div class="tool-body">
+    <div class="field-row">
+      <div class="field">
+        <label for="lf-pieces">Pallets</label>
+        <input id="lf-pieces" type="number" inputmode="numeric" min="1" step="1" value="6" />
+      </div>
+      <div class="field">
+        <label for="lf-length">Pallet length (in)</label>
+        <input id="lf-length" type="number" inputmode="decimal" min="0" step="any" value="48" />
+      </div>
+      <div class="field">
+        <label for="lf-width">Pallet width (in)</label>
+        <input id="lf-width" type="number" inputmode="decimal" min="0" step="any" value="40" />
+      </div>
+      <div class="field">
+        <label for="lf-threshold">Tariff threshold (ft)</label>
+        <input id="lf-threshold" type="number" inputmode="decimal" min="1" step="any" value="12" />
+      </div>
+    </div>
+
+    <div class="field-row" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="field">
+        <label id="lf-stack-label">Stackable</label>
+        <div class="unit-toggle" role="group" aria-labelledby="lf-stack-label">
+          <button type="button" data-lfstack data-value="no" aria-pressed="true">No</button>
+          <button type="button" data-lfstack data-value="yes" aria-pressed="false">Double stack</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="lf-deck">Usable deck width (in)</label>
+        <input id="lf-deck" type="number" inputmode="decimal" min="1" step="any" value="96" />
+      </div>
+    </div>
+  </div>
+
+  <div class="result" data-lf-result hidden>
+    <div class="result-top">
+      <div>
+        <span class="result-label">Linear feet</span>
+        <span class="result-class" data-lfout="feet">—</span>
+      </div>
+      <div>
+        <span class="result-label">Per row</span>
+        <span class="result-figure" data-lfout="perrow">—</span>
+      </div>
+      <div>
+        <span class="result-label">Rows</span>
+        <span class="result-figure" data-lfout="rows">—</span>
+      </div>
+    </div>
+    <div data-lfout="note"></div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-lf]').forEach((root) => {
+    const out = (n) => root.querySelector(`[data-lfout="${n}"]`);
+    const result = root.querySelector('[data-lf-result]');
+    const el = (id) => root.querySelector(id);
+    let stackable = false;
+
+    function compute() {
+      const pieces = Math.floor(Number.parseFloat(el('#lf-pieces').value));
+      const len = Number.parseFloat(el('#lf-length').value);
+      const wid = Number.parseFloat(el('#lf-width').value);
+      const deck = Number.parseFloat(el('#lf-deck').value);
+      const threshold = Number.parseFloat(el('#lf-threshold').value);
+
+      const ok = [pieces, len, wid, deck, threshold].every((v) => Number.isFinite(v) && v > 0);
+      result.hidden = !ok;
+      if (!ok) return;
+
+      const acrossByWidth = Math.floor(deck / wid);
+      const acrossByLength = Math.floor(deck / len);
+      const perRow = Math.max(1, acrossByWidth, acrossByLength);
+      const depth = acrossByWidth >= acrossByLength ? len : wid;
+
+      const effective = stackable ? Math.ceil(pieces / 2) : pieces;
+      const rows = Math.ceil(effective / perRow);
+      const feet = Math.round(((rows * depth) / 12) * 100) / 100;
+
+      out('feet').textContent = String(feet);
+      out('perrow').textContent = String(perRow);
+      out('rows').textContent = String(rows);
+
+      if (feet > threshold) {
+        out('note').innerHTML =
+          `<p class="note warn"><strong>Over the ${threshold}-foot threshold.</strong> At ` +
+          `${feet} linear feet this shipment is likely to attract a linear foot charge, a ` +
+          `capacity load charge, or a volume rate instead of a standard LTL class rate. Many ` +
+          `tariffs also drop the weight break you would otherwise get. Ask for a volume or ` +
+          `partial-truckload quote and compare — it is frequently cheaper than LTL at this size.</p>`;
+      } else {
+        const headroom = Math.round((threshold - feet) * 100) / 100;
+        out('note').innerHTML =
+          `<p class="note good"><strong>Inside the threshold</strong> with ${headroom} ft to ` +
+          `spare, so standard LTL class rating should apply.` +
+          (stackable
+            ? ' This assumes the carrier actually stacks it. If the freight is marked do-not-stack, re-run with stacking off.'
+            : '') +
+          `</p>`;
+      }
+    }
+
+    root.querySelectorAll('[data-lfstack]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stackable = btn.dataset.value === 'yes';
+        root
+          .querySelectorAll('[data-lfstack]')
+          .forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        compute();
+      });
+    });
+
+    root.querySelectorAll('input').forEach((i) => i.addEventListener('input', compute));
+    compute();
+  });
+</script>

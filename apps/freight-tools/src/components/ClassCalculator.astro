@@ -1,0 +1,267 @@
+---
+import { DENSITY_SCALE } from '../lib/freight.ts';
+
+interface Props {
+  /** Hide the freight-class output and show density only. */
+  densityOnly?: boolean;
+  heading?: string;
+}
+const { densityOnly = false, heading = 'Freight class calculator' } = Astro.props;
+
+// The scale is serialized from the tested module, so the browser and the test
+// suite can never disagree about where a band starts.
+const scale = DENSITY_SCALE.map((b) => ({
+  min: b.minInclusive,
+  max: b.maxExclusive,
+  cls: b.freightClass,
+}));
+---
+
+<div class="tool" data-calc data-density-only={densityOnly ? 'true' : 'false'}>
+  <div class="tool-head">
+    <span>{heading}</span>
+    <span class="hint">Updates as you type. Nothing is sent anywhere.</span>
+  </div>
+
+  <div class="tool-body">
+    <div class="field-row">
+      <div class="field">
+        <label for="fc-pieces">Handling units</label>
+        <input id="fc-pieces" type="number" inputmode="numeric" min="1" step="1" value="1" />
+      </div>
+      <div class="field">
+        <label for="fc-length">Length</label>
+        <input id="fc-length" type="number" inputmode="decimal" min="0" step="any" value="48" />
+      </div>
+      <div class="field">
+        <label for="fc-width">Width</label>
+        <input id="fc-width" type="number" inputmode="decimal" min="0" step="any" value="40" />
+      </div>
+      <div class="field">
+        <label for="fc-height">Height</label>
+        <input id="fc-height" type="number" inputmode="decimal" min="0" step="any" value="48" />
+      </div>
+      <div class="field">
+        <label for="fc-weight">Total weight</label>
+        <input id="fc-weight" type="number" inputmode="decimal" min="0" step="any" value="500" />
+      </div>
+    </div>
+
+    <div class="field-row" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+      <div class="field">
+        <label id="fc-dim-unit-label">Dimension units</label>
+        <div class="unit-toggle" role="group" aria-labelledby="fc-dim-unit-label">
+          <button type="button" data-unit="dim" data-value="in" aria-pressed="true">inches</button>
+          <button type="button" data-unit="dim" data-value="cm" aria-pressed="false">cm</button>
+        </div>
+      </div>
+      <div class="field">
+        <label id="fc-wt-unit-label">Weight units</label>
+        <div class="unit-toggle" role="group" aria-labelledby="fc-wt-unit-label">
+          <button type="button" data-unit="wt" data-value="lb" aria-pressed="true">lb</button>
+          <button type="button" data-unit="wt" data-value="kg" aria-pressed="false">kg</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="note plain" style="margin-bottom:0">
+      Measure the <strong>loaded, wrapped pallet</strong> at its widest point, including the
+      pallet deck and any overhang. Carriers bill on what their dimensioner sees, not on the
+      carton dimensions.
+    </p>
+  </div>
+
+  <div class="result" data-result hidden>
+    <div class="result-top">
+      {
+        !densityOnly && (
+          <div>
+            <span class="result-label">Estimated class</span>
+            <span class="result-class" data-out="class">—</span>
+          </div>
+        )
+      }
+      <div>
+        <span class="result-label">Density</span>
+        <span class="result-figure"><span data-out="density">—</span> pcf</span>
+      </div>
+      <div>
+        <span class="result-label">Cubic feet</span>
+        <span class="result-figure" data-out="cuft">—</span>
+      </div>
+      <div>
+        <span class="result-label">Total weight</span>
+        <span class="result-figure" data-out="weight">—</span>
+      </div>
+    </div>
+
+    <div data-out="band-note"></div>
+    <div data-out="edge-note"></div>
+    <div data-out="next-note"></div>
+  </div>
+
+  <div class="result" data-error hidden>
+    <p class="note warn" style="margin:0" data-out="error-text"></p>
+  </div>
+</div>
+
+<script define:vars={{ scale }}>
+  // Plain DOM, no framework: the page stays interactive on a 3G phone in a
+  // warehouse, which is where a lot of this traffic actually is.
+  const LB_PER_KG = 2.20462262184878;
+  const IN_PER_CM = 1 / 2.54;
+
+  const fmt = (n, places = 2) =>
+    n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: places });
+
+  function bandFor(pcf) {
+    return scale.find((b) => pcf >= b.min && (b.max === null || pcf < b.max));
+  }
+
+  function describe(b) {
+    if (b.max === null) return `${b.min} pcf or greater`;
+    if (b.min === 0) return `less than ${b.max} pcf`;
+    return `${b.min} but less than ${b.max} pcf`;
+  }
+
+  document.querySelectorAll('[data-calc]').forEach((root) => {
+    const densityOnly = root.dataset.densityOnly === 'true';
+    const $ = (sel) => root.querySelector(sel);
+    const out = (name) => root.querySelector(`[data-out="${name}"]`);
+    const result = $('[data-result]');
+    const errorBox = $('[data-error]');
+
+    const inputs = {
+      pieces: $('#fc-pieces'),
+      length: $('#fc-length'),
+      width: $('#fc-width'),
+      height: $('#fc-height'),
+      weight: $('#fc-weight'),
+    };
+
+    let dimUnit = 'in';
+    let wtUnit = 'lb';
+
+    function showError(message) {
+      result.hidden = true;
+      errorBox.hidden = false;
+      out('error-text').textContent = message;
+    }
+
+    function compute() {
+      const raw = {};
+      for (const [key, el] of Object.entries(inputs)) {
+        const v = Number.parseFloat(el.value);
+        const bad = !Number.isFinite(v) || v <= 0;
+        el.setAttribute('aria-invalid', bad && el.value !== '' ? 'true' : 'false');
+        raw[key] = v;
+      }
+
+      const blank = Object.values(inputs).every((el) => el.value === '');
+      if (blank) {
+        result.hidden = true;
+        errorBox.hidden = true;
+        return;
+      }
+
+      const missing = Object.entries(raw).filter(([, v]) => !Number.isFinite(v) || v <= 0);
+      if (missing.length) {
+        showError(
+          `Enter a number greater than zero for every field. Still needed: ${missing
+            .map(([k]) => k)
+            .join(', ')}.`,
+        );
+        return;
+      }
+
+      const pieces = Math.max(1, Math.floor(raw.pieces));
+      const toIn = dimUnit === 'cm' ? IN_PER_CM : 1;
+      const cuft = (raw.length * toIn * (raw.width * toIn) * (raw.height * toIn) * pieces) / 1728;
+      const lb = wtUnit === 'kg' ? raw.weight * LB_PER_KG : raw.weight;
+
+      if (!Number.isFinite(cuft) || cuft <= 0) {
+        showError('Those dimensions do not describe a real shipment.');
+        return;
+      }
+
+      const pcf = lb / cuft;
+      const band = bandFor(pcf);
+      if (!band) {
+        showError('That density falls outside the published scale.');
+        return;
+      }
+
+      errorBox.hidden = true;
+      result.hidden = false;
+
+      if (!densityOnly) out('class').textContent = String(band.cls);
+      out('density').textContent = fmt(pcf, 2);
+      out('cuft').textContent = fmt(cuft, 2);
+      out('weight').textContent = `${fmt(lb, 0)} lb`;
+
+      out('band-note').innerHTML =
+        `<p class="note plain">Density of <strong>${fmt(pcf, 2)} pcf</strong> falls in the ` +
+        `<strong>${describe(band)}</strong> band` +
+        (densityOnly ? '.' : `, which the standard density schedule rates as class <strong>${band.cls}</strong>.`) +
+        `</p>`;
+
+      // Warn when a measuring error of a fraction of an inch flips the class.
+      // This is the single most expensive mistake in LTL.
+      const width = band.max === null ? null : band.max - band.min;
+      const toLower = pcf - band.min;
+      const toUpper = band.max === null ? null : band.max - pcf;
+      const nearLower = width === null ? toLower < 0.25 : toLower / width < 0.05;
+      const nearUpper = width === null || toUpper === null ? false : toUpper / width < 0.05;
+
+      if (nearLower || nearUpper) {
+        const edge = nearLower ? band.min : band.max;
+        out('edge-note').innerHTML =
+          `<p class="note warn"><strong>Close to a band edge.</strong> You are within a ` +
+          `whisker of ${edge} pcf. If the carrier's dimensioner reads your pallet even an inch ` +
+          `taller or a few pounds lighter than you did, the class changes and you get a ` +
+          `reweigh and reclassification bill. Round the dimensions up before you book.</p>`;
+      } else {
+        out('edge-note').innerHTML = '';
+      }
+
+      // What it would take to reach the next denser (cheaper) class.
+      if (!densityOnly) {
+        const denser = scale
+          .filter((b) => b.min > band.min)
+          .sort((a, b) => a.min - b.min)[0];
+        if (denser) {
+          const needed = denser.min * cuft;
+          const extra = needed - lb;
+          out('next-note').innerHTML =
+            `<p class="note good">To reach class <strong>${denser.cls}</strong> at this size you ` +
+            `would need <strong>${fmt(needed, 0)} lb</strong> on the same footprint, which is ` +
+            `${fmt(extra, 0)} lb more. Consolidating two light pallets into one often pays for ` +
+            `itself here.</p>`;
+        } else {
+          out('next-note').innerHTML =
+            `<p class="note good">This is already the densest band on the scale. There is no ` +
+            `cheaper class to reach.</p>`;
+        }
+      }
+    }
+
+    root.querySelectorAll('[data-unit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.unit;
+        const value = btn.dataset.value;
+        if (group === 'dim') dimUnit = value;
+        else wtUnit = value;
+        root
+          .querySelectorAll(`[data-unit="${group}"]`)
+          .forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        compute();
+      });
+    });
+
+    Object.values(inputs).forEach((el) => {
+      el.addEventListener('input', compute);
+    });
+
+    compute();
+  });
+</script>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.js';
+---
+
+<Base
+  title="Privacy"
+  description="What this site collects, what it does not, and how advertising and analytics are handled."
+>
+  <h1>Privacy</h1>
+
+  <h2>What the calculators do with your data</h2>
+  <p>
+    Nothing. Every calculator on this site runs entirely in your browser. Dimensions, weights and
+    results are never transmitted to this site or anywhere else, are not stored, and are gone when
+    you close the tab. There is no account, no login and no form that submits shipment data.
+  </p>
+
+  <h2>Analytics</h2>
+  <p>
+    If analytics is enabled it is a privacy-preserving, cookie-free product that records page
+    views in aggregate without profiling visitors or tracking them between sites.
+  </p>
+
+  <h2>Advertising</h2>
+  <p>
+    This site is funded by advertising. Third-party advertising vendors, including Google, may use
+    cookies or similar technologies to serve ads based on your prior visits to this and other
+    sites. Google's use of advertising cookies lets it and its partners serve ads to you based on
+    your visits here. You can opt out of personalised advertising in Google's Ads Settings, and
+    opt out of third-party vendor cookies at aboutads.info.
+  </p>
+  <p>
+    Where required, a consent notice will ask before any advertising or analytics cookie is set,
+    and you can withdraw consent at any time.
+  </p>
+
+  <h2>Hosting and logs</h2>
+  <p>
+    The site is served as static files by a hosting provider that keeps standard server logs,
+    including IP address and user agent, for security and abuse prevention. We do not combine
+    those logs with anything else or use them to identify visitors.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    If you are in the EEA or the UK, you have the right to access, correct or erase personal data
+    held about you, and to object to processing. Since this site holds no accounts and no shipment
+    data, in practice this concerns advertising identifiers and server logs only. Write to
+    <a href={`mailto:${SITE.operator.email}`}>{SITE.operator.email}</a>.
+  </p>
+
+  <h2>Contact</h2>
+  <p>{SITE.operator.name}, {SITE.operator.country} — <a href={`mailto:${SITE.operator.email}`}>{SITE.operator.email}</a></p>
+</Base>

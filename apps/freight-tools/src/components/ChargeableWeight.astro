@@ -1,0 +1,190 @@
+---
+import { DIM_DIVISORS } from '../lib/freight.ts';
+
+const bases = Object.entries(DIM_DIVISORS).map(([key, v]) => ({
+  key,
+  label: v.label,
+  cuCm: v.divisorCuCm,
+  cuIn: v.divisorCuIn,
+}));
+---
+
+<div class="tool" data-cw>
+  <div class="tool-head">
+    <span>Chargeable weight calculator</span>
+    <span class="hint">Air, courier and ocean LCL</span>
+  </div>
+
+  <div class="tool-body">
+    <div class="field-row">
+      <div class="field">
+        <label for="cw-pieces">Pieces</label>
+        <input id="cw-pieces" type="number" inputmode="numeric" min="1" step="1" value="1" />
+      </div>
+      <div class="field">
+        <label for="cw-length">Length</label>
+        <input id="cw-length" type="number" inputmode="decimal" min="0" step="any" value="120" />
+      </div>
+      <div class="field">
+        <label for="cw-width">Width</label>
+        <input id="cw-width" type="number" inputmode="decimal" min="0" step="any" value="80" />
+      </div>
+      <div class="field">
+        <label for="cw-height">Height</label>
+        <input id="cw-height" type="number" inputmode="decimal" min="0" step="any" value="100" />
+      </div>
+      <div class="field">
+        <label for="cw-weight">Gross weight</label>
+        <input id="cw-weight" type="number" inputmode="decimal" min="0" step="any" value="180" />
+      </div>
+    </div>
+
+    <div class="field-row" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+      <div class="field">
+        <label id="cw-dim-label">Dimension units</label>
+        <div class="unit-toggle" role="group" aria-labelledby="cw-dim-label">
+          <button type="button" data-cwunit="dim" data-value="cm" aria-pressed="true">cm</button>
+          <button type="button" data-cwunit="dim" data-value="in" aria-pressed="false">inches</button>
+        </div>
+      </div>
+      <div class="field">
+        <label id="cw-wt-label">Weight units</label>
+        <div class="unit-toggle" role="group" aria-labelledby="cw-wt-label">
+          <button type="button" data-cwunit="wt" data-value="kg" aria-pressed="true">kg</button>
+          <button type="button" data-cwunit="wt" data-value="lb" aria-pressed="false">lb</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="cw-basis">Rate basis</label>
+        <select id="cw-basis">
+          {bases.map((b) => <option value={b.key}>{b.label}</option>)}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="result" data-cw-result hidden>
+    <div class="result-top">
+      <div>
+        <span class="result-label">Chargeable weight</span>
+        <span class="result-class" style="font-size:clamp(1.8rem,1.4rem + 1.6vw,2.4rem)">
+          <span data-cwout="chargeable">—</span>
+        </span>
+      </div>
+      <div>
+        <span class="result-label">Gross</span>
+        <span class="result-figure" data-cwout="actual">—</span>
+      </div>
+      <div>
+        <span class="result-label">Volumetric</span>
+        <span class="result-figure" data-cwout="volumetric">—</span>
+      </div>
+      <div>
+        <span class="result-label">Volume</span>
+        <span class="result-figure" data-cwout="volume">—</span>
+      </div>
+    </div>
+    <div data-cwout="note"></div>
+  </div>
+
+  <div class="result" data-cw-error hidden>
+    <p class="note warn" style="margin:0" data-cwout="error">—</p>
+  </div>
+</div>
+
+<script define:vars={{ bases }}>
+  const LB_PER_KG = 2.20462262184878;
+
+  document.querySelectorAll('[data-cw]').forEach((root) => {
+    const out = (n) => root.querySelector(`[data-cwout="${n}"]`);
+    const result = root.querySelector('[data-cw-result]');
+    const errBox = root.querySelector('[data-cw-error]');
+    const basisEl = root.querySelector('#cw-basis');
+
+    const inputs = {
+      pieces: root.querySelector('#cw-pieces'),
+      length: root.querySelector('#cw-length'),
+      width: root.querySelector('#cw-width'),
+      height: root.querySelector('#cw-height'),
+      weight: root.querySelector('#cw-weight'),
+    };
+
+    let dimUnit = 'cm';
+    let wtUnit = 'kg';
+
+    const fmt = (n, p = 1) =>
+      n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: p });
+
+    function compute() {
+      const vals = {};
+      let bad = false;
+      for (const [k, el] of Object.entries(inputs)) {
+        const v = Number.parseFloat(el.value);
+        const isBad = !Number.isFinite(v) || v <= 0;
+        el.setAttribute('aria-invalid', isBad && el.value !== '' ? 'true' : 'false');
+        if (isBad) bad = true;
+        vals[k] = v;
+      }
+
+      if (bad) {
+        result.hidden = true;
+        errBox.hidden = false;
+        out('error').textContent =
+          'Every field needs a number greater than zero before a chargeable weight can be worked out.';
+        return;
+      }
+      errBox.hidden = true;
+      result.hidden = false;
+
+      const toCm = dimUnit === 'in' ? 2.54 : 1;
+      const pieces = Math.max(1, Math.floor(vals.pieces));
+      const cuCm = vals.length * toCm * (vals.width * toCm) * (vals.height * toCm) * pieces;
+      const cbm = cuCm / 1_000_000;
+      const kg = wtUnit === 'lb' ? vals.weight / LB_PER_KG : vals.weight;
+
+      const basis = bases.find((b) => b.key === basisEl.value) ?? bases[0];
+      const volKg = basis.key === 'ocean_lcl' ? cbm * 1000 : cuCm / basis.cuCm;
+      const chargeable = Math.max(kg, volKg);
+      const billedOn = volKg > kg ? 'volumetric' : 'gross';
+
+      const unitOut = (v) => (wtUnit === 'lb' ? `${fmt(v * LB_PER_KG, 1)} lb` : `${fmt(v, 1)} kg`);
+
+      out('chargeable').textContent = unitOut(chargeable);
+      out('actual').textContent = unitOut(kg);
+      out('volumetric').textContent = unitOut(volKg);
+      out('volume').textContent = `${fmt(cbm, 3)} cbm`;
+
+      const diffPct = kg > 0 ? ((chargeable - kg) / kg) * 100 : 0;
+
+      if (billedOn === 'volumetric') {
+        out('note').innerHTML =
+          `<p class="note warn"><strong>You pay on volume, not weight.</strong> The volumetric ` +
+          `weight exceeds the gross weight, so this shipment bills at ` +
+          `<strong>${unitOut(chargeable)}</strong> — ${fmt(diffPct, 0)}% above what it actually ` +
+          `weighs. Reducing height or consolidating into fewer, fuller pieces is the only thing ` +
+          `that lowers this.</p>`;
+      } else {
+        out('note').innerHTML =
+          `<p class="note good"><strong>You pay on actual weight.</strong> This shipment is dense ` +
+          `enough that its gross weight governs. There is nothing to gain from repacking it ` +
+          `smaller for rating purposes.</p>`;
+      }
+    }
+
+    root.querySelectorAll('[data-cwunit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.cwunit;
+        if (group === 'dim') dimUnit = btn.dataset.value;
+        else wtUnit = btn.dataset.value;
+        root
+          .querySelectorAll(`[data-cwunit="${group}"]`)
+          .forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        compute();
+      });
+    });
+
+    Object.values(inputs).forEach((el) => el.addEventListener('input', compute));
+    basisEl.addEventListener('change', compute);
+    compute();
+  });
+</script>

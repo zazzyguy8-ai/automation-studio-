@@ -1,0 +1,138 @@
+---
+import Base from '../../layouts/Base.astro';
+import ClassCalculator from '../../components/ClassCalculator.astro';
+import ScaleTable from '../../components/ScaleTable.astro';
+import { CLASS_PROFILES, weightRangeOnPallet, PALLET_CF } from '../../lib/classes.ts';
+import { describeBand, formatClass } from '../../lib/freight.ts';
+
+export function getStaticPaths() {
+  return CLASS_PROFILES.map((profile, i) => ({
+    params: { cls: profile.slug },
+    props: {
+      profile,
+      // Neighbours on the scale, for internal linking.
+      lighter: CLASS_PROFILES[i - 1],
+      denser: CLASS_PROFILES[i + 1],
+    },
+  }));
+}
+
+const { profile, lighter, denser } = Astro.props;
+const label = formatClass(profile.freightClass);
+const range = weightRangeOnPallet(profile.band);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `What is freight class ${label}?`,
+        acceptedAnswer: { '@type': 'Answer', text: profile.summary },
+      },
+      {
+        '@type': 'Question',
+        name: `What density is freight class ${label}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Class ${label} covers freight with a density of ${describeBand(profile.band).toLowerCase()} under the NMFTA standard density schedule effective 19 July 2025.`,
+        },
+      },
+    ],
+  },
+];
+---
+
+<Base
+  title={`Freight Class ${label}: Density, Weight and What Ships At It`}
+  description={`Freight class ${label} covers ${describeBand(profile.band).toLowerCase()}. ${profile.summary}`}
+  schema={schema}
+>
+  <h1>Freight class {label}</h1>
+  <p class="lede">{profile.summary}</p>
+
+  <div class="tool" style="margin-bottom:1.6rem">
+    <div class="tool-head"><span>Class {label} at a glance</span></div>
+    <div class="result" style="border-top:0">
+      <div class="result-top">
+        <div>
+          <span class="result-label">Density band</span>
+          <span class="result-figure">{describeBand(profile.band)}</span>
+        </div>
+        <div>
+          <span class="result-label">On a 48×40×48 pallet</span>
+          <span class="result-figure">
+            {range.high === null ? `${range.low} lb and up` : `${range.low}–${range.high} lb`}
+          </span>
+        </div>
+        <div>
+          <span class="result-label">Relative cost</span>
+          <span class="result-figure">
+            {profile.freightClass <= 65 ? 'Low' : profile.freightClass <= 125 ? 'Moderate' : 'High'}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>What typically ships at class {label}</h2>
+  <ul>
+    {profile.commodities.map((c) => <li>{c}</li>)}
+  </ul>
+  <p>
+    These are illustrative, not definitive. Any of them can land in a different class depending on
+    how it is packed, and some carry their own NMFC item that overrides density entirely.
+  </p>
+
+  <h2>What to watch at this class</h2>
+  <p>{profile.note}</p>
+
+  <h2>How a shipment lands here</h2>
+  <p>
+    Freight classes at {label} when its density — total weight divided by total cubic feet of the
+    loaded handling unit — falls {describeBand(profile.band).toLowerCase()}. On the standard
+    48&nbsp;×&nbsp;40&nbsp;×&nbsp;48&nbsp;inch pallet, which is {PALLET_CF.toFixed(2)}&nbsp;cubic&nbsp;feet,
+    that works out to {range.high === null
+      ? `${range.low} lb or more`
+      : `between ${range.low} and ${range.high} lb`}.
+  </p>
+
+  <ClassCalculator heading={`Check whether your shipment is really class ${label}`} />
+
+  <h2>Neighbouring classes</h2>
+  <p>
+    {
+      denser ? (
+        <>
+          Denser freight rates <a href={`/freight-class/${denser.slug}/`}>class {formatClass(denser.freightClass)}</a>,
+          which is cheaper.
+        </>
+      ) : (
+        <>This is the densest and cheapest band on the scale.</>
+      )
+    }
+    {' '}
+    {
+      lighter ? (
+        <>
+          Lighter, bulkier freight rates <a href={`/freight-class/${lighter.slug}/`}>class {formatClass(lighter.freightClass)}</a>,
+          which costs more.
+        </>
+      ) : (
+        <>This is the lightest and most expensive band on the scale.</>
+      )
+    }
+  </p>
+
+  <h2>The full scale</h2>
+  <ScaleTable highlight={profile.freightClass} />
+
+  <div class="disclaimer">
+    Class {label} here means the outcome of the standard density schedule. A commodity-specific
+    NMFC item or your carrier's tariff can classify the same shipment differently. Check ClassIT or
+    your carrier before committing a class to a bill of lading.
+  </div>
+
+  <p><a href="/freight-class/">All classes →</a> &nbsp;·&nbsp; <a href="/">Calculator →</a></p>
+</Base>

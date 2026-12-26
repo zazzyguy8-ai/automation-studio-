@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import ScaleTable from '../components/ScaleTable.astro';
+---
+
+<Base
+  title="What Is Freight Class? A Plain Explanation for Shippers"
+  description="Freight class is the code that tells an LTL carrier how much space your shipment costs them. Here is what it is, who decides it, what changed in 2025, and how it drives your rate."
+>
+  <h1>What is freight class?</h1>
+  <p class="lede">
+    Freight class is a code between 50 and 400 that tells a less-than-truckload carrier roughly
+    how expensive your shipment is to haul. Low numbers are cheap and dense. High numbers are
+    bulky and expensive.
+  </p>
+
+  <h2>The problem it solves</h2>
+  <p>
+    A full truckload is simple to price: you buy the whole trailer. LTL is different. A carrier
+    puts freight from a dozen customers on one trailer, so it needs a way to say "this pallet
+    costs more of my trailer than that one" without negotiating every shipment from scratch. Freight
+    class is that shorthand. It is published by the National Motor Freight Traffic Association
+    (NMFTA) in the National Motor Freight Classification, the NMFC.
+  </p>
+
+  <h2>What actually determines it</h2>
+  <p>Classification considers four characteristics:</p>
+  <ul>
+    <li>
+      <strong>Density</strong> — weight per cubic foot. Since 2025 this is the dominant factor for
+      most commodities.
+    </li>
+    <li>
+      <strong>Stowability</strong> — whether it loads neatly alongside other freight, or is an
+      awkward shape, oversized, or cannot be stacked.
+    </li>
+    <li>
+      <strong>Handling</strong> — whether moving it needs anything out of the ordinary.
+    </li>
+    <li>
+      <strong>Liability</strong> — value per pound, fragility, theft appeal, whether it is
+      hazardous or can damage neighbouring freight.
+    </li>
+  </ul>
+  <p>
+    For a long time many commodities had a fixed class regardless of how they were packed. Docket
+    2025-1 changed that for more than 2,000 of them, moving them onto density-based classification
+    from 19&nbsp;July&nbsp;2025. The practical consequence: how you pack a pallet now changes its
+    class far more often than it used to.
+  </p>
+
+  <h2>The current scale</h2>
+  <ScaleTable caption="The 13 density subprovisions in force since 19 July 2025." />
+
+  <h2>Who decides your class, in practice</h2>
+  <p>
+    You declare a class on the bill of lading. The carrier checks it — increasingly with automated
+    dimensioners that photograph and measure every pallet crossing a dock. If their measurement
+    disagrees with yours, they rebill. You can dispute it, but the burden of proof is effectively
+    yours, and a photograph of a 50-inch pallet is hard to argue with.
+  </p>
+  <p>
+    This is why the useful thing is not just knowing your class but knowing how close you are to a
+    band edge. A shipment comfortably mid-band survives a sloppy measurement. A shipment a tenth of
+    a pcf from the next band does not.
+  </p>
+
+  <h2>Class is not the whole bill</h2>
+  <p>
+    Freight class sets the base rate. On top of it sit fuel surcharge, accessorials (liftgate,
+    residential, inside delivery, limited access), and the linear foot rule, which can take a
+    shipment out of class rating altogether once it occupies enough deck.
+  </p>
+
+  <p>
+    <a href="/">Calculate your class →</a> &nbsp;·&nbsp;
+    <a href="/how-to-calculate-freight-class/">See it worked through step by step →</a>
+  </p>
+</Base>

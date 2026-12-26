@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import ClassCalculator from '../../components/ClassCalculator.astro';
+---
+
+<Base
+  title="Freight Density Calculator (lb per cubic foot)"
+  description="Work out freight density in pounds per cubic foot from pallet dimensions and weight, in inches or centimetres. Shows cubic feet, density and the density band your shipment falls in."
+>
+  <h1>Freight density calculator</h1>
+  <p class="lede">
+    Density in pounds per cubic foot is the number every other LTL decision hangs off. Enter the
+    loaded pallet and read it off.
+  </p>
+
+  <ClassCalculator heading="Density calculator" />
+
+  <h2>The formula</h2>
+  <p>
+    <strong>Density = total weight in pounds ÷ total cubic feet.</strong> Cubic feet is length ×
+    width × height in inches divided by 1728, multiplied by the number of identical handling
+    units.
+  </p>
+  <p>
+    The part people get wrong is not the arithmetic, it is the measuring. Carriers dimension the
+    handling unit as presented: the pallet deck counts, shrink wrap counts, and a carton that
+    overhangs the pallet edge sets the width. A load measured at the carton rather than the
+    pallet reads denser than it is, and the correction arrives as a reclassification charge.
+  </p>
+
+  <h2>Why density decides the price</h2>
+  <p>
+    A trailer fills up by volume long before it reaches its weight limit. Freight that occupies a
+    lot of deck space for little weight is worth less per foot to the carrier, so it is rated into
+    a higher class. Dense freight subsidises nothing and rates low. That is the whole logic of the
+    classification system compressed into one sentence.
+  </p>
+
+  <p>
+    <a href="/">Get the estimated class as well →</a> &nbsp;·&nbsp;
+    <a href="/freight-class-chart/">See the full density chart →</a>
+  </p>
+</Base>

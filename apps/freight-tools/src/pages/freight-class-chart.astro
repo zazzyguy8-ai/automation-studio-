@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import ScaleTable from '../components/ScaleTable.astro';
+import { DENSITY_SCALE, LEGACY_ONLY_CLASSES, formatClass } from '../lib/freight.ts';
+
+const PALLET_CF = 53.33; // 48 x 40 x 48 inches
+---
+
+<Base
+  title="Freight Class Chart (Current 13-Tier NMFC Density Scale)"
+  description="The freight class chart as it stands after NMFTA Docket 2025-1: all 13 density bands, the classes they map to, and the weight each band works out to on a standard 48x40x48 pallet."
+  wide
+>
+  <h1>Freight class chart</h1>
+  <p class="lede">
+    The standard density schedule has had 13 subprovisions since 19&nbsp;July&nbsp;2025. Charts
+    showing 11 bands, or showing classes 110 and 150 as density outcomes, describe the system
+    that was replaced.
+  </p>
+
+  <ScaleTable />
+
+  <h2>What each band weighs on a standard pallet</h2>
+  <p>
+    Most LTL freight moves on a 48&nbsp;×&nbsp;40&nbsp;inch pallet loaded to about 48&nbsp;inches,
+    which is 53.33&nbsp;cubic&nbsp;feet. Here is the same scale expressed as the weight you would
+    need on that footprint, which is usually the more useful direction to read it.
+  </p>
+
+  <div class="table-scroll">
+    <table>
+      <caption>Weight on one 48 x 40 x 48 inch pallet (53.33 cubic feet).</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="num">Class</th>
+          <th scope="col">Density band</th>
+          <th scope="col" class="num">Weight on that pallet</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          [...DENSITY_SCALE].reverse().map((b) => {
+            const low = Math.round(b.minInclusive * PALLET_CF);
+            const high = b.maxExclusive === null ? null : Math.round(b.maxExclusive * PALLET_CF);
+            return (
+              <tr>
+                <td class="num">
+                  <a href={`/freight-class/${formatClass(b.freightClass).replace('.', '-')}/`}>
+                    {formatClass(b.freightClass)}
+                  </a>
+                </td>
+                <td>
+                  {b.maxExclusive === null
+                    ? `${b.minInclusive} pcf and up`
+                    : b.minInclusive === 0
+                      ? `under ${b.maxExclusive} pcf`
+                      : `${b.minInclusive}-${b.maxExclusive} pcf`}
+                </td>
+                <td class="num">
+                  {high === null ? `${low} lb and up` : `${low}-${high} lb`}
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>The classes that are no longer density outcomes</h2>
+  <p>
+    Classes {LEGACY_ONLY_CLASSES.map((c) => formatClass(c)).join(', ')} were part of the old
+    18-class system. A density lookup will not produce them now, but they have not vanished from
+    the world: they persist in legacy tariffs and in commodity-specific NMFC items. If a carrier
+    bills you class&nbsp;110, that is not automatically an error — it means the commodity is being
+    rated on something other than the standard density schedule.
+  </p>
+
+  <h2>Reading the chart without getting caught out</h2>
+  <ul>
+    <li>
+      <strong>Lower bound inclusive.</strong> Exactly 12.0&nbsp;pcf is class&nbsp;85, not 92.5.
+    </li>
+    <li>
+      <strong>Density is computed on the whole handling unit.</strong> Pallet included, wrap
+      included, overhang included.
+    </li>
+    <li>
+      <strong>Denser is cheaper.</strong> Class&nbsp;50 is the cheapest to ship and
+      class&nbsp;400 the most expensive, which is the opposite of what the numbers look like.
+    </li>
+    <li>
+      <strong>The chart is not the classification.</strong> It is the default route when no
+      commodity-specific item applies.
+    </li>
+  </ul>
+
+  <p><a href="/">Run your own numbers through the calculator →</a></p>
+</Base>

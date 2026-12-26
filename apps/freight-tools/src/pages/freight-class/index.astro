@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CLASS_PROFILES, weightRangeOnPallet } from '../../lib/classes.ts';
+import { describeBand, formatClass } from '../../lib/freight.ts';
+---
+
+<Base
+  title="Every Freight Class Explained (50 to 400)"
+  description="A page for each of the 13 freight classes on the current NMFC density scale: the density band, what it weighs on a standard pallet, what ships at it and what to watch for."
+  wide
+>
+  <h1>Every freight class, explained</h1>
+  <p class="lede">
+    Thirteen classes, lightest and most expensive first. Each page covers the density band, the
+    weight it works out to on a standard pallet, typical commodities, and the specific thing that
+    catches shippers out at that class.
+  </p>
+
+  <ul class="tool-grid">
+    {
+      CLASS_PROFILES.map((p) => {
+        const r = weightRangeOnPallet(p.band);
+        return (
+          <li>
+            <a href={`/freight-class/${p.slug}/`}>
+              <strong>Class {formatClass(p.freightClass)}</strong>
+              <span>
+                {describeBand(p.band)}
+                <br />
+                {r.high === null ? `${r.low} lb and up` : `${r.low}–${r.high} lb`} on a 48×40×48 pallet
+              </span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  <h2>Remember which direction the numbers run</h2>
+  <p>
+    Class&nbsp;50 is the cheapest and class&nbsp;400 the most expensive, which is the opposite of
+    the intuition most people bring to it. The number is not a price — it is a position on a
+    density scale, and dense freight is what carriers want.
+  </p>
+
+  <p><a href="/freight-class-chart/">See the whole scale as one chart →</a></p>
+</Base>
