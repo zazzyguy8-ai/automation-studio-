@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import ClassCalculator from '../components/ClassCalculator.astro';
+import { href } from '../site.js';
+
+const faq = [
+  { q: 'What is a freight reclassification fee?', a: 'A charge a carrier applies when the freight they measure does not match the class declared on the bill of lading. You are rebilled at the correct class and charged an administrative fee on top, often in the region of twenty to fifty dollars per correction, varying by carrier and tariff.' },
+  { q: 'What is a reweigh fee?', a: 'The same idea applied to weight. Carriers run freight across certified scales, and if the weight differs from the bill of lading beyond a tolerance, the shipment is rebilled at the weight found, with a fee. Because class depends on density, a reweigh often triggers a reclassification as well.' },
+  { q: 'Can I dispute a reclassification?', a: 'Yes. Ask the carrier for the inspection certificate, which should show the measurements taken, the weight, and usually photographs. Compare it against your own measurements and the NMFC provision being applied. Disputes succeed most often when the carrier measured a different configuration than the one that shipped, or applied a fixed-class item to goods that rate on density.' },
+  { q: 'How do I stop getting reclassified?', a: 'Measure the wrapped, loaded pallet at its widest and tallest point, weigh rather than estimate, and when the density lands within a few per cent of a band edge, declare the safer side. Most corrections come from a handful of near-edge shipments, not from the whole file.' },
+];
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+---
+
+<Base
+  title="Freight Reclassification and Reweigh Fees: Why They Happen"
+  description="Why LTL carriers reclassify and reweigh shipments, how dimensioners measure, what an inspection certificate should show, how to dispute a correction, and how to stop the corrections happening."
+  schema={schema}
+  wide
+>
+  <h1>Reclassification and reweigh fees</h1>
+  <p class="lede">
+    You quoted class 92.5. The invoice says class 100, plus a fee. This is why that happens, and
+    why it tends to happen to the same few shipments over and over.
+  </p>
+
+  <h2>What the carrier actually does</h2>
+  <p>
+    Freight moving through an LTL terminal passes a dimensioner: a scanner, often an archway or an
+    overhead rig, that measures a pallet to within about a quarter of an inch in a couple of
+    seconds, photographs it, and weighs it on a certified scale. It is not a spot check any more.
+    On many networks it is every shipment, every time.
+  </p>
+  <p>
+    The system compares what it measured against your bill of lading. Outside tolerance, the
+    shipment is rebilled and a fee is added.
+  </p>
+
+  <h2>Why near-edge shipments get caught</h2>
+  <p>
+    Class comes from density, and density bands have hard edges. At 10.0 pounds per cubic foot a
+    shipment is class 92.5. At 9.99 it is class 100. If your pallet sits near that line, a half-inch
+    of shrink wrap bulge or ten pounds of pallet variation flips it.
+  </p>
+  <p>
+    This is why corrections cluster. A file of two hundred shipments usually has a handful sitting
+    within a few per cent of a band edge, and those are the ones that keep coming back.
+  </p>
+
+  <ClassCalculator heading="Check whether yours sits near an edge" />
+
+  <p>
+    <a href={href('/tools/bulk-freight-class-calculator/')}>Check a whole spreadsheet at once →</a>
+    The bulk tool counts and flags every near-edge row in a file.
+  </p>
+
+  <h2>The other triggers</h2>
+  <ul>
+    <li><strong>Measuring before wrapping.</strong> The dimensioner sees the wrapped, bulging unit.</li>
+    <li><strong>Forgetting the pallet.</strong> Its height and its 35 to 50 pounds are part of the shipment.</li>
+    <li><strong>Estimating weight</strong> from a packing list rather than weighing.</li>
+    <li><strong>Overhang.</strong> Cartons past the pallet edge are measured at their widest point.</li>
+    <li>
+      <strong>Applying an outdated NMFC item.</strong> Docket 2025-1 moved thousands of commodities
+      onto density, so an item number you have used for years may no longer behave the same way.
+      <a href={href('/nmfc-codes/')}>More on the 2025 change →</a>
+    </li>
+    <li><strong>Stacking two units into one.</strong> That changes the handling unit count and the dimensions.</li>
+  </ul>
+
+  <h2>Disputing a correction</h2>
+  <ol>
+    <li>
+      <strong>Ask for the inspection certificate.</strong> It should show the measurements, the
+      weight, the provision applied and usually photographs. Without it, there is nothing to argue
+      against, and a carrier that cannot produce one is in a weak position.
+    </li>
+    <li>
+      <strong>Compare the configuration.</strong> A common and winnable dispute is the carrier
+      measuring a restacked or combined unit rather than what left your dock.
+    </li>
+    <li>
+      <strong>Check the provision.</strong> If your commodity rates on density and the carrier has
+      applied a fixed class, or vice versa, that is a substantive error rather than a measurement
+      disagreement.
+    </li>
+    <li>
+      <strong>Keep your own evidence.</strong> A photograph of the wrapped pallet beside a tape
+      measure, and a scale ticket, settle most of these in one email.
+    </li>
+    <li><strong>Mind the window.</strong> Tariffs set a limited period for disputing a correction.</li>
+  </ol>
+
+  <h2>What this is worth getting right</h2>
+  <p>
+    A single correction is a nuisance. The same product line reclassified on every shipment for a
+    year is a budget item, and it is invisible until someone checks the invoices against the bills
+    of lading. If you ship repeat SKUs, measuring them once properly and recording the result pays
+    for itself quickly.
+  </p>
+
+  <h2>Common questions</h2>
+  <dl class="faq">
+    {faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}
+  </dl>
+
+  <p>
+    <a href={href('/how-to-calculate-freight-class/')}>How to measure and calculate properly →</a> &nbsp;·&nbsp;
+    <a href={href('/ltl-freight-quote/')}>Preparing a quote that holds →</a>
+  </p>
+</Base>

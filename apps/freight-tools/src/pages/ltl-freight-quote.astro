@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import ClassCalculator from '../components/ClassCalculator.astro';
+import { href } from '../site.js';
+
+const faq = [
+  { q: 'What information do I need to get an LTL freight quote?', a: 'Origin and destination zip codes, the number of handling units, the dimensions and weight of each, the freight class, whether either end is residential or limited access, and whether you need a liftgate. Missing any of these is the main reason a quote changes after booking.' },
+  { q: 'Why did my LTL quote go up after delivery?', a: 'Almost always because the carrier measured or weighed the freight and found something different from the bill of lading, or because an accessorial such as a liftgate or residential delivery was needed but not declared. Both produce a rebill plus an administrative fee.' },
+  { q: 'Are online LTL quotes accurate?', a: 'They are accurate for the inputs you give them. The arithmetic is not usually where quotes go wrong; the declared class, the undeclared accessorial and the understated dimensions are. A quote built on measured dimensions and an honest class rarely moves.' },
+  { q: 'How long is an LTL freight quote valid?', a: 'Typically from a few days to 30 days, and the fuel surcharge component is reset weekly against a diesel index, so even a valid quote can move with fuel. The quote document states its own expiry.' },
+];
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+---
+
+<Base
+  title="LTL Freight Quote: What You Need and How to Stop It Changing"
+  description="What an LTL carrier needs before quoting, how the number is built, which accessorials get added later, and how to prepare a quote request that the final invoice actually matches."
+  schema={schema}
+  wide
+>
+  <h1>Getting an LTL freight quote</h1>
+  <p class="lede">
+    The hard part is not getting a quote. It is getting one that matches the invoice. Most of the
+    gap comes from three things you control before you ask.
+  </p>
+
+  <div class="disclaimer">
+    This site does not sell freight or broker shipments, and gives no live rates. It explains what
+    carriers price on and gives you the measurements to quote with. Rates come from a carrier or
+    broker against your own tariff.
+  </div>
+
+  <h2>What you need before you ask</h2>
+  <ol>
+    <li><strong>Origin and destination zip codes.</strong> Not city names: rating is by zip.</li>
+    <li>
+      <strong>Handling units, with real dimensions.</strong> Measure the loaded pallet including
+      overhang and the pallet itself, at its tallest point. Shrink wrap counts.
+    </li>
+    <li><strong>Weight per handling unit</strong>, as weighed, not as estimated from the packing list.</li>
+    <li>
+      <strong>Freight class.</strong> Mostly a density outcome since July 2025.
+      <a href={href('/')}>Work it out →</a>
+    </li>
+    <li>
+      <strong>Every accessorial, declared up front.</strong> Liftgate at either end, residential,
+      limited access, inside delivery, appointment required, notification before delivery.
+    </li>
+  </ol>
+
+  <h2>Get your class right before you ask</h2>
+  <p>
+    A declared class that the carrier disagrees with is the single most common reason a quote and
+    an invoice diverge. Measure, calculate, and if you land close to a band edge, quote the safer
+    side of it.
+  </p>
+
+  <ClassCalculator heading="Freight class for your quote" />
+
+  <p>
+    <a href={href('/tools/bulk-freight-class-calculator/')}>Quoting a whole list? Classify it in one go →</a>
+  </p>
+
+  <h2>How the number is built</h2>
+  <p>
+    Carriers start from a base tariff rate for the class, the weight break and the lane, apply your
+    negotiated discount, add a fuel surcharge reset weekly against a diesel index, then add
+    accessorials. Brokers add a margin on top, which is often worth it for the claims handling and
+    the carrier relationships, and sometimes is not.
+  </p>
+  <p>
+    The weight break matters more than people expect. Tariffs price in bands, and the rate per
+    hundredweight drops as you cross into a heavier one. Just below a break, <em>adding</em> weight
+    can lower the total bill.
+  </p>
+
+  <h2>Where quotes quietly go wrong</h2>
+  <ul>
+    <li>
+      <strong>Dimensions measured before wrapping.</strong> The carrier measures what arrives on
+      the dock, bulges included.
+    </li>
+    <li>
+      <strong>An undeclared liftgate.</strong> If the consignee has no dock, you need one, and
+      finding that out on delivery day costs more than booking it.
+    </li>
+    <li>
+      <strong>A residential address that looks commercial.</strong> Home businesses and farms get
+      rated residential, and it is not a judgement call you get to make.
+    </li>
+    <li>
+      <strong>Crossing the linear foot threshold.</strong> Past roughly 12 feet of deck, class
+      rating can stop applying.
+      <a href={href('/tools/linear-feet-calculator/')}>Check yours →</a>
+    </li>
+    <li>
+      <strong>Quoting the piece weight instead of the total.</strong> An easy slip on a multi-pallet
+      line, and it inverts the density.
+    </li>
+  </ul>
+
+  <h2>Comparing quotes properly</h2>
+  <p>
+    Compare the all-in delivered cost, not the base rate: one carrier's cheaper line haul can lose
+    to another's lower fuel surcharge or free liftgate. Then weigh transit days and the carrier's
+    claims record on your lane. The cheapest quote on a lane where that carrier damages freight is
+    not the cheapest shipment.
+  </p>
+
+  <h2>Common questions</h2>
+  <dl class="faq">
+    {faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}
+  </dl>
+
+  <p>
+    <a href={href('/ltl-freight/')}>How LTL pricing works →</a> &nbsp;·&nbsp;
+    <a href={href('/freight-reclassification/')}>Why invoices get corrected →</a>
+  </p>
+</Base>
