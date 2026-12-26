@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../site.js';
+---
+
+<Base
+  title="LTL vs FTL: Which Is Cheaper, and Where the Crossover Is"
+  description="The practical difference between less-than-truckload and full truckload freight: cost, transit time, handling and damage risk, and the shipment size at which one becomes cheaper than the other."
+  wide
+>
+  <h1>LTL vs FTL</h1>
+  <p class="lede">
+    Less-than-truckload means you share a trailer and pay for your share. Full truckload means you
+    buy the trailer. The interesting question is where the line sits, and it is not where most
+    people put it.
+  </p>
+
+  <div class="table-scroll">
+    <table>
+      <caption>The practical differences.</caption>
+      <thead>
+        <tr><th scope="col"></th><th scope="col">LTL</th><th scope="col">FTL</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem">Typical size</th><td>1–6 pallets, 150–15,000 lb</td><td>10+ pallets, or any load needing the whole deck</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem">Priced on</th><td>Freight class, weight break, distance</td><td>Lane, equipment and market rate for the trip</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem">Does density matter?</th><td>Yes, it largely sets the class</td><td>No, you pay for the trailer either way</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem">Handling</th><td>Loaded and unloaded several times through terminals</td><td>Loaded once, unloaded once</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem">Transit</th><td>Slower; hub and spoke, quoted in business days</td><td>Faster; direct</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem">Damage risk</th><td>Higher, in proportion to handling</td><td>Lower</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem">Accessorials</th><td>Many, and they add up</td><td>Fewer; detention and layover instead</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Where the crossover actually is</h2>
+  <p>
+    The honest answer is that there are three options, not two, and the middle one is the one
+    people forget. Between LTL and full truckload sits <strong>volume or partial
+    truckload</strong>: your freight still shares a trailer, but it is priced as a block of deck
+    space rather than by class.
+  </p>
+  <p>
+    The trigger is usually the linear foot rule. Once a shipment occupies more than about
+    12&nbsp;linear&nbsp;feet, many LTL tariffs stop class rating it and apply a capacity charge
+    instead — at which point LTL has lost its advantage and you should be pricing it as volume.
+    <a href={href('/tools/linear-feet-calculator/')}>Work out your linear feet →</a>
+  </p>
+
+  <h2>When LTL wins even though it looks expensive</h2>
+  <ul>
+    <li><strong>Dense, small shipments.</strong> A class 50 or 55 pallet is cheap to move and does not justify a trailer.</li>
+    <li><strong>Flexible delivery dates.</strong> If a couple of extra days cost you nothing, the terminal network is a bargain.</li>
+    <li><strong>Many destinations.</strong> Six pallets to six cities is six LTL shipments, not one truckload.</li>
+  </ul>
+
+  <h2>When truckload wins even though it looks expensive</h2>
+  <ul>
+    <li><strong>Fragile or high-value freight.</strong> You are buying the absence of handling, and the claims you do not file.</li>
+    <li><strong>Very light, bulky freight.</strong> At class 250 or above you are paying heavily for air; a dedicated trailer can be cheaper for a full load of it.</li>
+    <li><strong>Tight delivery windows.</strong> LTL transit is a quote, not a promise.</li>
+    <li><strong>Anything that cannot be stacked or turned.</strong> It will consume more deck than its footprint suggests, and the tariff will notice.</li>
+  </ul>
+
+  <h2>The arithmetic worth doing</h2>
+  <p>
+    Before assuming LTL, get both numbers. Work out your freight class and your linear feet, then
+    ask for an LTL quote and a volume quote on the same shipment. Between roughly 12 and
+    20&nbsp;linear&nbsp;feet they are frequently within a few per cent of each other, and which
+    one wins varies by lane and by week.
+  </p>
+
+  <p>
+    <a href={href('/')}>Freight class calculator →</a> &nbsp;·&nbsp;
+    <a href={href('/ltl-freight/')}>How LTL pricing works →</a> &nbsp;·&nbsp;
+    <a href={href('/tools/pallet-calculator/')}>Pallet calculator →</a>
+  </p>
+</Base>

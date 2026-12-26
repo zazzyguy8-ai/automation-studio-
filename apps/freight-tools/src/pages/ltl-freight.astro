@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../site.js';
+
+const faq = [
+  { q: 'What does LTL freight mean?', a: 'LTL stands for less-than-truckload. It is freight too large for a parcel carrier but too small to need a whole trailer, typically one to six pallets or roughly 150 to 15,000 pounds. Several shippers share one trailer and each pays for the portion they use.' },
+  { q: 'How much does LTL freight cost?', a: 'The base rate comes from the freight class, the distance, and the weight break your shipment falls into. On top sit a fuel surcharge and any accessorials such as liftgate, residential delivery or inside delivery. Two shipments of identical weight can differ substantially in price if their density differs.' },
+  { q: 'When should I use LTL instead of full truckload?', a: 'LTL usually wins below about six pallets or 12 linear feet of trailer deck. Past that, volume or partial-truckload rates are often cheaper, and a full truckload becomes competitive at roughly 10 pallets or more because it avoids repeated handling at terminals.' },
+  { q: 'How long does LTL freight take?', a: 'LTL moves through a hub-and-spoke terminal network rather than point to point, so it is slower than truckload over the same distance. Transit is quoted in business days and typically runs one day per 500 miles, plus a day. Freight is handled several times, which is also why damage rates are higher than truckload.' },
+];
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+---
+
+<Base
+  title="LTL Freight: What It Is, How It Is Priced, and When to Use It"
+  description="A plain guide to less-than-truckload freight: what LTL means, how carriers price it through freight class and weight breaks, what the accessorials are, and the point at which volume or truckload becomes cheaper."
+  schema={schema}
+  wide
+>
+  <h1>LTL freight</h1>
+  <p class="lede">
+    Less-than-truckload is how freight moves when it is too big for a parcel carrier and too small
+    to fill a trailer. Several shippers share the deck, and each pays for the share they take up.
+  </p>
+
+  <h2>What LTL means</h2>
+  <p>
+    A full truckload is one customer's freight moving directly from origin to destination. LTL is
+    the opposite arrangement: your pallets are collected, taken to a local terminal, sorted onto a
+    line-haul trailer with other people's freight, moved to a terminal near the destination, sorted
+    again, and delivered on a local vehicle. That network is why LTL is affordable for two pallets
+    and why it is slower and more handling-intensive than truckload.
+  </p>
+  <p>
+    The usual range is one to six pallets, or roughly 150 to 15,000&nbsp;lb. Below that, parcel is
+    normally cheaper. Above it, you are heading for volume or truckload pricing.
+  </p>
+
+  <h2>How an LTL rate is built</h2>
+  <ol>
+    <li>
+      <strong>Freight class</strong> — set mostly by density since the 2025 rule change. This is
+      the single biggest lever you control.
+      <a href={href('/')}>Calculate yours →</a>
+    </li>
+    <li>
+      <strong>Weight break</strong> — tariffs price in bands, and the rate per hundredweight falls
+      as you cross into a heavier band. Just under a break, adding weight can genuinely reduce the
+      total bill.
+    </li>
+    <li><strong>Distance</strong> — origin and destination zip, run through the carrier's tariff.</li>
+    <li>
+      <strong>Fuel surcharge</strong> — a percentage of the base rate, reset weekly against a
+      published diesel index.
+    </li>
+    <li>
+      <strong>Accessorials</strong> — liftgate, residential pickup or delivery, inside delivery,
+      limited access, appointment, reconsignment. These routinely add more than people expect.
+    </li>
+  </ol>
+
+  <h2>The two things that quietly reprice a shipment</h2>
+  <p>
+    <strong>Reclassification.</strong> You declare a class; the carrier measures and weighs on the
+    dock and bills what they find. If your density sat near a band edge, a small discrepancy
+    changes the class and you get a correction plus a fee.
+    <a href={href('/freight-class-chart/')}>See where the edges are →</a>
+  </p>
+  <p>
+    <strong>The linear foot rule.</strong> Past a threshold in the tariff, commonly
+    12&nbsp;linear&nbsp;feet, class rating can stop applying altogether and the shipment moves onto
+    a capacity or volume rate.
+    <a href={href('/tools/linear-feet-calculator/')}>Check whether you cross it →</a>
+  </p>
+
+  <h2>LTL, volume, or truckload</h2>
+  <div class="table-scroll">
+    <table>
+      <caption>Rough guidance. The crossover depends on lane, density and how competitive your rates are.</caption>
+      <thead>
+        <tr><th scope="col">Size</th><th scope="col">Usually cheapest</th><th scope="col">Why</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Under 150 lb, one carton</td><td>Parcel</td><td>No pallet handling, dense network</td></tr>
+        <tr><td>1–6 pallets, under 12 linear ft</td><td>LTL</td><td>You pay only for the deck you use</td></tr>
+        <tr><td>6–12 pallets, 12–20 linear ft</td><td>Volume / partial truckload</td><td>Past the linear foot rule, class rating stops helping</td></tr>
+        <tr><td>12+ pallets, or time-critical, or fragile</td><td>Full truckload</td><td>One handling at each end, direct transit</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><a href={href('/ltl-vs-ftl/')}>The LTL and FTL comparison in full →</a></p>
+
+  <h2>How to pay less without negotiating</h2>
+  <ul>
+    <li><strong>Build denser pallets.</strong> Consolidating two half-height pallets into one full one can move you two classes.</li>
+    <li><strong>Measure honestly and round against yourself.</strong> Reclassification costs more than the class you avoided.</li>
+    <li><strong>Watch the weight breaks.</strong> Just under one, adding weight can lower the total.</li>
+    <li><strong>Declare accessorials up front.</strong> They cost less quoted than discovered.</li>
+    <li><strong>Stay under the linear foot threshold</strong> if you can, or price it as volume if you cannot.</li>
+  </ul>
+
+  <h2>Common questions</h2>
+  <dl class="faq">
+    {faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}
+  </dl>
+</Base>

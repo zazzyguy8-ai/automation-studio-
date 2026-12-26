@@ -1,0 +1,179 @@
+/**
+ * Drives the real calculators in a browser against a running preview server.
+ *
+ * The unit tests cover the arithmetic; this covers the wiring between that
+ * arithmetic and the page, which is where a working library still ships a
+ * broken tool. Start `npm run preview` first, then run this.
+ *
+ * Playwright is resolved through createRequire so it is picked up from a
+ * global install as well as a local one.
+ */
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+
+const BASE = process.env.CHECK_BASE ?? 'http://localhost:4321/automation-studio-';
+const fails = [];
+const ok = (label, cond, detail = '') => {
+  if (cond) console.log(`  PASS  ${label}`);
+  else {
+    console.log(`  FAIL  ${label} ${detail}`);
+    fails.push(label);
+  }
+};
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
+
+const errors = [];
+page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+page.on('pageerror', (e) => errors.push(String(e)));
+
+// ---------- homepage calculator ----------
+console.log('\nHomepage freight class calculator');
+await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+
+const out = (name) => page.locator(`[data-out="${name}"]`).first().innerText();
+
+ok('default 48x40x48 @ 500lb gives class 100', (await out('class')) === '100', await out('class'));
+ok('density reads 9.38 pcf', (await out('density')) === '9.38', await out('density'));
+ok('cubic feet reads 53.33', (await out('cuft')) === '53.33', await out('cuft'));
+
+// Band edge: 533.34 lb on 53.33 cf is 10.0 pcf exactly -> class 92.5 + warning.
+await page.fill('#fc-weight', '533.34');
+await page.waitForTimeout(120);
+ok('exactly 10.0 pcf gives class 92.5 (lower bound inclusive)', (await out('class')) === '92.5', await out('class'));
+const edge = await page.locator('[data-out="edge-note"]').innerText();
+ok('band-edge warning appears', /Close to a band edge/i.test(edge));
+
+// Mid-band should not warn.
+await page.fill('#fc-weight', '500');
+await page.waitForTimeout(120);
+ok('mid-band shows no warning', (await page.locator('[data-out="edge-note"]').innerText()).trim() === '');
+
+// Light and bulky.
+await page.fill('#fc-height', '60');
+await page.fill('#fc-weight', '120');
+await page.waitForTimeout(120);
+ok('48x40x60 @ 120lb gives class 300', (await out('class')) === '300', await out('class'));
+
+// Dense.
+await page.fill('#fc-height', '24');
+await page.fill('#fc-weight', '1500');
+await page.waitForTimeout(120);
+ok('48x40x24 @ 1500lb gives class 50', (await out('class')) === '50', await out('class'));
+
+// Metric equivalence.
+await page.fill('#fc-length', '121.92');
+await page.fill('#fc-width', '101.6');
+await page.fill('#fc-height', '121.92');
+await page.fill('#fc-weight', '226.796');
+await page.click('[data-unit="dim"][data-value="cm"]');
+await page.click('[data-unit="wt"][data-value="kg"]');
+await page.waitForTimeout(150);
+ok('metric 121.92x101.6x121.92cm @ 226.8kg also gives class 100', (await out('class')) === '100', await out('class'));
+
+// Multiple pieces must scale volume, not change density.
+await page.click('[data-unit="dim"][data-value="in"]');
+await page.click('[data-unit="wt"][data-value="lb"]');
+await page.fill('#fc-length', '48');
+await page.fill('#fc-width', '40');
+await page.fill('#fc-height', '48');
+await page.fill('#fc-weight', '1000');
+await page.fill('#fc-pieces', '2');
+await page.waitForTimeout(150);
+ok('2 pallets @ 1000lb total keeps class 100', (await out('class')) === '100', await out('class'));
+ok('2 pallets doubles cubic feet to 106.67', (await out('cuft')) === '106.67', await out('cuft'));
+
+// Invalid input must explain, not silently show a stale answer.
+await page.fill('#fc-weight', '0');
+await page.waitForTimeout(150);
+const errText = await page.locator('[data-out="error-text"]').innerText();
+ok('zero weight shows a clear message', /greater than zero/i.test(errText), errText);
+
+// ---------- chargeable weight ----------
+console.log('\nChargeable weight calculator');
+await page.goto(`${BASE}/tools/chargeable-weight-calculator/`, { waitUntil: 'networkidle' });
+const cw = (n) => page.locator(`[data-cwout="${n}"]`).first().innerText();
+
+// 120x80x100cm = 0.96 cbm -> 160 kg volumetric vs 180 kg actual -> bills on gross.
+ok('0.96cbm @ 180kg bills on gross weight', (await cw('chargeable')).includes('180'), await cw('chargeable'));
+ok('volumetric computes to 160 kg', (await cw('volumetric')).includes('160'), await cw('volumetric'));
+ok('volume reads 0.96 cbm', (await cw('volume')).includes('0.96'), await cw('volume'));
+ok('note says actual weight governs', /actual weight/i.test(await cw('note')));
+
+await page.fill('#cw-weight', '90');
+await page.waitForTimeout(150);
+ok('same crate at 90kg flips to volumetric', (await cw('chargeable')).includes('160'), await cw('chargeable'));
+ok('note warns you pay on volume', /pay on volume/i.test(await cw('note')));
+
+// ---------- linear feet ----------
+console.log('\nLinear feet calculator');
+await page.goto(`${BASE}/tools/linear-feet-calculator/`, { waitUntil: 'networkidle' });
+const lf = (n) => page.locator(`[data-lfout="${n}"]`).first().innerText();
+ok('6 pallets = 12 linear feet', (await lf('feet')) === '12', await lf('feet'));
+ok('2 per row', (await lf('perrow')) === '2', await lf('perrow'));
+await page.fill('#lf-pieces', '10');
+await page.waitForTimeout(150);
+ok('10 pallets = 20 linear feet', (await lf('feet')) === '20', await lf('feet'));
+ok('over threshold warns', /Over the 12-foot threshold/i.test(await lf('note')));
+await page.click('[data-lfstack][data-value="yes"]');
+await page.waitForTimeout(150);
+// 10 stacked = 5 units at 2 per row = 3 rows (2+2+1) = 12 ft. Rows are
+// discrete, so stacking does not halve the figure exactly.
+ok('stacking 10 pallets drops 20 ft to 12 ft', (await lf('feet')) === '12', await lf('feet'));
+ok('stacked row count is 3', (await lf('rows')) === '3', await lf('rows'));
+
+// ---------- a per-class page ----------
+console.log('\nPer-class page');
+await page.goto(`${BASE}/freight-class/92-5/`, { waitUntil: 'networkidle' });
+const h1 = await page.locator('h1').innerText();
+ok('class 92.5 page renders with correct heading', h1 === 'Freight class 92.5', h1);
+ok('shows its density band', (await page.content()).includes('10 but less than 12 pcf'));
+ok('highlights its row in the scale table', (await page.locator('tr.is-current').count()) === 1);
+
+// ---------- pallet calculator ----------
+console.log('\nPallet calculator');
+await page.goto(`${BASE}/tools/pallet-calculator/`, { waitUntil: 'networkidle' });
+const pl = (n) => page.locator(`[data-plout="${n}"]`).first().innerText();
+
+// 12in carton on a 48x40 pallet: 12 per layer, 4 layers under a 60in cap
+// once the 5.5in deck is counted.
+ok('12in cartons give 48 per pallet', (await pl('perpallet')) === '48', await pl('perpallet'));
+ok('reports 4 layers of 12', (await pl('layers')) === '4 x 12'.replace('x', '\u00d7'), await pl('layers'));
+ok('loaded height is 53.5 in', (await pl('height')) === '53.5 in', await pl('height'));
+ok('53ft van takes 30 pallets turned', (await pl('pallets')) === '30', await pl('pallets'));
+ok('total cartons is 1,440', (await pl('totalcartons')) === '1,440', await pl('totalcartons'));
+ok('explains single-orientation method', /conservative floor/i.test(await pl('note')));
+ok('spots unused headroom for a second tier', /second tier/i.test(await pl('note')));
+
+await page.selectOption('#pl-equip', 'container20');
+await page.waitForTimeout(150);
+ok('20ft container takes 8 pallets single-orientation', (await pl('pallets')) === '8', await pl('pallets'));
+
+// A carton that cannot fit must say so rather than show zero.
+await page.fill('#pl-cl', '60');
+await page.waitForTimeout(150);
+const plErr = await page.locator('[data-plout="error"]').innerText();
+ok('oversized carton explains the problem', /does not fit on a/i.test(plErr), plErr);
+
+// ---------- base path integrity ----------
+console.log('\nBase path');
+await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+const navHrefs = await page.locator('.site-nav a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+ok('every nav link carries the base prefix', navHrefs.every((h) => h.startsWith('/automation-studio-')), navHrefs.join(' '));
+const canonical = await page.locator('link[rel=canonical]').getAttribute('href');
+ok('canonical points at the Pages origin', canonical === 'https://zazzyguy8-ai.github.io/automation-studio-/', canonical);
+
+// ---------- screenshots ----------
+await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+await page.screenshot({ path: 'home.png', fullPage: false });
+await page.setViewportSize({ width: 390, height: 844 });
+await page.screenshot({ path: 'home-mobile.png', fullPage: false });
+
+console.log(`\nConsole errors: ${errors.length}`);
+errors.forEach((e) => console.log('  ' + e));
+
+await browser.close();
+console.log(`\n${fails.length === 0 ? 'ALL BROWSER CHECKS PASSED' : `${fails.length} FAILED: ${fails.join('; ')}`}`);
+process.exit(fails.length === 0 && errors.length === 0 ? 0 : 1);

@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PalletLoad from '../../components/PalletLoad.astro';
+import { href } from '../../site.js';
+---
+
+<Base
+  title="Pallet Calculator: Cartons per Pallet, Pallets per Load"
+  description="Work out how many cartons fit on a pallet and how many pallets fit in a trailer or container. Supports US 48x40, Euro EUR-1 and EUR-2 pallets, 20 ft, 40 ft and high cube containers, 48 ft and 53 ft dry vans."
+  wide
+>
+  <h1>Pallet calculator</h1>
+  <p class="lede">
+    Two questions in one tool: how many cartons go on a pallet, and how many of
+    those pallets go in a trailer or container.
+  </p>
+
+  <PalletLoad />
+
+  <h2>How the numbers are worked out</h2>
+  <p>
+    Cartons are stacked in uniform layers. The tool tries both orthogonal orientations for the
+    layer and keeps whichever fits more, then stacks layers until the next one would break your
+    maximum loaded height. The pallet deck counts towards that height, which is why a 60-inch cap
+    on a 5.5-inch deck leaves 54.5 inches of usable build.
+  </p>
+  <p>
+    Pallets in equipment works the same way: both orientations tried, the better one kept, in a
+    single orientation throughout.
+  </p>
+
+  <h2>Why it reports fewer pallets than you may expect</h2>
+  <p>
+    A 20&nbsp;ft container is commonly said to hold 10 standard US pallets. This tool says 8, and
+    both are right. Ten needs <em>mixed</em> orientations — one pallet turned 40&nbsp;inches across
+    beside one at 48&nbsp;inches, which comes to 88&nbsp;inches and fits the 92-inch internal
+    width. Loading everything the same way round, two 48-inch sides need 96&nbsp;inches and will
+    not go.
+  </p>
+  <p>
+    The tool deliberately gives the single-orientation figure, because it is the one you can rely
+    on when you have not seen the load plan. A good loader will often beat it.
+  </p>
+
+  <h2>The 53 ft trailer number</h2>
+  <p>
+    You will see "26 pallets" quoted for a 53&nbsp;ft dry van. That is straight loading, with
+    48-inch-deep rows. Turn the pallets so the rows are 40&nbsp;inches deep and two 48-inch sides
+    sit across the 98-inch width, and you get 15 rows instead of 13 —
+    <strong>30 pallets</strong>. The tool returns the better orientation, so it reports 30.
+    Whether you can actually use it depends on whether the freight tolerates being turned.
+  </p>
+
+  <h2>What this does not model</h2>
+  <ul>
+    <li>Mixed SKUs and mixed pallet sizes in one load.</li>
+    <li>Weight distribution and axle limits, which can stop a trailer cubing out legally.</li>
+    <li>Whether the freight can actually take weight on top, whatever the headroom says.</li>
+    <li>Door openings, which are usually lower than the internal deck height.</li>
+  </ul>
+
+  <p>
+    <a href={href('/')}>Freight class calculator →</a> &nbsp;·&nbsp;
+    <a href={href('/tools/linear-feet-calculator/')}>Linear feet and the 12-foot rule →</a>
+  </p>
+</Base>

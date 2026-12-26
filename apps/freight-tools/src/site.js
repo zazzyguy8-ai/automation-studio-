@@ -38,12 +38,12 @@ export const SITE = {
 
 /** Primary navigation, also used to build the footer and internal link blocks. */
 export const NAV = [
-  { href: '/', label: 'Freight class calculator' },
-  { href: '/freight-class-chart/', label: 'Freight class chart' },
-  { href: '/tools/density-calculator/', label: 'Density' },
+  { href: '/', label: 'Freight class' },
+  { href: '/freight-class-chart/', label: 'Class chart' },
+  { href: '/tools/pallet-calculator/', label: 'Pallet' },
   { href: '/tools/chargeable-weight-calculator/', label: 'Chargeable weight' },
   { href: '/tools/linear-feet-calculator/', label: 'Linear feet' },
-  { href: '/what-is-freight-class/', label: 'What is freight class' },
+  { href: '/ltl-freight/', label: 'LTL freight' },
 ];
 
 export const UPDATED = '2026-12-26';

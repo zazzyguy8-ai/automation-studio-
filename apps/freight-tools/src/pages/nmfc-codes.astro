@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import ClassCalculator from '../components/ClassCalculator.astro';
+import { href } from '../site.js';
+---
+
+<Base
+  title="NMFC Codes: What They Are and How to Look One Up"
+  description="What an NMFC code is, why no free complete NMFC code list exists, the legitimate ways to look one up, and how to estimate your freight class from density when you cannot."
+>
+  <h1>NMFC codes</h1>
+  <p class="lede">
+    An NMFC code identifies what your freight actually is. The freight class says how it rates.
+    They are related but not the same thing, and only one of them can be worked out from a tape
+    measure.
+  </p>
+
+  <h2>What an NMFC code is</h2>
+  <p>
+    The National Motor Freight Classification is a published reference maintained by the National
+    Motor Freight Traffic Association. It assigns every commodity an item number — the NMFC code —
+    and sets out how that commodity is classified. Some items carry a fixed class. Many now point
+    at the standard density schedule, meaning the class depends on how densely the item is packed.
+  </p>
+  <p>
+    A bill of lading normally carries both: the NMFC item number identifying the goods, and the
+    class the carrier will rate on.
+  </p>
+
+  <h2>Why you cannot find a free complete NMFC list</h2>
+  <p>
+    Because there is not one to find. The NMFC is a copyrighted commercial publication, licensed
+    by subscription. Sites offering a "complete NMFC code list" are either showing a handful of
+    common examples, reproducing material they have no right to, or are out of date — and the
+    classification has changed substantially since July 2025, so stale copies are actively
+    misleading.
+  </p>
+  <p>
+    <strong>This site does not reproduce it either.</strong> What we implement is the density
+    arithmetic, which is a matter of fact rather than copyright.
+  </p>
+
+  <h2>How to actually look one up</h2>
+  <ul>
+    <li>
+      <strong>ClassIT</strong>, NMFTA's own lookup. This is the authoritative source and the only
+      one that is current by definition. It is a paid subscription.
+    </li>
+    <li>
+      <strong>Your carrier.</strong> Most LTL carriers will classify a commodity for an account
+      holder, and their classification desk is the one that matters for your bill. Free, and
+      binding on them in a way nothing else is.
+    </li>
+    <li>
+      <strong>Your freight broker or 3PL.</strong> If you use one, they hold a subscription and
+      looking a code up is a normal part of what you pay them for.
+    </li>
+    <li>
+      <strong>Your own past bills of lading.</strong> If you have shipped the commodity before,
+      the item number is on the paperwork — though check it has not been affected by the
+      2025 and 2026 dockets.
+    </li>
+  </ul>
+
+  <h2>What to do when you need a number now</h2>
+  <p>
+    For the large and growing set of commodities rated on the standard density schedule, the class
+    follows from density, and you can work that out yourself in about thirty seconds:
+  </p>
+
+  <ClassCalculator heading="Estimate the class from density" />
+
+  <p>
+    That gives you a defensible estimate to quote with and to sanity-check a carrier's rating
+    against. It does not give you the NMFC item number, and it will be wrong for any commodity
+    that carries its own fixed class. Confirm before it goes on a bill of lading.
+  </p>
+
+  <h2>What changed in 2025 and 2026</h2>
+  <p>
+    Docket&nbsp;2025-1, effective 19&nbsp;July&nbsp;2025, moved more than 2,000 commodities onto
+    fully density-based classification and expanded the density scale from 11 subprovisions to 13.
+    Docket&nbsp;2026-1 followed, and Docket&nbsp;2026-2 has been consolidating many item numbers,
+    in some cases folding dozens of existing items into a single density-based one.
+  </p>
+  <p>
+    The practical effect is that an NMFC item number you have used for years may no longer exist,
+    may now point at density, or may sit in a different class than it did. If you have not
+    re-checked your commonly shipped items since mid-2025, that is worth doing.
+  </p>
+
+  <div class="disclaimer">
+    Nothing here is a substitute for the NMFC itself. We describe how the system works and
+    implement the published density arithmetic; the item numbers and commodity descriptions remain
+    NMFTA's publication, and ClassIT is where they are looked up.
+  </div>
+
+  <p>
+    <a href={href('/what-is-freight-class/')}>How freight class works →</a> &nbsp;·&nbsp;
+    <a href={href('/freight-class-chart/')}>The density chart →</a>
+  </p>
+</Base>
