@@ -72,6 +72,25 @@ Stripe substitutes the session id. The thank-you page reads it from the query
 string and builds the download link; the Worker, not the page, decides whether
 that session entitles anyone to the file.
 
+## Redeploying does not wipe the Stripe key
+
+`keep_bindings: ['secret_text']` in the upload metadata preserves secrets set
+in the dashboard, which a plain PUT would otherwise clear. This was checked
+rather than assumed: a throwaway secret was created, the Worker was redeployed,
+and the secret was still bound afterwards.
+
+Plain text vars are *not* kept, so every deploy must pass `STRIPE_PRICE_ID`:
+
+```bash
+STRIPE_PRICE_ID=price_xxx npm run worker-deploy
+```
+
+Leaving a stale or placeholder price id in place is worse than leaving it out.
+A wrong price id makes the Worker refuse genuine payments with "that payment is
+not complete", which blames the customer for the operator's mistake. With it
+absent the Worker returns 500 "not configured yet", which blames the right
+party.
+
 ## Re-releasing the workbook
 
 Rebuild it, replace the `WORKBOOK_B64` secret and redeploy. Buyers download
