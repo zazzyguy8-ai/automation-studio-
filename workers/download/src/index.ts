@@ -35,7 +35,7 @@ interface StripeLineItem {
 }
 
 interface StripeError {
-  error?: { code?: string; type?: string };
+  error?: { code?: string; type?: string; message?: string };
 }
 
 interface StripeSession {
@@ -96,6 +96,9 @@ export function makeHandler(embedded = '') {
 async function handle(request: Request, env: Env, embedded: string): Promise<Response> {
   {
     const workbookB64 = env.WORKBOOK_B64 || embedded;
+    // Copying a key out of a dashboard routinely brings a newline with it,
+    // which Stripe answers with a 401 that looks exactly like a wrong key.
+    const apiKey = (env.STRIPE_SECRET_KEY ?? '').trim();
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return problem(405, 'Use GET.', env);
     }
@@ -109,7 +112,7 @@ async function handle(request: Request, env: Env, embedded: string): Promise<Res
     if (!SESSION_RE.test(sessionId)) {
       return problem(400, 'That does not look like a Stripe checkout session.', env);
     }
-    if (!env.STRIPE_SECRET_KEY || !env.STRIPE_PRICE_ID || !workbookB64) {
+    if (!apiKey || !env.STRIPE_PRICE_ID || !workbookB64) {
       // Misconfiguration must not read as "you did not pay".
       return problem(500, 'Download is not configured yet. Please contact us.', env);
     }
@@ -120,7 +123,7 @@ async function handle(request: Request, env: Env, embedded: string): Promise<Res
         `${STRIPE_API}/checkout/sessions/${encodeURIComponent(sessionId)}?expand[]=line_items`,
         {
           headers: {
-            authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+            authorization: `Bearer ${apiKey}`,
             'stripe-version': '2024-06-20',
           },
         },
@@ -132,16 +135,18 @@ async function handle(request: Request, env: Env, embedded: string): Promise<Res
       // Telling the buyer to "try again shortly" would be false, and it would
       // hide the real cause from whoever has to fix it.
       if (res.status === 401 || res.status === 403) {
-        let code = '';
+        let detail = '';
         try {
-          code = String(((await res.json()) as StripeError).error?.code ?? '');
+          const e = ((await res.json()) as StripeError).error ?? {};
+          // Stripe masks the key inside this message itself.
+          detail = [e.code, e.message].filter(Boolean).join(': ');
         } catch {
           /* a non-JSON body tells us nothing extra */
         }
         return problem(
           500,
-          `Download is not configured correctly: Stripe rejected the key (HTTP ${res.status}` +
-            `${code ? `, ${code}` : ''}). The key likely lacks read access to checkout sessions.`,
+          `Download is not configured correctly: Stripe rejected the key ` +
+            `(HTTP ${res.status})${detail ? `. ${detail}` : '.'}`,
           env,
         );
       }

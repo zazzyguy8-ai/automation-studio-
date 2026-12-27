@@ -293,6 +293,7 @@ test('a key Stripe rejects is reported as misconfiguration, not an outage', asyn
     const body = await res.text();
     assert.match(body, /Stripe rejected the key/);
     assert.match(body, new RegExp(String(status)), 'the upstream status must be visible to diagnose');
+    assert.match(body, /api_key_expired/, "Stripe's own reason must reach whoever configures it");
     assert.doesNotMatch(body, /try again/i, 'retrying will never fix a bad key');
   }
 });
@@ -306,4 +307,27 @@ test('a genuine upstream failure still says retry, and names the status', async 
   const body = await res.text();
   assert.match(body, /503/);
   assert.match(body, /try again/i);
+});
+
+test('whitespace around the key is trimmed before it reaches Stripe', async () => {
+  // Copying a key out of a dashboard routinely brings a newline with it, and
+  // Stripe answers that with a 401 indistinguishable from a wrong key.
+  let sent = '';
+  const res = await withStripe(
+    (_url, init) => {
+      sent = String((init?.headers as Record<string, string>)?.authorization ?? '');
+      return paidSession();
+    },
+    () => worker.fetch(req(), env({ STRIPE_SECRET_KEY: '  rk_test_x\n' })),
+  );
+  assert.equal(sent, 'Bearer rk_test_x', 'the header must carry no stray whitespace');
+  assert.equal(res.status, 200);
+});
+
+test('a key that is only whitespace counts as unset', async () => {
+  const res = await withStripe(
+    () => paidSession(),
+    () => worker.fetch(req(), env({ STRIPE_SECRET_KEY: '   ' })),
+  );
+  assert.equal(res.status, 500);
 });
