@@ -6,3 +6,6 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .data
+
+# The paid workbook is generated, never committed: this repository is public.
+*.xlsx

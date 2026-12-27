@@ -10,7 +10,9 @@
     "test": "node --experimental-strip-types --test src/lib/*.test.ts",
     "check-links": "node scripts/check-links.mjs",
     "verify": "npm test && npm run build && npm run check-links",
-    "browser-check": "node scripts/browser-check.mjs"
+    "browser-check": "node scripts/browser-check.mjs",
+    "workbook": "node --experimental-strip-types scripts/export-scale.mjs && python3 -I scripts/build-workbook.py",
+    "workbook-test": "python3 -I scripts/test-workbook.py && python3 -I scripts/test-workbook-scale.py"
   },
   "dependencies": {
     "astro": "^5.1.1",

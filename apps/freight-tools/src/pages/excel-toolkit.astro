@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, PRODUCT } from '../site.js';
+
+const live = PRODUCT.buyUrl !== '';
+
+const schema = live
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: PRODUCT.name,
+        description:
+          'An Excel and Google Sheets workbook that classifies up to 250 LTL handling units at a time from the current NMFTA density scale, and flags the rows sitting close to a band edge.',
+        offers: {
+          '@type': 'Offer',
+          price: String(PRODUCT.price),
+          priceCurrency: PRODUCT.currency,
+          availability: 'https://schema.org/InStock',
+          url: PRODUCT.buyUrl,
+        },
+      },
+    ]
+  : [];
+
+const included = [
+  ['Classify', '250 rows. One handling unit per row, in inches or centimetres, pounds or kilograms. Cubic feet, density and class calculate themselves.'],
+  ['Near-edge warning', 'Flags any row whose density sits within 5% of a band boundary, which is where the carrier\u2019s dimensioner and your tape measure disagree.'],
+  ['Scale', 'The thirteen bands as a live lookup table. If NMFTA revises one, edit it there and every row updates.'],
+  ['Read me', 'What to measure, how to round, where the arithmetic stops being reliable, and why mixed pallets are a trap.'],
+];
+---
+
+<Base
+  title="Freight Class Calculator for Excel"
+  description="An Excel and Google Sheets workbook that classifies up to 250 LTL handling units at once on the current NMFTA density scale, flags near-edge rows, and works offline with your own data."
+  schema={schema}
+  noindex={!live}
+>
+  <h1>Freight class in your own spreadsheet</h1>
+  <p class="lede">
+    Everything on this site is free and stays free. This is the same arithmetic in a workbook you
+    own: offline, in your files, with your SKUs, pasted into nobody's website.
+  </p>
+
+  <h2>What is in it</h2>
+  <div class="table-scroll">
+    <table>
+      <tbody>
+        {included.map(([sheet, what]) => (
+          <tr>
+            <th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;white-space:nowrap;vertical-align:top">{sheet}</th>
+            <td>{what}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Why buy it when the site is free</h2>
+  <p>
+    Three honest reasons, and if none of them is true for you then the free
+    <a href={href('/tools/bulk-freight-class-calculator/')}>bulk classifier</a> is the better tool
+    and you should use that instead:
+  </p>
+  <ul>
+    <li>
+      <strong>Your data stays yours.</strong> Some shippers cannot paste customer SKUs and weights
+      into a third-party site, whatever the privacy policy says. A workbook has no such question.
+    </li>
+    <li>
+      <strong>It lives where your work lives.</strong> Next to the order file, in the shared drive,
+      in the workbook that already has your part numbers in column A.
+    </li>
+    <li>
+      <strong>You can change it.</strong> Add your own columns, your own carrier logic, your own
+      pivot. It is a spreadsheet, not a black box.
+    </li>
+  </ul>
+
+  <h2>What it will not do</h2>
+  <p>
+    It will not tell you an NMFC item number, and it contains none: those are NMFTA's licensed
+    publication. It computes class from density and labels every result an estimate, exactly as
+    this site does. A commodity with its own fixed classification will not obey it.
+    <a href={href('/nmfc-codes/')}>Where density stops applying →</a>
+  </p>
+
+  {live ? (
+    <div class="tool" style="margin:1.8rem 0">
+      <div class="result" style="border-top:0">
+        <div class="result-top">
+          <div>
+            <span class="result-label">One-time</span>
+            <span class="result-class">${PRODUCT.price}</span>
+          </div>
+          <div>
+            <span class="result-label">Works in</span>
+            <span class="result-figure">Excel, Google Sheets, LibreOffice</span>
+          </div>
+        </div>
+        <p style="margin:0.9rem 0 0">
+          <a class="btn" href={PRODUCT.buyUrl} rel="noopener">Get the workbook</a>
+        </p>
+      </div>
+    </div>
+  ) : (
+    <div class="disclaimer">
+      <strong>Not on sale yet.</strong> The workbook is built and its formulas are tested against
+      the same density scale this site uses, across all thirteen bands and every boundary. Checkout
+      is not wired up, so there is nothing to click here honestly. Until there is, the
+      <a href={href('/tools/bulk-freight-class-calculator/')}> free bulk classifier</a> does the
+      same job in your browser, for any number of rows.
+    </div>
+  )}
+
+  <h2>Tested, not just written</h2>
+  <p>
+    The workbook's lookup is an Excel formula and this site's is TypeScript, so the two agreeing is
+    not automatic. Every build sweeps 59 densities — each of the thirteen bands, every boundary,
+    and a thousandth either side of each boundary — through the real file in a spreadsheet engine
+    and compares the answer against the function the site's unit tests cover. They have to match on
+    every one, or the file does not ship.
+  </p>
+</Base>

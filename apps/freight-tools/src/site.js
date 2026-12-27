@@ -67,6 +67,19 @@ export const NAV = [
 export const UPDATED = '2026-12-27';
 
 /**
+ * The paid Excel workbook. buyUrl is empty until a checkout exists: while it
+ * is, the sales page renders as a waiting-list notice and sets noindex, so a
+ * dead buy button never reaches a searcher. Fill in one string to switch it on.
+ */
+export const PRODUCT = {
+  name: 'LTL Freight Class Toolkit',
+  file: 'LTL-Freight-Class-Toolkit.xlsx',
+  price: 19,
+  currency: 'USD',
+  buyUrl: '',
+};
+
+/**
  * Prefix an internal path with the base the site is served from.
  * Every internal link goes through this, so moving the site to its own domain
  * is a one-line change rather than a find-and-replace across every page.

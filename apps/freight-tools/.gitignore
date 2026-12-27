@@ -3,3 +3,7 @@ dist/
 .astro/
 .DS_Store
 *.png
+build/
+# The repository is public. The paid workbook must not be committed, or anyone
+# who clones gets the product for nothing. scripts/build-workbook.py rebuilds it.
+*.xlsx
