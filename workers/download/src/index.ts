@@ -16,8 +16,8 @@ export interface Env {
   STRIPE_SECRET_KEY: string;
   /** The price the session must be for, e.g. price_1AbC... */
   STRIPE_PRICE_ID: string;
-  /** The workbook, base64. Set with: wrangler secret put WORKBOOK_B64 */
-  WORKBOOK_B64: string;
+  /** The workbook, base64. Optional: the deployed bundle bakes it in. */
+  WORKBOOK_B64?: string;
   /** Download filename offered to the browser. */
   FILENAME?: string;
   /** Origin allowed to link here, for the CORS header on errors. */
@@ -73,8 +73,25 @@ export function sessionEntitles(session: StripeSession, priceId: string): boolea
   return items.some((i) => i.price?.id === priceId && (i.quantity ?? 1) >= 1);
 }
 
-export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+/**
+ * Builds the handler.
+ *
+ * `embedded` is the workbook, base64, baked in at bundle time: a Cloudflare
+ * text binding is capped at about 5 kB and this file is 44 kB encoded, so it
+ * cannot travel as a variable. env.WORKBOOK_B64 still wins when set, which is
+ * what the tests use and what allows swapping the file without a rebuild.
+ */
+export function makeHandler(embedded = '') {
+  return {
+    async fetch(request: Request, env: Env): Promise<Response> {
+      return handle(request, env, embedded);
+    },
+  };
+}
+
+async function handle(request: Request, env: Env, embedded: string): Promise<Response> {
+  {
+    const workbookB64 = env.WORKBOOK_B64 || embedded;
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return problem(405, 'Use GET.', env);
     }
@@ -88,7 +105,7 @@ export default {
     if (!SESSION_RE.test(sessionId)) {
       return problem(400, 'That does not look like a Stripe checkout session.', env);
     }
-    if (!env.STRIPE_SECRET_KEY || !env.STRIPE_PRICE_ID || !env.WORKBOOK_B64) {
+    if (!env.STRIPE_SECRET_KEY || !env.STRIPE_PRICE_ID || !workbookB64) {
       // Misconfiguration must not read as "you did not pay".
       return problem(500, 'Download is not configured yet. Please contact us.', env);
     }
@@ -119,7 +136,7 @@ export default {
       return problem(403, 'That payment is not complete, so there is nothing to download yet.', env);
     }
 
-    const bytes = b64ToBytes(env.WORKBOOK_B64);
+    const bytes = b64ToBytes(workbookB64);
     const filename = env.FILENAME ?? 'LTL-Freight-Class-Toolkit.xlsx';
 
     return new Response(request.method === 'HEAD' ? null : bytes, {
@@ -134,5 +151,8 @@ export default {
         'x-content-type-options': 'nosniff',
       },
     });
-  },
-};
+  }
+}
+
+/** Default entry for local use and tests; the deployed bundle bakes in bytes. */
+export default makeHandler();

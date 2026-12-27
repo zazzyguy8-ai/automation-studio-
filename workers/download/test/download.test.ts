@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { b64ToBytes, sessionEntitles, type Env } from '../src/index.ts';
+import worker, { b64ToBytes, makeHandler, sessionEntitles, type Env } from '../src/index.ts';
 
 const PRICE = 'price_1Example';
 const SESSION = 'cs_test_a1B2c3D4e5F6g7H8i9J0';
@@ -243,4 +243,37 @@ test('b64ToBytes round-trips binary, including bytes above 127', () => {
 test('b64ToBytes tolerates line breaks from a wrapped secret', () => {
   const wrapped = Buffer.from(PAYLOAD).toString('base64').replace(/(.{4})/g, '$1\n');
   assert.equal(Buffer.from(b64ToBytes(wrapped)).toString(), PAYLOAD);
+});
+
+// ---------------------------------------------------------------- embedded bytes
+
+test('a workbook baked into the bundle is served when no var is set', async () => {
+  // This is how the deployed Worker actually gets its bytes: a Cloudflare text
+  // binding caps around 5 kB and the file is 44 kB encoded, so it rides inside
+  // the script instead.
+  const handler = makeHandler(B64);
+  const res = await withStripe(
+    () => paidSession(),
+    () => handler.fetch(req(), env({ WORKBOOK_B64: undefined })),
+  );
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), PAYLOAD);
+});
+
+test('an explicit var overrides the baked-in copy', async () => {
+  const handler = makeHandler(Buffer.from('stale build').toString('base64'));
+  const res = await withStripe(
+    () => paidSession(),
+    () => handler.fetch(req(), env()),
+  );
+  assert.equal(await res.text(), PAYLOAD, 'env should win so a file can be swapped without a rebuild');
+});
+
+test('with neither a var nor baked-in bytes it is a 500, not a 403', async () => {
+  const handler = makeHandler('');
+  const res = await withStripe(
+    () => paidSession(),
+    () => handler.fetch(req(), env({ WORKBOOK_B64: undefined })),
+  );
+  assert.equal(res.status, 500);
 });
