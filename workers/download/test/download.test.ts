@@ -277,3 +277,33 @@ test('with neither a var nor baked-in bytes it is a 500, not a 403', async () =>
   );
   assert.equal(res.status, 500);
 });
+
+// ---------------------------------------------------------------- bad key
+
+test('a key Stripe rejects is reported as misconfiguration, not an outage', async () => {
+  for (const status of [401, 403]) {
+    const res = await withStripe(
+      () =>
+        new Response(JSON.stringify({ error: { code: 'api_key_expired', type: 'invalid_request_error' } }), {
+          status,
+        }),
+      () => worker.fetch(req(), env()),
+    );
+    assert.equal(res.status, 500, `HTTP ${status} should surface as 500`);
+    const body = await res.text();
+    assert.match(body, /Stripe rejected the key/);
+    assert.match(body, new RegExp(String(status)), 'the upstream status must be visible to diagnose');
+    assert.doesNotMatch(body, /try again/i, 'retrying will never fix a bad key');
+  }
+});
+
+test('a genuine upstream failure still says retry, and names the status', async () => {
+  const res = await withStripe(
+    () => new Response('{}', { status: 503 }),
+    () => worker.fetch(req(), env()),
+  );
+  assert.equal(res.status, 502);
+  const body = await res.text();
+  assert.match(body, /503/);
+  assert.match(body, /try again/i);
+});

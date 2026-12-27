@@ -34,6 +34,10 @@ interface StripeLineItem {
   quantity?: number | null;
 }
 
+interface StripeError {
+  error?: { code?: string; type?: string };
+}
+
 interface StripeSession {
   id: string;
   payment_status?: string;
@@ -124,8 +128,29 @@ async function handle(request: Request, env: Env, embedded: string): Promise<Res
       if (res.status === 404) {
         return problem(404, 'No such payment session.', env);
       }
+      // A key that Stripe rejects is a configuration fault, not an outage.
+      // Telling the buyer to "try again shortly" would be false, and it would
+      // hide the real cause from whoever has to fix it.
+      if (res.status === 401 || res.status === 403) {
+        let code = '';
+        try {
+          code = String(((await res.json()) as StripeError).error?.code ?? '');
+        } catch {
+          /* a non-JSON body tells us nothing extra */
+        }
+        return problem(
+          500,
+          `Download is not configured correctly: Stripe rejected the key (HTTP ${res.status}` +
+            `${code ? `, ${code}` : ''}). The key likely lacks read access to checkout sessions.`,
+          env,
+        );
+      }
       if (!res.ok) {
-        return problem(502, 'Could not reach Stripe to verify the payment. Try again shortly.', env);
+        return problem(
+          502,
+          `Could not reach Stripe to verify the payment (HTTP ${res.status}). Try again shortly.`,
+          env,
+        );
       }
       session = (await res.json()) as StripeSession;
     } catch {
