@@ -1,5 +1,5 @@
 ---
-import { SITE, NAV, UPDATED, href } from '../site.js';
+import { SITE, NAV, SECTIONS, UPDATED, href } from '../site.js';
 import '../styles/global.css';
 
 interface Props {
@@ -24,9 +24,47 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
-const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${SITE.shortName}`;
+// Astro.url.pathname carries the base, so comparing it to '/' never matched
+// and the home page wore the suffix meant for inner pages.
+const isHome = Astro.url.pathname.replace(/\/+$/, '') === SITE.base.replace(/\/+$/, '');
+const fullTitle = isHome ? title : `${title} | ${SITE.shortName}`;
+
+// Breadcrumbs are derived from the URL rather than declared per page, so a
+// new page cannot forget them and they cannot drift from where it actually
+// lives.
+const trail = Astro.url.pathname
+  .replace(SITE.base, '')
+  .split('/')
+  .filter(Boolean);
+const crumbs = isHome
+  ? []
+  : [
+      { label: 'Home', url: href('/') },
+      ...trail.slice(0, -1).map((seg, i) => {
+        const known = SECTIONS[seg];
+        return {
+          label: known?.label ?? seg.replace(/-/g, ' '),
+          url: known?.hasIndex ? href(`/${trail.slice(0, i + 1).join('/')}/`) : null,
+        };
+      }),
+      { label: title, url: null },
+    ];
 
 const baseSchema = [
+  ...(crumbs.length > 1
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: crumbs.map((c, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: c.label,
+            ...(c.url ? { item: new URL(c.url, SITE.url).href } : {}),
+          })),
+        },
+      ]
+    : []),
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -125,6 +163,21 @@ const baseSchema = [
     </header>
 
     <main id="main">
+      {crumbs.length > 1 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            {crumbs.map((c, i) => (
+              <li>
+                {c.url && i < crumbs.length - 1 ? (
+                  <a href={c.url}>{c.label}</a>
+                ) : (
+                  <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.label}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
       <div class={wide ? 'wrap' : 'wrap narrow'}>
         <slot />
       </div>

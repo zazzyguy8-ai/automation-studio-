@@ -42,6 +42,17 @@ export const SITE = {
   verification: { google: '', bing: '' },
 };
 
+/**
+ * Labels for breadcrumb trails, keyed by path segment. hasIndex says whether
+ * the segment has a page of its own; /tools/ does not, so it is shown as
+ * plain text rather than a link that would 404.
+ */
+export const SECTIONS = {
+  tools: { label: 'Tools', hasIndex: false },
+  'freight-class': { label: 'Freight classes', hasIndex: true },
+  'freight-class-for': { label: 'By commodity', hasIndex: true },
+};
+
 /** Primary navigation, also used to build the footer and internal link blocks. */
 export const NAV = [
   { href: '/', label: 'Freight class' },
@@ -53,7 +64,7 @@ export const NAV = [
   { href: '/ltl-freight/', label: 'LTL freight' },
 ];
 
-export const UPDATED = '2026-12-26';
+export const UPDATED = '2026-12-27';
 
 /**
  * Prefix an internal path with the base the site is served from.
