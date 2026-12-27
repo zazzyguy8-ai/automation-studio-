@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import ClassCalculator from '../components/ClassCalculator.astro';
+import { href } from '../site.js';
+---
+
+<Base
+  title="Page Not Found"
+  description="That page does not exist. The freight class calculator and the rest of the tools are linked below."
+  noindex
+>
+  <h1>That page does not exist</h1>
+  <p class="lede">
+    Either the address is mistyped or the page has moved. The calculator is right here, so the
+    trip need not be wasted.
+  </p>
+
+  <ClassCalculator heading="Freight class calculator" />
+
+  <h2>The tools</h2>
+  <ul>
+    <li><a href={href('/')}>Freight class calculator</a></li>
+    <li><a href={href('/tools/bulk-freight-class-calculator/')}>Bulk CSV classifier</a></li>
+    <li><a href={href('/tools/density-calculator/')}>Density calculator</a></li>
+    <li><a href={href('/tools/chargeable-weight-calculator/')}>Chargeable weight</a></li>
+    <li><a href={href('/tools/linear-feet-calculator/')}>Linear feet</a></li>
+    <li><a href={href('/tools/pallet-calculator/')}>Pallet and load calculator</a></li>
+  </ul>
+
+  <h2>Reference</h2>
+  <ul>
+    <li><a href={href('/freight-class-chart/')}>Freight class chart</a></li>
+    <li><a href={href('/freight-class/')}>Every class explained</a></li>
+    <li><a href={href('/pallet-sizes/')}>Pallet sizes</a></li>
+    <li><a href={href('/trailer-dimensions/')}>Trailer dimensions</a></li>
+    <li><a href={href('/shipping-container-dimensions/')}>Container dimensions</a></li>
+    <li><a href={href('/ltl-freight/')}>LTL freight explained</a></li>
+  </ul>
+</Base>

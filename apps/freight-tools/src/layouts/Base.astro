@@ -10,9 +10,18 @@ interface Props {
   /** JSON-LD objects to emit in addition to the site-wide ones. */
   schema?: unknown[];
   wide?: boolean;
+  /** Keep the page out of the index: the 404, and anything thin by design. */
+  noindex?: boolean;
 }
 
-const { title, description, updated = UPDATED, schema = [], wide = false } = Astro.props;
+const {
+  title,
+  description,
+  updated = UPDATED,
+  schema = [],
+  wide = false,
+  noindex = false,
+} = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
 const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${SITE.shortName}`;
@@ -43,8 +52,11 @@ const baseSchema = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
