@@ -280,6 +280,28 @@ await page.fill('#cbm-l', '0');
 await page.waitForTimeout(150);
 ok('a zero dimension is refused', /greater than zero/.test(await co('fit')));
 
+// ---------- glossary ----------
+console.log('\nGlossary');
+await page.goto(`${BASE}/glossary/`, { waitUntil: 'networkidle' });
+const termCount = await page.locator('dl.glossary dt').count();
+ok('every term renders', termCount >= 30, `${termCount} terms`);
+
+// Each jump link must land on a real anchor, or the nav is decoration.
+const anchors = await page.locator('nav.termnav a').evaluateAll((as) =>
+  as.map((a) => a.getAttribute('href')),
+);
+const ids = await page.locator('dl.glossary dt').evaluateAll((ds) => ds.map((d) => d.id));
+const dangling = anchors.filter((h) => !ids.includes(h.slice(1)));
+ok('every jump link has a target', dangling.length === 0, dangling.join(', '));
+ok('jump links cover every term', anchors.length === termCount, `${anchors.length} vs ${termCount}`);
+
+// Cross-references between terms must resolve too.
+const xrefs = await page.locator('.xref a:not(.more)').evaluateAll((as) =>
+  as.map((a) => a.getAttribute('href')).filter((h) => h && h.startsWith('#')),
+);
+const badXrefs = xrefs.filter((h) => !ids.includes(h.slice(1)));
+ok('every cross-reference resolves', badXrefs.length === 0, badXrefs.join(', '));
+
 // ---------- base path integrity ----------
 console.log('\nBase path');
 await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
