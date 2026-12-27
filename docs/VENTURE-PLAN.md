@@ -141,3 +141,60 @@ Ads alone to $100/month by late March 2027: low, perhaps 10%. Paid tier plus
 ads: materially better, but it depends on the site being live within days
 rather than weeks, because indexing is the long pole and nothing else starts
 until it does.
+
+## Status and the critical path, 27 December 2026
+
+The site is live at <https://zazzyguy8-ai.github.io/automation-studio-/>: 56
+pages, 121 unit tests, 69 browser assertions run against production rather than
+a preview, 2,817 internal links checked on every build.
+
+**A product now exists.** An Excel and Google Sheets workbook, the *LTL Freight
+Class Toolkit*, at $19 one-time. 250 classification rows, inches or
+centimetres, pounds or kilograms, a warning on any row whose density sits
+within 5% of a band edge, and the thirteen bands as an editable lookup table.
+
+It is generated rather than hand-built: `scripts/export-scale.mjs` emits the
+same `DENSITY_SCALE` the site and the unit tests use, and
+`scripts/build-workbook.py` reads that, so the workbook cannot drift from the
+calculator. It is also verified rather than assumed — the generator writes
+formulas without evaluating them, so two test scripts fill real rows,
+recalculate the real file in a spreadsheet engine and read the answers back: 33
+values across both unit systems, then a sweep of 59 densities covering all
+thirteen bands, every boundary and a thousandth either side of each, every one
+compared against `bandForDensity`.
+
+The `.xlsx` is gitignored in both `.gitignore` files. **This repository is
+public**, so committing the product would hand it to anyone who clones.
+Rebuild with `npm run workbook`; verify with `npm run workbook-test`.
+
+### Why a product rather than only ads
+
+$100/month from AdSense at a $3–12 RPM needs roughly 12,500 monthly pageviews.
+Five sales of a $19 workbook need about a tenth of that traffic, and *"freight
+class calculator excel"* is a query people type. Ads stay in the plan; they are
+no longer the thing the target depends on.
+
+### What is blocked on the owner, and nothing else
+
+Everything buildable has been built. These four need a verified human identity
+and cannot be delegated:
+
+1. **A checkout.** Gumroad or Lemon Squeezy, one signup, no monthly fee. Then
+   set `PRODUCT.buyUrl` in `apps/freight-tools/src/site.js` to the product
+   link. Until it is set, `/excel-toolkit/` renders as a plain notice and sets
+   `noindex`, rather than sending a searcher to a dead button.
+2. **A contact email for the site.** `contact@example.com` is a placeholder.
+   It must not be the owner's personal address: that address would be
+   published on a public website and scraped within days.
+3. **Submit the sitemap** in Search Console. One click. The old ping endpoint
+   was retired in 2023, so this cannot be automated from a session.
+4. **AdSense**, once there is traffic worth showing ads against.
+
+### Honest expectation, restated
+
+Google sandboxes new domains, and this one is a project sub-path on
+`github.io` with no backlinks. Traffic in January and February will be close to
+nothing regardless of how good the pages are; March is the first month where
+long-tail rankings could plausibly produce sales. $100/month by late March is
+possible but not likely on this path alone — the content and the product are
+the parts that can be built without the owner, and both now exist.
