@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import { href } from '../../site.js';
+import { COMMODITIES, classingFor } from '../../lib/commodities.ts';
+import { formatClass } from '../../lib/freight.ts';
+
+const rows = COMMODITIES.map((c) => ({ c, k: classingFor(c) })).sort(
+  (a, b) => a.c.densityLow - b.c.densityLow,
+);
+---
+
+<Base
+  title="Freight Class by Commodity"
+  description="Typical freight class and packed density for the commodities that move most often by LTL, from mattresses and furniture at the top of the scale to building materials and paper at the bottom."
+  wide
+>
+  <h1>Freight class by commodity</h1>
+  <p class="lede">
+    Typical packed densities and the classes they imply, lightest first. Every class here is
+    computed from the density beside it using the current scale, not copied from a table.
+  </p>
+
+  <div class="table-scroll">
+    <table>
+      <caption>Observed ranges. Your shipment classes on its own measurements, and some items carry a fixed NMFC class instead.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Commodity</th>
+          <th scope="col" class="num">Typical density</th>
+          <th scope="col" class="num">Usual class</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(({ c, k }) => (
+          <tr>
+            <th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem">
+              <a href={href(`/freight-class-for/${c.slug}/`)}>{c.name}</a>
+            </th>
+            <td class="num">{c.densityLow}–{c.densityHigh} pcf</td>
+            <td class="num">
+              {k.single ? formatClass(k.lowClass) : `${formatClass(k.lowClass)}–${formatClass(k.highClass)}`}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Reading this table</h2>
+  <p>
+    The ranges are wide on purpose. Since July 2025 most commodities rate on density, and density
+    is a property of how you packed the shipment rather than of what is inside it. Two pallets of
+    the same goods, packed differently, genuinely class differently — which is the whole reason
+    these levers are worth pulling.
+  </p>
+  <p>
+    Use the table to know roughly where you stand and what the ceiling and floor look like. Use
+    the calculator for the number that goes on the bill of lading.
+  </p>
+
+  <p>
+    <a href={href('/')}>Freight class calculator →</a> &nbsp;·&nbsp;
+    <a href={href('/freight-class-chart/')}>The density chart →</a> &nbsp;·&nbsp;
+    <a href={href('/nmfc-codes/')}>When density does not apply →</a>
+  </p>
+</Base>

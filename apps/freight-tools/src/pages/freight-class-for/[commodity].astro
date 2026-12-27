@@ -1,0 +1,128 @@
+---
+import Base from '../../layouts/Base.astro';
+import ClassCalculator from '../../components/ClassCalculator.astro';
+import { href } from '../../site.js';
+import { COMMODITIES, classingFor } from '../../lib/commodities.ts';
+import { formatClass } from '../../lib/freight.ts';
+
+export function getStaticPaths() {
+  return COMMODITIES.map((c) => ({ params: { commodity: c.slug }, props: { c } }));
+}
+
+const { c } = Astro.props;
+const k = classingFor(c);
+const range = k.single
+  ? `class ${formatClass(k.lowClass)}`
+  : `class ${formatClass(k.lowClass)} to ${formatClass(k.highClass)}`;
+
+const faq = [
+  {
+    q: `What freight class is ${c.noun}?`,
+    a: `Most ${c.noun} falls between ${c.densityLow} and ${c.densityHigh} pounds per cubic foot, which works out to ${range}. The exact class depends on how your particular shipment is packed, because class follows density. ${c.oftenFixed ? 'Some items in this category also carry their own fixed classification in the NMFC, which overrides the density calculation.' : 'Measure and calculate rather than assuming a figure from a table.'}`,
+  },
+  {
+    q: `How do I lower the freight class of ${c.noun}?`,
+    a: `Raise the density: fit more weight into the same cube, or the same weight into less. ${c.levers[0]}`,
+  },
+  {
+    q: `Why did my ${c.noun} shipment get reclassified?`,
+    a: c.pitfall,
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Base
+  title={`Freight Class for ${c.name.replace(/^./, (m) => m.toUpperCase())}`}
+  description={`Typical freight class for ${c.noun}: ${range}, based on a packed density of ${c.densityLow} to ${c.densityHigh} lb per cubic foot. How to calculate yours and how to class it lower.`}
+  schema={schema}
+>
+  <h1>Freight class for {c.name}</h1>
+  <p class="lede">{c.summary}</p>
+
+  <div class="tool" style="margin-bottom:1.6rem">
+    <div class="tool-head"><span>Typical figures for {c.noun}</span></div>
+    <div class="result" style="border-top:0">
+      <div class="result-top">
+        <div>
+          <span class="result-label">Usual density</span>
+          <span class="result-figure">{c.densityLow}–{c.densityHigh} pcf</span>
+        </div>
+        <div>
+          <span class="result-label">Which means</span>
+          <span class="result-class" style="font-size:clamp(1.6rem,1.3rem + 1.3vw,2.1rem)">
+            {k.single ? formatClass(k.lowClass) : `${formatClass(k.lowClass)}–${formatClass(k.highClass)}`}
+          </span>
+        </div>
+        <div>
+          <span class="result-label">Cheapest outcome</span>
+          <span class="result-figure">Class {formatClass(k.lowClass)}, at {c.densityHigh} pcf</span>
+        </div>
+      </div>
+      <p class="note plain" style="margin-bottom:0">
+        A range, not a rule. These are observed packed densities; your shipment classes on its own
+        measurements.
+      </p>
+    </div>
+  </div>
+
+  <h2>Why the range is so wide</h2>
+  <p>{c.variance}</p>
+
+  <h2>Work out your actual class</h2>
+  <p>
+    Put in the real dimensions of the loaded, wrapped handling unit and its real weight. That
+    number beats any table, including this one.
+  </p>
+
+  <ClassCalculator heading={`Freight class for your ${c.noun}`} />
+
+  <h2>How to class {c.noun} lower</h2>
+  <p>
+    Class follows density, and density is weight divided by cube. You usually cannot add weight,
+    so the lever is nearly always cube:
+  </p>
+  <ul>
+    {c.levers.map((l) => (<li>{l}</li>))}
+  </ul>
+
+  <h2>The mistake that costs most</h2>
+  <p>{c.pitfall}</p>
+  <p>
+    <a href={href('/freight-reclassification/')}>What happens when a carrier disagrees →</a>
+  </p>
+
+  {c.oftenFixed && (
+    <div class="disclaimer">
+      <strong>Watch out with this category.</strong> {c.name.replace(/^./, (m) => m.toUpperCase())}
+      {' '}frequently carries its own fixed classification in the NMFC rather than rating on
+      density. Where an item has a fixed class, the arithmetic on this page does not apply however
+      carefully you measure. Confirm the item before it goes on a bill of lading.
+      <a href={href('/nmfc-codes/')}> How to look one up →</a>
+    </div>
+  )}
+
+  <h2>Common questions</h2>
+  <dl class="faq">
+    {faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}
+  </dl>
+
+  <h2>Other commodities</h2>
+  <ul>
+    {COMMODITIES.filter((o) => o.slug !== c.slug).slice(0, 6).map((o) => (
+      <li><a href={href(`/freight-class-for/${o.slug}/`)}>Freight class for {o.name}</a></li>
+    ))}
+    <li><a href={href('/freight-class-for/')}>All commodities →</a></li>
+  </ul>
+</Base>

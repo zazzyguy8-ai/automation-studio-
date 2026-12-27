@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { href } from '../site.js';
 import { CLASS_PROFILES } from '../lib/classes.ts';
+import { COMMODITIES } from '../lib/commodities.ts';
 import { formatClass } from '../lib/freight.ts';
 
 // A human-readable index. The XML sitemap tells crawlers what exists; this
@@ -74,6 +75,14 @@ const sections = [
       </ul>
     </>
   ))}
+
+  <h2>Freight class by commodity</h2>
+  <ul>
+    <li><a href={href('/freight-class-for/')}>All commodities, compared</a></li>
+    {COMMODITIES.map((c) => (
+      <li><a href={href(`/freight-class-for/${c.slug}/`)}>Freight class for {c.name}</a></li>
+    ))}
+  </ul>
 
   <h2>Every freight class</h2>
   <ul>
