@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import ChargeableWeight from '../components/ChargeableWeight.astro';
+import { href } from '../site.js';
+import { DIM_DIVISORS } from '../lib/freight.ts';
+
+const rows = Object.values(DIM_DIVISORS);
+
+const faq = [
+  { q: 'What is dimensional weight?', a: 'A billable weight calculated from a shipment\u2019s volume rather than its actual weight. Carriers charge on whichever is greater, so that light bulky freight does not travel almost free while filling a vehicle.' },
+  { q: 'How is dimensional weight calculated?', a: 'Multiply length by width by height, then divide by the carrier\u2019s dimensional divisor. The divisor is a commercial term set by the carrier or by IATA, not a law of physics, and it varies by service and by contract.' },
+  { q: 'Does LTL freight use dimensional weight?', a: 'Not in the same way. Domestic LTL prices on freight class, which is itself largely a density measure, so the same principle is built in differently. Dimensional weight belongs to parcel, courier and air freight.' },
+];
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+---
+
+<Base
+  title="Dimensional Weight: How It Works and Which Divisor Applies"
+  description="What dimensional weight is, how to calculate it, the divisors used for air freight, courier and ocean LCL, and why LTL freight handles the same problem through freight class instead."
+  schema={schema}
+  wide
+>
+  <h1>Dimensional weight</h1>
+  <p class="lede">
+    Vehicles run out of space before they run out of payload. Dimensional weight is how carriers
+    charge for the space, so a pallet of pillows does not travel at the price of its weight.
+  </p>
+
+  <h2>The calculation</h2>
+  <p>
+    Volume divided by a divisor. In inches and pounds: length × width × height ÷ divisor. The
+    result is compared against the actual weight, and you are billed on the greater of the two —
+    the <strong>chargeable weight</strong>.
+  </p>
+
+  <ChargeableWeight heading="Dimensional and chargeable weight" />
+
+  <h2>The divisors</h2>
+  <div class="table-scroll">
+    <table>
+      <caption>Common conventions. The divisor in your contract overrides all of these.</caption>
+      <thead>
+        <tr><th scope="col">Service</th><th scope="col" class="num">Cubic inches / lb</th><th scope="col" class="num">Cubic cm / kg</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((d) => (
+          <tr>
+            <th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem">{d.label}</th>
+            <td class="num">{d.divisorCuIn ?? '—'}</td>
+            <td class="num">{d.divisorCuCm}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    A <strong>smaller divisor is worse for you</strong>: it converts the same volume into more
+    billable weight. Moving from 166 to 139 raises the dimensional weight of every light shipment
+    by about twenty per cent, which is why the number in a contract is worth negotiating.
+  </p>
+
+  <h2>Why LTL does it differently</h2>
+  <p>
+    Domestic LTL does not apply a dimensional divisor. It prices on freight class, and since the
+    2025 change that class is mostly a density outcome — which is the same idea arriving by a
+    different road. Light bulky freight gets a high class; dense freight gets a low one.
+  </p>
+  <p>
+    So if you ship both parcel and LTL, you are solving the same problem twice with different
+    arithmetic. <a href={href('/')}>The LTL side is here →</a>
+  </p>
+
+  <h2>Ocean LCL is a third system</h2>
+  <p>
+    LCL is normally billed per cubic metre or per revenue ton, whichever is greater, with one
+    tonne treated as one cubic metre. The mechanism differs; the intent is identical.
+  </p>
+
+  <h2>What to do about it</h2>
+  <ul>
+    <li><strong>Right-size the box.</strong> Dimensional weight charges you for void, and a box one size down often pays for itself immediately.</li>
+    <li><strong>Check the divisor in your contract</strong>, not the one on the public rate page.</li>
+    <li><strong>Watch rounding.</strong> Many carriers round each dimension up to the next whole unit before multiplying, which compounds.</li>
+    <li><strong>Compare modes honestly.</strong> For light bulky freight, LTL can beat parcel well below the weight where people usually switch.</li>
+  </ul>
+
+  <h2>Common questions</h2>
+  <dl class="faq">
+    {faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}
+  </dl>
+</Base>

@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../site.js';
+
+const faq = [
+  { q: 'What is a bill of lading?', a: 'A bill of lading is three things at once: a receipt that the carrier took the freight, a contract setting the terms of carriage, and a document of title to the goods. That is why it matters more than its plain appearance suggests.' },
+  { q: 'Who fills out the bill of lading?', a: 'The shipper prepares it and the carrier signs it at pickup. Because the shipper writes the description, weight and class, the shipper also carries responsibility for their accuracy, and corrections are billed back.' },
+  { q: 'What is a straight bill of lading?', a: 'A non-negotiable bill consigned to a named party, the usual form for domestic LTL. An order bill of lading, by contrast, is negotiable and can transfer title by endorsement, which matters in trade finance rather than everyday freight.' },
+  { q: 'What does prepaid or collect mean?', a: 'Prepaid means the shipper pays the freight charges; collect means the consignee does. Third party billing names someone else entirely. Getting this wrong is one of the most common causes of an invoice going to the wrong company.' },
+];
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+---
+
+<Base
+  title="Bill of Lading: What Each Field Means and How to Fill It"
+  description="What a bill of lading is, what each field on an LTL BOL means, which fields cause rebills when they are wrong, and the difference between straight, order, prepaid and collect."
+  schema={schema}
+  wide
+>
+  <h1>The bill of lading</h1>
+  <p class="lede">
+    It looks like a delivery note. It is actually a receipt, a contract and a document of title,
+    and it is the evidence used against you when an invoice is corrected.
+  </p>
+
+  <h2>What each field is for</h2>
+  <div class="table-scroll">
+    <table>
+      <tbody>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;vertical-align:top;white-space:nowrap">Shipper and consignee</th><td>Full names, addresses and a contact at each end. The address determines residential and limited access status, so an incomplete one invites a surprise.</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;vertical-align:top;white-space:nowrap">Bill to</th><td>Who pays: prepaid, collect, or a third party. Separate from both shipper and consignee.</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;vertical-align:top;white-space:nowrap">BOL and PO numbers</th><td>Your references. These are how the delivery gets matched to the order and how a claim gets traced later.</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;vertical-align:top;white-space:nowrap">Handling units</th><td>How many pieces the carrier physically handles: 4 pallets, not the 400 cartons on them. Getting this wrong misstates the shipment.</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;vertical-align:top;white-space:nowrap">Dimensions</th><td>Of the loaded, wrapped unit at its widest and tallest. This is what gets measured on the dock.</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;vertical-align:top;white-space:nowrap">Weight</th><td>Actual weight including pallets and packaging. Scales are certified; your estimate is not.</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;vertical-align:top;white-space:nowrap">Description</th><td>What the goods actually are, in the terms the classification uses. Vague descriptions invite inspection.</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;vertical-align:top;white-space:nowrap">NMFC item and class</th><td>The item number identifying the commodity and the class it rates at. <a href={href('/nmfc-codes/')}>More on these →</a></td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;vertical-align:top;white-space:nowrap">Declared value</th><td>Affects liability and sometimes cost. Left blank, carrier liability defaults to a limit per pound that is usually far below the goods' worth.</td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;vertical-align:top;white-space:nowrap">Accessorials</th><td>Liftgate, residential, inside, appointment. <a href={href('/accessorial-charges/')}>The full list →</a></td></tr>
+        <tr><th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;vertical-align:top;white-space:nowrap">Special instructions</th><td>Anything a driver must know. Instructions that change the service still need to be booked, not just written here.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>The four fields that cause rebills</h2>
+  <ol>
+    <li><strong>Weight</strong>, when estimated rather than weighed.</li>
+    <li><strong>Dimensions</strong>, when measured before wrapping or without the pallet.</li>
+    <li><strong>Class</strong>, when it follows from either of the above being wrong.</li>
+    <li><strong>Handling units</strong>, when cartons are counted instead of pallets.</li>
+  </ol>
+  <p>
+    All four are yours, all four are checkable in two minutes, and all four are what an inspection
+    certificate will quote back at you.
+    <a href={href('/freight-reclassification/')}>What a correction looks like →</a>
+  </p>
+
+  <h2>Sign it carefully at delivery</h2>
+  <p>
+    The consignee's signature on the delivery receipt is evidence the freight arrived in good
+    order. If anything looks wrong — a crushed corner, a broken band, a short count — it must be
+    noted <em>on the receipt before signing</em>. A clear signature makes a concealed damage claim
+    much harder to win, and "I'll call you about it tomorrow" is not a notation.
+  </p>
+
+  <h2>Common questions</h2>
+  <dl class="faq">
+    {faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}
+  </dl>
+
+  <div class="disclaimer">
+    This explains how the document is used in day-to-day LTL shipping. It is not legal advice, and
+    the terms that bind you are those in the carrier's tariff and your own contract.
+  </div>
+</Base>

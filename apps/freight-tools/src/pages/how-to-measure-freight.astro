@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import ClassCalculator from '../components/ClassCalculator.astro';
+import { href } from '../site.js';
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to measure a freight shipment',
+  step: [
+    { '@type': 'HowToStep', name: 'Finish the pallet first', text: 'Build, band and wrap the load completely before measuring. The carrier measures the finished unit.' },
+    { '@type': 'HowToStep', name: 'Measure the extremes', text: 'Length and width at the widest point including any overhang; height from the floor to the highest point, including the pallet.' },
+    { '@type': 'HowToStep', name: 'Weigh, do not estimate', text: 'Use a scale and include the pallet, packaging and wrap.' },
+    { '@type': 'HowToStep', name: 'Round against yourself', text: 'Round dimensions up and weight down, so a small discrepancy cannot move the class.' },
+    { '@type': 'HowToStep', name: 'Calculate and check the edges', text: 'Compute density and see whether the result sits near a band edge.' },
+  ],
+}];
+---
+
+<Base
+  title="How to Measure Freight for an Accurate Class"
+  description="How to measure and weigh a pallet the way a carrier's dimensioner will: when to measure, what to include, how to handle overhang, and how to round so a small discrepancy cannot change your class."
+  schema={schema}
+>
+  <h1>How to measure freight</h1>
+  <p class="lede">
+    Almost every reclassification traces back to a tape measure used at the wrong moment. Five
+    steps, two minutes, and the problem mostly disappears.
+  </p>
+
+  <h2>1. Finish the pallet before you measure</h2>
+  <p>
+    Build it, band it, wrap it, then measure. Shrink wrap bulges, corner boards stick out and a
+    load settles. The carrier's dimensioner sees the finished unit on the dock, not the neat stack
+    you had in mind.
+  </p>
+
+  <h2>2. Measure the extremes, not the pallet</h2>
+  <p>
+    <strong>Length and width</strong> at the widest point anywhere on the unit. If a carton
+    overhangs by two inches, your pallet is 50 inches wide, not 48.
+  </p>
+  <p>
+    <strong>Height</strong> from the warehouse floor to the highest point. The pallet deck is part
+    of the shipment — about 5.5 inches on a standard US pallet — and so is anything protruding
+    from the top.
+  </p>
+  <p>
+    If the unit is not a tidy box, measure the smallest rectangular box it would fit inside. That
+    is what it occupies on a trailer, and that is what you pay for.
+  </p>
+
+  <h2>3. Weigh it, do not estimate</h2>
+  <p>
+    Include the pallet, which is typically 35 to 50 pounds, plus packaging, dunnage and wrap. A
+    packing-list weight ignores all of that and is nearly always light. Carriers weigh on
+    certified scales and the tolerance is small.
+  </p>
+
+  <h2>4. Round against yourself</h2>
+  <p>
+    Round dimensions <strong>up</strong> to the next inch and weight <strong>down</strong> to the
+    pound. Both make your declared density slightly lower, which means a slightly higher class.
+  </p>
+  <p>
+    That feels like paying more, and occasionally it is a few dollars. It is reliably cheaper than
+    a reclassification plus a correction fee, and it removes the argument entirely.
+  </p>
+
+  <h2>5. Calculate, then look at the edges</h2>
+  <p>
+    Density decides the class, and the bands have hard edges. If your result sits within a few per
+    cent of one, that shipment is a coin toss on the dock.
+  </p>
+
+  <ClassCalculator heading="Measure, then check" />
+
+  <p>
+    The calculator flags a near-edge result. When you see that warning, declare the safer side:
+    the slightly higher class costs a little, the correction costs more.
+  </p>
+
+  <h2>Multiple pieces</h2>
+  <p>
+    Density is computed across the whole shipment, so measure every handling unit and add the
+    volumes and weights together. But <strong>a mixed shipment is a trap</strong>: one dense
+    pallet and one bulky one average out to a middling density, and the carrier may rate them
+    separately. Where the units genuinely differ, ask how they will be rated before you ship.
+  </p>
+
+  <h2>What to keep</h2>
+  <p>
+    A photograph of the wrapped pallet beside a tape measure, and the scale ticket. Thirty seconds
+    at the dock, and it settles a reclassification dispute by email instead of by argument.
+  </p>
+
+  <p>
+    <a href={href('/how-to-calculate-freight-class/')}>The calculation in full →</a> &nbsp;·&nbsp;
+    <a href={href('/freight-reclassification/')}>What happens when it goes wrong →</a>
+  </p>
+</Base>

@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../site.js';
+
+const groups = [
+  {
+    title: 'At pickup or delivery',
+    items: [
+      ['Liftgate', 'The vehicle needs a powered tail platform because there is no dock or forklift. Required far more often than shippers expect, and one of the most common surprise charges.'],
+      ['Residential pickup or delivery', 'Applies to homes, and also to home businesses, farms and anywhere the carrier judges residential. It is the carrier\u2019s determination, not yours.'],
+      ['Inside delivery', 'Moving the freight beyond the threshold. Kerbside is the default; anything past it is extra.'],
+      ['Limited access', 'Schools, military sites, construction sites, places of worship, self-storage, mines. Access is slower, so it is billed.'],
+      ['Appointment or notify', 'The consignee must be called ahead or a window booked. Cheap to declare, expensive to discover.'],
+    ],
+  },
+  {
+    title: 'Because of the freight itself',
+    items: [
+      ['Excessive length', 'Freight over a threshold in the tariff, often around 8 or 12 feet. It occupies deck disproportionately to its weight.'],
+      ['Capacity or linear foot charge', 'Past a linear foot threshold, class rating can stop applying and the shipment is priced on deck space instead.'],
+      ['Overweight handling unit', 'A single pallet past a weight limit needs special equipment.'],
+      ['Hazardous materials', 'Additional documentation, placarding, segregation and liability.'],
+      ['Protect from freezing', 'Seasonal, and priced as a service rather than true temperature control.'],
+    ],
+  },
+  {
+    title: 'Corrections after the fact',
+    items: [
+      ['Reweigh', 'The scale disagreed with the bill of lading beyond tolerance.'],
+      ['Reclassification', 'The measured density produced a different class.'],
+      ['Reconsignment or redelivery', 'The destination changed, or nobody could receive it.'],
+      ['Detention or driver wait', 'The vehicle waited beyond the free period at either end.'],
+      ['Storage', 'Freight sat at the terminal past the free time.'],
+    ],
+  },
+];
+---
+
+<Base
+  title="LTL Accessorial Charges: What They Are and When They Apply"
+  description="A plain list of LTL accessorial charges: liftgate, residential, inside delivery, limited access, detention, reweigh and reclassification, what triggers each, and why declaring them up front is cheaper."
+  wide
+>
+  <h1>Accessorial charges</h1>
+  <p class="lede">
+    The base rate covers a forklift at both ends and nothing else. Everything beyond that is an
+    accessorial, and accessorials are where quotes and invoices part company.
+  </p>
+
+  {groups.map((g) => (
+    <>
+      <h2>{g.title}</h2>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            {g.items.map(([name, what]) => (
+              <tr>
+                <th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;white-space:nowrap;vertical-align:top">{name}</th>
+                <td>{what}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  ))}
+
+  <div class="disclaimer">
+    <strong>No amounts here, deliberately.</strong> Accessorial pricing is set in each carrier's
+    own tariff and in your negotiated agreement. Figures quoted on the open web are frequently
+    years out of date, and a wrong number is worse than none. Your rate sheet is the answer.
+  </div>
+
+  <h2>Why declaring them early costs less</h2>
+  <p>
+    An accessorial you name in the quote is priced in a competitive context: the carrier wants the
+    shipment. The same accessorial discovered at the kerb is priced from the tariff, with no
+    discount, plus the cost of the failed attempt. The service is identical; only the leverage
+    changed.
+  </p>
+
+  <h2>The three that catch people most</h2>
+  <ol>
+    <li>
+      <strong>Liftgate.</strong> Ask the consignee a direct question: do you have a loading dock
+      or a forklift? Not "can you unload it?" — that gets a yes from someone with neither.
+    </li>
+    <li>
+      <strong>Residential.</strong> If the address has a house number and a driveway, assume
+      residential and be pleased when it is not.
+    </li>
+    <li>
+      <strong>The linear foot rule.</strong> It does not feel like an accessorial, but crossing it
+      changes how the whole shipment is priced.
+      <a href={href('/tools/linear-feet-calculator/')}>Check yours →</a>
+    </li>
+  </ol>
+
+  <h2>The ones you control entirely</h2>
+  <p>
+    Reweigh and reclassification are not really accessorials; they are corrections to your own
+    paperwork. Measuring the wrapped unit honestly and calculating density properly removes both.
+  </p>
+
+  <p>
+    <a href={href('/')}>Freight class calculator →</a> &nbsp;·&nbsp;
+    <a href={href('/ltl-freight-quote/')}>Preparing a quote that holds →</a> &nbsp;·&nbsp;
+    <a href={href('/freight-reclassification/')}>Reclassification fees →</a>
+  </p>
+</Base>
