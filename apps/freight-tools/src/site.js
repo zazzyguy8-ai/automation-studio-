@@ -77,6 +77,13 @@ export const PRODUCT = {
   price: 19,
   currency: 'USD',
   buyUrl: '',
+  /**
+   * The download Worker's URL, e.g. https://freight-toolkit-download.<name>.workers.dev
+   * Stripe redirects here after payment with the session id appended; the
+   * Worker asks Stripe whether that session was really paid before serving the
+   * file. Empty means the thank-you page explains that delivery is by email.
+   */
+  downloadWorker: '',
 };
 
 /**

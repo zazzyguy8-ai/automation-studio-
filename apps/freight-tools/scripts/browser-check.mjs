@@ -302,6 +302,40 @@ const xrefs = await page.locator('.xref a:not(.more)').evaluateAll((as) =>
 const badXrefs = xrefs.filter((h) => !ids.includes(h.slice(1)));
 ok('every cross-reference resolves', badXrefs.length === 0, badXrefs.join(', '));
 
+// ---------- post-payment page ----------
+// Which states apply depends on whether a download Worker is configured, so
+// the suite checks whatever is live rather than skipping the flow entirely.
+console.log('\nThank-you page');
+const TY = `${BASE}/thank-you/`;
+await page.goto(`${TY}?session_id=cs_test_a1B2c3D4e5F6g7H8i9J0`, { waitUntil: 'networkidle' });
+const hasWorker = (await page.locator('[data-dl]').count()) > 0;
+
+if (hasWorker) {
+  const dlHref = await page.locator('a.btn').getAttribute('href');
+  ok('a valid session renders a download link', !!dlHref, 'no link');
+  ok('the link carries the session id', (dlHref ?? '').includes('session_id=cs_test_a1B2c3D4e5F6g7H8i9J0'), dlHref ?? '');
+
+  await page.goto(TY, { waitUntil: 'networkidle' });
+  ok('no session id offers no download', (await page.locator('a.btn').count()) === 0);
+
+  await page.goto(`${TY}?session_id=notasession`, { waitUntil: 'networkidle' });
+  ok('a bogus reference offers no download', (await page.locator('a.btn').count()) === 0);
+
+  // The session id comes from the URL, so it must never reach the DOM as markup.
+  await page.goto(`${TY}?session_id=${encodeURIComponent('"><img src=x onerror=alert(1)>')}`, {
+    waitUntil: 'networkidle',
+  });
+  ok('an injected tag does not render', (await page.locator('img').count()) === 0);
+  ok('an injected tag offers no download', (await page.locator('a.btn').count()) === 0);
+} else {
+  const txt = await page.locator('main').innerText();
+  ok('with no Worker, delivery falls back to email', /email/i.test(txt));
+  ok('with no Worker, no download link is shown', (await page.locator('a.btn').count()) === 0);
+}
+ok('the thank-you page is noindex', /noindex/.test(
+  (await page.locator('meta[name="robots"]').getAttribute('content')) ?? '',
+));
+
 // ---------- base path integrity ----------
 console.log('\nBase path');
 await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });

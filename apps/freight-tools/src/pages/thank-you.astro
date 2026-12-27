@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, PRODUCT, SITE } from '../site.js';
+---
+
+<Base
+  title="Thank you"
+  description="Download your copy of the LTL Freight Class Toolkit."
+  noindex
+>
+  <h1>Thank you</h1>
+  <p class="lede">
+    Your copy of the {PRODUCT.name} is below. The link works as long as the payment is on record,
+    so you can come back to this page and download it again.
+  </p>
+
+  {PRODUCT.downloadWorker ? (
+    <div class="tool" style="margin:1.6rem 0" data-dl={PRODUCT.downloadWorker}>
+      <div class="result" style="border-top:0">
+        <p data-dl-slot style="margin:0">
+          <span class="note plain">Checking your payment…</span>
+        </p>
+      </div>
+    </div>
+  ) : (
+    <div class="disclaimer">
+      <strong>Automatic delivery is not switched on yet.</strong> Email
+      {' '}<a href={`mailto:${SITE.operator.email}`}>{SITE.operator.email}</a> with the email
+      address you paid with and the file will be sent straight back.
+    </div>
+  )}
+
+  <h2>Start here</h2>
+  <ol>
+    <li>Open the <strong>Read me</strong> sheet once. It is short, and it covers the two things
+      that cause nearly every reclassification.</li>
+    <li>On <strong>Classify</strong>, set the two unit pickers at the top, then enter one row per
+      handling unit.</li>
+    <li>Watch the <strong>Check</strong> column. A row marked <em>Near edge</em> is one where your
+      tape measure and the carrier's could produce different classes.</li>
+  </ol>
+
+  <p>
+    <a href={href('/how-to-measure-freight/')}>How to measure so the class holds →</a> &nbsp;·&nbsp;
+    <a href={href('/terms/')}>Terms, refunds and licence →</a>
+  </p>
+
+  <h2>If something is wrong with it</h2>
+  <p>
+    Email <a href={`mailto:${SITE.operator.email}`}>{SITE.operator.email}</a>. A refund inside 30
+    days needs no reason and no explanation, and you keep the file.
+  </p>
+</Base>
+
+<script>
+  // The site is static, so the session id arrives in the query string and the
+  // download link is assembled here. The Worker, not this page, decides whether
+  // the payment entitles anyone to the file.
+  const root = document.querySelector('[data-dl]');
+  if (root) {
+    const slot = root.querySelector('[data-dl-slot]');
+    const base = root.getAttribute('data-dl');
+    const id = new URLSearchParams(location.search).get('session_id');
+
+    if (!id) {
+      slot.innerHTML =
+        '<span class="note warn">This page needs the link from your payment confirmation. ' +
+        'If you arrived here another way, check your receipt email for the download link.</span>';
+    } else if (!/^cs_(test|live)_[A-Za-z0-9]{10,}$/.test(id)) {
+      slot.innerHTML =
+        '<span class="note warn">That payment reference does not look right. Please contact us ' +
+        'and we will send the file directly.</span>';
+    } else {
+      const url = `${base.replace(/\/+$/, '')}/?session_id=${encodeURIComponent(id)}`;
+      slot.innerHTML =
+        `<a class="btn" href="${url}">Download the workbook</a>` +
+        '<span class="note plain" style="display:block;margin:0.7rem 0 0">' +
+        'Bookmark this page if you want to download it again later.</span>';
+    }
+  }
+</script>

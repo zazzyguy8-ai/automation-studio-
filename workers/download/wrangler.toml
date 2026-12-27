@@ -1,0 +1,11 @@
+name = "freight-toolkit-download"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+# Secrets, set with `wrangler secret put <NAME>` and never committed:
+#   STRIPE_SECRET_KEY  - a restricted key with read access to checkout sessions
+#   STRIPE_PRICE_ID    - the price the session must be for
+#   WORKBOOK_B64       - the .xlsx, base64 encoded
+[vars]
+FILENAME = "LTL-Freight-Class-Toolkit.xlsx"
+SITE_ORIGIN = "https://zazzyguy8-ai.github.io"
