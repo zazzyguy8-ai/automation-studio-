@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../site.js';
+
+const faq = [
+  { q: 'What changed in the NMFC in 2026?', a: 'Two supplements took effect. Supplement 2026-1, on 23 May 2026, revised 22 subject areas and folded many narrow commodity listings into broader categories rated on the standard density scale. Supplement 2026-2 followed on 12 December 2026 with a further set of changes in the same direction. Both continue the restructuring that began with Docket 2025-1 in July 2025.' },
+  { q: 'Did the mixed pallet rule change?', a: 'No. A rewrite of Item 640, the mixed shipment rule, was proposed three times during 2026 and rejected each time, most recently in a disposition bulletin reported on 16 December 2026. The existing provisions continue to apply unchanged.' },
+  { q: 'Do I need to re-check my NMFC codes?', a: 'If you have not reviewed your commonly shipped items since mid-2025, yes. Item numbers have been consolidated and many commodities that once carried a fixed class now rate on density, so a code you have used for years may behave differently or no longer exist.' },
+];
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+---
+
+<Base
+  title="NMFC Changes in 2026: What Actually Took Effect"
+  description="A timeline of the 2025 and 2026 NMFC restructuring: the 13-tier density scale, Supplements 2026-1 and 2026-2, and the three failed attempts to rewrite the Item 640 mixed shipment rule."
+  schema={schema}
+  updated="2026-12-27"
+  wide
+>
+  <h1>NMFC changes in 2026</h1>
+  <p class="lede">
+    The classification has been rebuilt over eighteen months, and the most recent supplement took
+    effect two weeks ago. If you have not re-checked your items since mid-2025, some of them no
+    longer work the way you remember.
+  </p>
+
+  <h2>The timeline</h2>
+  <div class="table-scroll">
+    <table>
+      <caption>Effective dates as reported. Confirm against NMFTA's own disposition bulletins before relying on any of them for billing.</caption>
+      <thead>
+        <tr><th scope="col">When</th><th scope="col">What</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;white-space:nowrap;vertical-align:top">19 Jul 2025</th>
+          <td><strong>Docket 2025-1.</strong> The big one. The density scale went from 11 subprovisions to 13, and more than two thousand commodities moved to density-based classification.</td>
+        </tr>
+        <tr>
+          <th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;white-space:nowrap;vertical-align:top">23 May 2026</th>
+          <td><strong>Supplement 2026-1.</strong> Revised 22 subject areas, consolidating narrow commodity listings into broader categories that rate on the standard density scale.</td>
+        </tr>
+        <tr>
+          <th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;white-space:nowrap;vertical-align:top">12 Dec 2026</th>
+          <td><strong>Supplement 2026-2.</strong> A further set of changes continuing the same consolidation.</td>
+        </tr>
+        <tr>
+          <th scope="row" style="background:transparent;text-transform:none;letter-spacing:0;font-size:0.92rem;white-space:nowrap;vertical-align:top">16 Dec 2026</th>
+          <td><strong>Item 640 rewrite rejected.</strong> The third attempt in a year to rewrite the mixed shipment rule was disapproved. The existing rule stands.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>The direction of travel</h2>
+  <p>
+    One thing is being done repeatedly: <strong>fewer item numbers, more density</strong>. A
+    commodity that once had its own listing and its own fixed class is increasingly folded into a
+    broader category that rates on the 13-tier scale.
+  </p>
+  <p>
+    For shippers that is mostly good news, because density is something you can measure and
+    influence. It also means the lever has moved. You used to argue about which item number
+    applied; now you build a denser pallet.
+    <a href={href('/freight-class-chart/')}>The scale as it stands →</a>
+  </p>
+
+  <h2>The mixed pallet rule that did not change</h2>
+  <p>
+    Item 640 governs how a shipment containing different commodities is rated. A rewrite was put
+    forward three times during 2026 and voted down each time, the last on 16 December. Trade
+    reporting attributes at least one of the failures to unresolved questions about how hazardous
+    materials would be shown on the bill of lading.
+  </p>
+  <p>
+    So nothing changed — but the attention is a signal. Mixed pallets are the part of the system
+    everyone finds unsatisfactory, and they remain the easiest way to get a surprise on an
+    invoice. The practical advice is unchanged and worth repeating: <strong>do not mix dense and
+    bulky goods on one handling unit</strong>, because the average punishes the dense half.
+    <a href={href('/freight-class-for/auto-parts/')}>The clearest example →</a>
+  </p>
+
+  <h2>What to do about it</h2>
+  <ol>
+    <li>
+      <strong>Re-measure your top SKUs.</strong> Not re-estimate. The items you ship most often
+      are where a stale class costs the most, because the error repeats.
+    </li>
+    <li>
+      <strong>Re-check their item numbers in ClassIT</strong>, or ask your carrier's
+      classification desk, which is free to an account holder.
+      <a href={href('/nmfc-codes/')}>How to look one up →</a>
+    </li>
+    <li>
+      <strong>Find the near-edge shipments.</strong> Consolidation has moved commodities onto
+      density, so more of your freight than before is sitting near a band boundary.
+      <a href={href('/tools/bulk-freight-class-calculator/')}>Check a whole file at once →</a>
+    </li>
+    <li>
+      <strong>Check your invoices against your bills of lading</strong> for the months after each
+      effective date. A class that silently changed shows up as a run of corrections.
+    </li>
+  </ol>
+
+  <div class="disclaimer">
+    <strong>On the sourcing of this page.</strong> The NMFC itself is a licensed publication and
+    is not reproduced here. The dates above come from trade reporting and from NMFTA's public
+    docket material, and the secondary sources disagree on some of the earlier 2026 dates — in
+    particular on which docket's Item 640 proposal failed when. The December dates were
+    consistent across sources. Where a date matters to a bill, NMFTA's own disposition bulletin
+    is the authority. Last reviewed 27 December 2026.
+  </div>
+
+  <h2>Common questions</h2>
+  <dl class="faq">
+    {faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}
+  </dl>
+
+  <p>
+    <a href={href('/what-is-freight-class/')}>How the system works now →</a> &nbsp;·&nbsp;
+    <a href={href('/')}>Freight class calculator →</a>
+  </p>
+</Base>
