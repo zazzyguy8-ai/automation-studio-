@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import CbmCalculator from '../../components/CbmCalculator.astro';
+import { href } from '../../site.js';
+
+const faq = [
+  { q: 'How do you calculate CBM?', a: 'Multiply length by width by height, all in metres. For centimetres, multiply the three dimensions and divide by 1,000,000. For inches, multiply and divide by 61,024. Then multiply by the number of pieces.' },
+  { q: 'How many CBM fit in a 20 ft container?', a: 'A standard 20 ft dry container holds roughly 33 cubic metres of internal volume, but a realistic load is nearer 28, because cartons do not tessellate perfectly and few loads are built to the roof. A 40 ft holds about 67 internal, and a 40 ft high cube about 76.' },
+  { q: 'What is the difference between CBM and chargeable weight?', a: 'CBM is pure volume. Chargeable weight converts volume into a billable weight using the carrier\u2019s divisor and compares it against the actual weight. Ocean LCL is usually billed per cubic metre or revenue ton, so CBM is often the figure that matters directly.' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'CBM calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<Base
+  title="CBM Calculator: Cubic Metres for Shipping"
+  description="Work out shipment volume in cubic metres and cubic feet from centimetres, metres or inches, and see how it measures against a 20 ft, 40 ft or high cube container."
+  schema={schema}
+  wide
+>
+  <h1>CBM calculator</h1>
+  <p class="lede">
+    Cubic metres, from whatever units you measured in, plus an honest view of what that means
+    against a container.
+  </p>
+
+  <CbmCalculator />
+
+  <h2>The formula</h2>
+  <p>
+    CBM is simply length × width × height in metres. The arithmetic is trivial; the mistakes are
+    all in the units:
+  </p>
+  <ul>
+    <li><strong>Centimetres:</strong> multiply the three, then divide by 1,000,000.</li>
+    <li><strong>Inches:</strong> multiply the three, then divide by 61,024.</li>
+    <li><strong>Feet:</strong> multiply the three, then divide by 35.315.</li>
+  </ul>
+  <p>
+    Multiply by the piece count last. One carton of 0.08 m³ is unremarkable; two hundred of them
+    is 16 m³ and half a container.
+  </p>
+
+  <h2>Why 85 per cent</h2>
+  <p>
+    A container's internal volume is not loadable volume. Cartons leave gaps, pallets have decks,
+    the last row rarely closes neatly and almost nothing is built hard to the roof. Planning at
+    about 85 per cent of internal volume is a realistic working figure.
+  </p>
+  <p>
+    If you are close to a container boundary, that margin is the difference between one container
+    and two, so it is worth getting a real load plan rather than trusting a volume total.
+    <a href={href('/tools/pallet-calculator/')}>Count the pallets instead →</a>
+  </p>
+
+  <h2>Measure the shipping unit</h2>
+  <p>
+    As with freight class, measure what actually ships: the carton with its packaging, or the
+    pallet with its deck, overhang and wrap. The volume you are billed for is the volume you
+    occupy, not the volume of the goods inside.
+    <a href={href('/how-to-measure-freight/')}>How to measure properly →</a>
+  </p>
+
+  <h2>Common questions</h2>
+  <dl class="faq">
+    {faq.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}
+  </dl>
+
+  <p>
+    <a href={href('/tools/chargeable-weight-calculator/')}>Chargeable weight →</a> &nbsp;·&nbsp;
+    <a href={href('/shipping-container-dimensions/')}>Container dimensions →</a> &nbsp;·&nbsp;
+    <a href={href('/')}>Freight class calculator →</a>
+  </p>
+</Base>

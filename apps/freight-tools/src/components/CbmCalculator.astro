@@ -1,0 +1,144 @@
+---
+import { EQUIPMENT } from '../lib/loading.ts';
+
+interface Props {
+  heading?: string;
+}
+const { heading = 'CBM calculator' } = Astro.props;
+
+// Container capacities computed from the same tested dimensions the pallet
+// calculator uses, so the two can never disagree about how big a box is.
+const CONTAINERS = (['container20', 'container40', 'container40hc'] as const).map((k) => {
+  const e = EQUIPMENT[k];
+  const cbm = (e.length * e.width * e.height * 2.54 ** 3) / 1_000_000;
+  return { label: e.label, cbm: Math.round(cbm * 10) / 10 };
+});
+---
+
+<div class="tool" data-cbm>
+  <div class="tool-head">
+    <span>{heading}</span>
+    <span class="hint">Volume in cubic metres and cubic feet.</span>
+  </div>
+
+  <div class="tool-body">
+    <div class="field-row">
+      <div class="field">
+        <label for="cbm-l">Length</label>
+        <input id="cbm-l" type="number" inputmode="decimal" min="0" step="any" value="120" />
+      </div>
+      <div class="field">
+        <label for="cbm-w">Width</label>
+        <input id="cbm-w" type="number" inputmode="decimal" min="0" step="any" value="100" />
+      </div>
+      <div class="field">
+        <label for="cbm-h">Height</label>
+        <input id="cbm-h" type="number" inputmode="decimal" min="0" step="any" value="120" />
+      </div>
+      <div class="field">
+        <label for="cbm-q">Pieces</label>
+        <input id="cbm-q" type="number" inputmode="numeric" min="1" step="1" value="10" />
+      </div>
+      <div class="field">
+        <label id="cbm-unit-label">Measured in</label>
+        <div class="unit-toggle" role="group" aria-labelledby="cbm-unit-label">
+          <button type="button" data-cunit="cm" aria-pressed="true">cm</button>
+          <button type="button" data-cunit="m" aria-pressed="false">m</button>
+          <button type="button" data-cunit="in" aria-pressed="false">in</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="result-top">
+      <div>
+        <span class="result-label">Total volume</span>
+        <span class="result-class" style="font-size:clamp(1.8rem,1.4rem + 1.6vw,2.4rem)" data-cout="cbm">—</span>
+      </div>
+      <div>
+        <span class="result-label">Cubic feet</span>
+        <span class="result-figure" data-cout="cft">—</span>
+      </div>
+      <div>
+        <span class="result-label">Per piece</span>
+        <span class="result-figure" data-cout="each">—</span>
+      </div>
+    </div>
+    <div data-cout="fit"></div>
+  </div>
+</div>
+
+<script define:vars={{ CONTAINERS }}>
+  document.querySelectorAll('[data-cbm]').forEach((root) => {
+    const el = (id) => root.querySelector(`#${id}`);
+    const out = (n) => root.querySelector(`[data-cout="${n}"]`);
+    let unit = 'cm';
+
+    // Metres per unit, so every input reduces to one multiplication.
+    const TO_M = { cm: 0.01, m: 1, in: 0.0254 };
+
+    const fmt = (n, dp) =>
+      n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+
+    function run() {
+      const l = parseFloat(el('cbm-l').value);
+      const w = parseFloat(el('cbm-w').value);
+      const h = parseFloat(el('cbm-h').value);
+      const q = Math.max(1, Math.floor(parseFloat(el('cbm-q').value) || 1));
+
+      if (![l, w, h].every((v) => Number.isFinite(v) && v > 0)) {
+        out('cbm').textContent = '—';
+        out('cft').textContent = '—';
+        out('each').textContent = '—';
+        out('fit').innerHTML =
+          '<p class="note warn">Enter a length, width and height greater than zero.</p>';
+        return;
+      }
+
+      const m = TO_M[unit];
+      const each = l * m * (w * m) * (h * m);
+      const total = each * q;
+
+      out('cbm').textContent = `${fmt(total, 2)} m³`;
+      out('cft').textContent = `${fmt(total * 35.3147, 1)} cu ft`;
+      out('each').textContent = `${fmt(each, 3)} m³`;
+
+      // Loadability, not geometry: a container never fills to its internal
+      // volume, because boxes do not tessellate perfectly and nothing is
+      // stacked to the roof.
+      const USABLE = 0.85;
+      const rows = CONTAINERS.map((c) => {
+        const usable = c.cbm * USABLE;
+        return `<tr><td>${c.label}</td><td class="num">${c.cbm} m³</td><td class="num">${
+          usable.toFixed(1)
+        } m³</td><td class="num">${
+          total <= usable
+            ? '<strong>fits</strong>'
+            : `needs ${Math.ceil(total / usable)}`
+        }</td></tr>`;
+      }).join('');
+
+      out('fit').innerHTML =
+        `<p class="note plain" style="margin-top:0.9rem"><strong>Against a container.</strong> ` +
+        `Usable volume is taken as 85% of internal, because cartons do not tessellate perfectly ` +
+        `and few loads are built to the roof. Treat it as a planning figure.</p>` +
+        `<div class="table-scroll" style="margin-bottom:0"><table><thead><tr>` +
+        `<th scope="col">Container</th><th scope="col" class="num">Internal</th>` +
+        `<th scope="col" class="num">Usable</th><th scope="col" class="num">Your load</th>` +
+        `</tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+
+    root.querySelectorAll('[data-cunit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        unit = btn.dataset.cunit;
+        root
+          .querySelectorAll('[data-cunit]')
+          .forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        run();
+      });
+    });
+    root.querySelectorAll('input').forEach((i) => i.addEventListener('input', run));
+    run();
+  });
+</script>

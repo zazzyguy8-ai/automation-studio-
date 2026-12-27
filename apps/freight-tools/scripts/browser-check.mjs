@@ -251,6 +251,35 @@ const hlStyle = await page.locator('[data-tout="rows"] tr').evaluateAll((trs) =>
 });
 ok('the class page highlights its own band', hlStyle.includes('accent-wash'), hlStyle);
 
+// ---------- CBM calculator ----------
+console.log('\nCBM calculator');
+await page.goto(`${BASE}/tools/cbm-calculator/`, { waitUntil: 'networkidle' });
+const co = (n) => page.locator(`[data-cout="${n}"]`).first().innerText();
+
+// 120 x 100 x 120 cm is 1.44 m3; ten of them is 14.4.
+ok('ten 1.44 m3 units total 14.40', (await co('cbm')) === '14.40 m\u00b3', await co('cbm'));
+ok('per piece is 1.440 m3', (await co('each')) === '1.440 m\u00b3', await co('each'));
+ok('cubic feet conversion is right', (await co('cft')) === '508.5 cu ft', await co('cft'));
+ok('14.4 m3 fits a 20 ft container', /fits/.test(await co('fit')));
+
+// Same box in metres must give the same answer as in centimetres.
+await page.click('[data-cunit="m"]');
+await page.fill('#cbm-l', '1.2');
+await page.fill('#cbm-w', '1');
+await page.fill('#cbm-h', '1.2');
+await page.waitForTimeout(150);
+ok('metres agree with centimetres', (await co('cbm')) === '14.40 m\u00b3', await co('cbm'));
+
+// A load past the usable volume of every container must say how many it needs.
+await page.fill('#cbm-q', '200');
+await page.waitForTimeout(150);
+ok('288 m3 totals correctly', (await co('cbm')) === '288.00 m\u00b3', await co('cbm'));
+ok('says how many containers are needed', /needs \d+/.test(await co('fit')), await co('fit'));
+
+await page.fill('#cbm-l', '0');
+await page.waitForTimeout(150);
+ok('a zero dimension is refused', /greater than zero/.test(await co('fit')));
+
 // ---------- base path integrity ----------
 console.log('\nBase path');
 await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
