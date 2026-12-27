@@ -277,3 +277,19 @@ export function classingFor(c: Commodity): CommodityClassing {
 
 export const commodityBySlug = (slug: string): Commodity | undefined =>
   COMMODITIES.find((c) => c.slug === slug);
+
+/** Small words that stay lowercase inside a title, but not at its start. */
+const MINOR = new Set(['and', 'or', 'for', 'of', 'the', 'a', 'an', 'in', 'on', 'to']);
+
+/**
+ * Title case for page titles. Commodity names are stored in sentence case
+ * because that is how they read in prose ("most machinery and machine parts
+ * falls between..."), so a title needs more than an initial capital or it
+ * comes out as "Machinery and machine parts".
+ */
+export function titleCase(name: string): string {
+  return name
+    .split(' ')
+    .map((w, i) => (i > 0 && MINOR.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(' ');
+}

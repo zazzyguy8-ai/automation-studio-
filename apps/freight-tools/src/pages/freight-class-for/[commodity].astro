@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ClassCalculator from '../../components/ClassCalculator.astro';
 import { href } from '../../site.js';
-import { COMMODITIES, classingFor } from '../../lib/commodities.ts';
+import { COMMODITIES, classingFor, titleCase } from '../../lib/commodities.ts';
 import { formatClass } from '../../lib/freight.ts';
 
 export function getStaticPaths() {
@@ -44,7 +44,7 @@ const schema = [
 ---
 
 <Base
-  title={`Freight Class for ${c.name.replace(/^./, (m) => m.toUpperCase())}`}
+  title={`Freight Class for ${titleCase(c.name)}`}
   description={`Typical freight class for ${c.noun}: ${range}, based on a packed density of ${c.densityLow} to ${c.densityHigh} lb per cubic foot. How to calculate yours and how to class it lower.`}
   schema={schema}
 >
@@ -105,7 +105,7 @@ const schema = [
 
   {c.oftenFixed && (
     <div class="disclaimer">
-      <strong>Watch out with this category.</strong> {c.name.replace(/^./, (m) => m.toUpperCase())}
+      <strong>Watch out with this category.</strong> {titleCase(c.name)}
       {' '}frequently carries its own fixed classification in the NMFC rather than rating on
       density. Where an item has a fixed class, the arithmetic on this page does not apply however
       carefully you measure. Confirm the item before it goes on a bill of lading.

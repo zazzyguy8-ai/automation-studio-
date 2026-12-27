@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { COMMODITIES, classingFor, commodityBySlug } from './commodities.ts';
+import { COMMODITIES, classingFor, commodityBySlug, titleCase } from './commodities.ts';
 import { DENSITY_SCALE, bandForDensity } from './freight.ts';
 
 describe('commodity data', () => {
@@ -85,4 +85,29 @@ describe('derived classing', () => {
       assert.equal(classingFor(c).single, false, slug);
     }
   });
+});
+
+test('titleCase capitalises words but leaves small ones alone', () => {
+  assert.equal(titleCase('machinery and machine parts'), 'Machinery and Machine Parts');
+  assert.equal(titleCase('paper and printed matter'), 'Paper and Printed Matter');
+  assert.equal(titleCase('furniture'), 'Furniture');
+  assert.equal(titleCase('apparel and textiles'), 'Apparel and Textiles');
+});
+
+test('titleCase capitalises a small word in first position', () => {
+  // A word in the minor list is still capitalised when it opens the title.
+  assert.equal(titleCase('of mice'), 'Of Mice');
+  assert.equal(titleCase('and parts'), 'And Parts');
+});
+
+test('every commodity title-cases to capitals plus deliberate small words', () => {
+  const allowedLower = new Set(['and', 'or', 'for', 'of', 'the', 'a', 'an', 'in', 'on', 'to']);
+  for (const c of COMMODITIES) {
+    const t = titleCase(c.name);
+    assert.match(t, /^[A-Z]/, `${c.slug} title starts lowercase: ${t}`);
+    for (const [i, w] of t.split(' ').entries()) {
+      if (i === 0 || /^[A-Z]/.test(w)) continue;
+      assert.ok(allowedLower.has(w), `${c.slug}: unexpected lowercase word "${w}" in "${t}"`);
+    }
+  }
 });
