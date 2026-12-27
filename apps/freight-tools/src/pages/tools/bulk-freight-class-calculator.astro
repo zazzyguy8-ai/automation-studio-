@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ProductCallout from '../../components/ProductCallout.astro';
 import BulkClassifier from '../../components/BulkClassifier.astro';
 import { href } from '../../site.js';
 
@@ -85,6 +86,8 @@ const schema = [{
     explanation and a line number matching the file, and every other row is still classified.
     The exported CSV keeps the failures in place so you can fix them in the original.
   </p>
+
+  <ProductCallout reason="This page classifies a file once. The workbook does the same arithmetic in a sheet you keep, so you can change a weight and watch the class move, and hand it to someone who does not want a web page." />
 
   <h2>Limits worth knowing</h2>
   <ul>

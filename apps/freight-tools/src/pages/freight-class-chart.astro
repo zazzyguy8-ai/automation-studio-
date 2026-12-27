@@ -1,6 +1,7 @@
 ---
 import { href } from '../site.js';
 import Base from '../layouts/Base.astro';
+import ProductCallout from '../components/ProductCallout.astro';
 import ScaleTable from '../components/ScaleTable.astro';
 import TargetWeight from '../components/TargetWeight.astro';
 import { DENSITY_SCALE, LEGACY_ONLY_CLASSES, formatClass } from '../lib/freight.ts';
@@ -86,6 +87,8 @@ const PALLET_CF = 53.33; // 48 x 40 x 48 inches
     bills you class&nbsp;110, that is not automatically an error — it means the commodity is being
     rated on something other than the standard density schedule.
   </p>
+
+  <ProductCallout heading="Want the chart as a working spreadsheet?" reason="The table above tells you the bands. The workbook turns them into a lookup that classifies your own rows, and flags the ones close enough to a boundary that a carrier’s dimensioner could move them." />
 
   <h2>Reading the chart without getting caught out</h2>
   <ul>

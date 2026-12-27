@@ -1,0 +1,106 @@
+---
+// The workbook, offered from the pages whose visitors are already doing the
+// thing it does. Renders nothing at all until PRODUCT.buyUrl is set, so there
+// can never be a dead buy button on a live page.
+import { href, PRODUCT } from '../site.js';
+
+interface Props {
+  /** Why someone on *this* page would want it. One sentence, specific. */
+  reason: string;
+  /** Overrides the default heading where a page needs a sharper one. */
+  heading?: string;
+}
+
+const { reason, heading = 'Need this in your own spreadsheet?' } = Astro.props;
+const live = PRODUCT.buyUrl !== '';
+---
+
+{
+  live && (
+    <aside class="offer">
+      <div class="offer-body">
+        <h2>{heading}</h2>
+        <p>{reason}</p>
+        <p class="offer-what">
+          <strong>{PRODUCT.name}</strong> — 250 rows, inches or centimetres,
+          pounds or kilograms, a warning on every row that sits within 5% of a
+          band edge, and the thirteen bands as a table you can edit. Excel and
+          Google Sheets. Yours to keep.
+        </p>
+      </div>
+      <div class="offer-buy">
+        <a class="offer-cta" href={PRODUCT.buyUrl}>
+          Get it — ${PRODUCT.price}
+        </a>
+        <p class="offer-fine">
+          One payment, no subscription.{' '}
+          <a href={href('/excel-toolkit/')}>What is in it</a>
+        </p>
+      </div>
+    </aside>
+  )
+}
+
+<style>
+  .offer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+    margin: 2.5rem 0;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--bg-2);
+  }
+
+  .offer-body {
+    flex: 1 1 22rem;
+  }
+
+  .offer h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .offer p {
+    margin: 0 0 0.5rem;
+    color: var(--ink-2);
+  }
+
+  .offer-what {
+    font-size: 0.92rem;
+    color: var(--ink-3);
+  }
+
+  .offer-buy {
+    flex: 0 1 14rem;
+  }
+
+  .offer-cta {
+    display: block;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .offer-cta:hover,
+  .offer-cta:focus {
+    background: var(--accent-ink);
+    color: #fff;
+  }
+
+  .offer-fine {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    text-align: center;
+    color: var(--ink-3);
+  }
+</style>
