@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, PRODUCT, href } from '../site.js';
+
+const live = PRODUCT.buyUrl !== '';
+---
+
+<Base
+  title="Terms of Sale"
+  description="Terms of sale for the LTL Freight Class Toolkit: what is sold, delivery, the right of withdrawal and its waiver, refunds, licence and liability."
+  noindex={!live}
+>
+  <h1>Terms of sale</h1>
+  <p class="lede">
+    These cover the paid workbook only. The calculators and guides on this site are free, require
+    no account, and are governed by nothing more than the
+    <a href={href('/privacy/')}>privacy notice</a>.
+  </p>
+
+  <div class="disclaimer">
+    <strong>Read this before the page goes live.</strong> This is a plain-language draft written to
+    cover the obligations that apply to selling a digital download to consumers in the EU and
+    elsewhere. It is not legal advice and it has not been reviewed by a lawyer. Check it against
+    your own position — company details, VAT registration and governing law especially — before
+    anything is offered for sale.
+  </div>
+
+  <h2>Who is selling</h2>
+  <p>
+    {SITE.operator.name}, registered in {SITE.operator.country}. Contact:
+    {' '}<a href={`mailto:${SITE.operator.email}`}>{SITE.operator.email}</a>.
+  </p>
+
+  <h2>What is sold</h2>
+  <p>
+    A single digital file: the <strong>{PRODUCT.name}</strong>, a spreadsheet workbook in
+    <code>.xlsx</code> format. It opens in Microsoft Excel, Google Sheets and LibreOffice Calc. It
+    is not a subscription, not a service, and nothing is installed on your computer beyond the file
+    itself.
+  </p>
+  <p>
+    It contains no NMFC item numbers and no commodity descriptions. Those are NMFTA's licensed
+    publication and are not included or redistributed.
+    <a href={href('/nmfc-codes/')}>Why that matters →</a>
+  </p>
+
+  <h2>Price and tax</h2>
+  <p>
+    {PRODUCT.price} {PRODUCT.currency}, one time. Any sales tax or VAT that applies is shown at
+    checkout before you pay, and is charged according to where you are.
+  </p>
+
+  <h2>Delivery</h2>
+  <p>
+    Immediately after payment, as a download. There is no physical shipment and no waiting period.
+    If the download does not reach you, email the address above and it will be sent directly.
+  </p>
+
+  <h2>Right of withdrawal, and waiving it</h2>
+  <p>
+    Consumers in the EU normally have fourteen days to withdraw from a distance purchase. For
+    digital content delivered immediately, that right ends once delivery begins —
+    <strong>but only if you expressly asked for immediate delivery and acknowledged that you lose
+    the right of withdrawal by doing so</strong>. Checkout asks for exactly that acknowledgement.
+  </p>
+  <p>
+    If you would rather keep the fourteen days, do not complete the purchase; email instead and the
+    file can be sent after the period ends.
+  </p>
+
+  <h2>Refunds</h2>
+  <p>
+    Despite the above, a refund is given on request within <strong>30 days</strong> if the workbook
+    does not do what this site says it does. No reason is needed and the file does not have to be
+    deleted or returned. Email the address above.
+  </p>
+  <p>
+    This is offered because a spreadsheet cannot be tried before buying, and because a dissatisfied
+    customer arguing about $19 costs more than the refund.
+  </p>
+
+  <h2>What you may do with it</h2>
+  <ul>
+    <li>Use it for your own business or your employer's, on as many of your own devices as you like.</li>
+    <li>Change it: add columns, formulas, sheets, your own logic. It is not locked.</li>
+    <li>Share it inside the organisation that bought it.</li>
+  </ul>
+  <p>Not: resell it, publish it, or distribute it outside that organisation.</p>
+
+  <h2>Accuracy, and the limit of it</h2>
+  <p>
+    The workbook computes freight class from density using the standard density scale, and says so
+    on every sheet. <strong>It produces an estimate, not a rating.</strong> A commodity with its own
+    NMFC item can classify differently whatever its density, and an individual carrier tariff can
+    override that again.
+  </p>
+  <p>
+    It is sold on that basis. Liability is limited to the price paid, and does not extend to freight
+    charges, reclassification fees, corrections or any other loss arising from a shipment. Check
+    anything that matters against ClassIT or your carrier's classification desk.
+    <a href={href('/methodology/')}>How the figures are produced and checked →</a>
+  </p>
+
+  <h2>Updates</h2>
+  <p>
+    If NMFTA revises the density scale, an updated workbook is sent to everyone who bought it, at no
+    charge. The scale also sits on its own sheet as an editable lookup table, so you can make the
+    change yourself without waiting.
+  </p>
+
+  <h2>Governing law</h2>
+  <p>
+    The law of {SITE.operator.country}, without displacing any mandatory consumer protection you
+    have where you live.
+  </p>
+</Base>
