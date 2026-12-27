@@ -13,7 +13,9 @@
     "browser-check": "node scripts/browser-check.mjs",
     "workbook": "node --experimental-strip-types scripts/export-scale.mjs && python3 -I scripts/build-workbook.py",
     "workbook-test": "python3 -I scripts/test-workbook.py && python3 -I scripts/test-workbook-scale.py",
-    "worker-test": "node --experimental-strip-types --test ../../workers/download/test/*.test.ts"
+    "worker-test": "node --experimental-strip-types --test ../../workers/download/test/*.test.ts",
+    "worker-bundle": "node ../../workers/download/scripts/bundle.mjs",
+    "worker-deploy": "npm run worker-bundle && node ../../workers/download/scripts/deploy.mjs"
   },
   "dependencies": {
     "astro": "^5.1.1",

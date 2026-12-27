@@ -9,3 +9,6 @@ next-env.d.ts
 
 # The paid workbook is generated, never committed: this repository is public.
 *.xlsx
+
+# Bundled Worker artifacts are generated, and embed the paid workbook.
+workers/*/build/
