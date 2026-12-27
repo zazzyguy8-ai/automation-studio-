@@ -34,6 +34,12 @@ export const SITE = {
   },
   /** Plausible/umami style analytics; empty disables it. */
   analytics: { domain: '' },
+  /**
+   * Search engine ownership tokens. Each is the content="..." value from the
+   * meta tag the console offers; empty emits no tag at all. Needed before a
+   * sitemap can be submitted, which is what gets a new site crawled.
+   */
+  verification: { google: '', bing: '' },
 };
 
 /** Primary navigation, also used to build the footer and internal link blocks. */

@@ -54,6 +54,11 @@ const baseSchema = [
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary" />
 
+    {SITE.verification.google && (
+      <meta name="google-site-verification" content={SITE.verification.google} />
+    )}
+    {SITE.verification.bing && <meta name="msvalidate.01" content={SITE.verification.bing} />}
+
     <link rel="sitemap" href={href('/sitemap-index.xml')} />
     <link
       rel="icon"
