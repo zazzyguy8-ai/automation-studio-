@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../site.js';
+import { CLASS_PROFILES } from '../lib/classes.ts';
+import { formatClass } from '../lib/freight.ts';
+
+// A human-readable index. The XML sitemap tells crawlers what exists; this
+// gives every page a real internal link, which is what a brand new site needs
+// to get crawled past its home page. The link checker fails the build if any
+// of these stops resolving, so the list cannot rot quietly.
+const sections = [
+  {
+    title: 'Calculators',
+    links: [
+      ['/', 'Freight class calculator'],
+      ['/tools/bulk-freight-class-calculator/', 'Bulk CSV freight class calculator'],
+      ['/tools/density-calculator/', 'Density calculator'],
+      ['/tools/chargeable-weight-calculator/', 'Chargeable and dimensional weight'],
+      ['/tools/linear-feet-calculator/', 'Linear feet calculator'],
+      ['/tools/pallet-calculator/', 'Pallet and load calculator'],
+    ],
+  },
+  {
+    title: 'Guides',
+    links: [
+      ['/what-is-freight-class/', 'What is freight class'],
+      ['/how-to-calculate-freight-class/', 'How to calculate freight class'],
+      ['/freight-class-chart/', 'Freight class chart'],
+      ['/nmfc-codes/', 'NMFC codes'],
+      ['/freight-reclassification/', 'Reclassification and reweigh fees'],
+    ],
+  },
+  {
+    title: 'LTL shipping',
+    links: [
+      ['/ltl-freight/', 'LTL freight explained'],
+      ['/ltl-freight-quote/', 'Getting an LTL freight quote'],
+      ['/ltl-vs-ftl/', 'LTL vs FTL'],
+    ],
+  },
+  {
+    title: 'Reference',
+    links: [
+      ['/pallet-sizes/', 'Standard pallet sizes'],
+      ['/trailer-dimensions/', 'Trailer dimensions'],
+      ['/shipping-container-dimensions/', 'Shipping container dimensions'],
+    ],
+  },
+  {
+    title: 'About this site',
+    links: [
+      ['/about/', 'About'],
+      ['/methodology/', 'Methodology and sources'],
+      ['/privacy/', 'Privacy'],
+    ],
+  },
+];
+---
+
+<Base
+  title="Site Index: Every Page and Tool"
+  description="A complete index of every calculator, guide and reference page on the site, including all thirteen freight class pages."
+>
+  <h1>Site index</h1>
+  <p class="lede">Everything on the site, on one page.</p>
+
+  {sections.map((s) => (
+    <>
+      <h2>{s.title}</h2>
+      <ul>
+        {s.links.map(([url, label]) => (
+          <li><a href={href(url)}>{label}</a></li>
+        ))}
+      </ul>
+    </>
+  ))}
+
+  <h2>Every freight class</h2>
+  <ul>
+    <li><a href={href('/freight-class/')}>All classes, compared</a></li>
+    {CLASS_PROFILES.map((p) => (
+      <li>
+        <a href={href(`/freight-class/${p.slug}/`)}>Freight class {formatClass(p.freightClass)}</a>
+      </li>
+    ))}
+  </ul>
+
+  <p class="meta">
+    Machines want <a href={href('/sitemap-index.xml')}>the XML sitemap</a> instead.
+  </p>
+</Base>
