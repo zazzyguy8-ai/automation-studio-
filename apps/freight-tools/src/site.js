@@ -83,7 +83,7 @@ export const PRODUCT = {
    * Worker asks Stripe whether that session was really paid before serving the
    * file. Empty means the thank-you page explains that delivery is by email.
    */
-  downloadWorker: '',
+  downloadWorker: 'https://freight-toolkit-download.richard-friedmann-665.workers.dev',
 };
 
 /**
