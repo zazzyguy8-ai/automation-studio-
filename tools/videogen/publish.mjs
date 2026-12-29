@@ -104,4 +104,18 @@ await writeFile(join(pubDir, 'README.md'), [
   '',
 ].join('\n'), 'utf8');
 
+// One combined file as well: easier to scroll on a phone than twenty-two
+// separate ones, and it is what gets read when deciding what to upload first.
+const all = [];
+for (const [slug, v] of Object.entries(meta.videos)) {
+  const f = join(pubDir, `${slug}.md`);
+  if (!(await exists(f))) continue;
+  all.push((await readFile(f, 'utf8')).replace(/^# .*$/m, `# ${v.title}`));
+}
+await writeFile(join(pubDir, 'ALL.md'),
+  [`# Upload package — ${all.length} videos`, '',
+   'Everything below is paste-ready. Subtitle files are separate `.srt` files',
+   'in this folder; upload each on its video rather than letting the platform',
+   'auto-caption.', '', '---', '', all.join('\n---\n\n')].join('\n'), 'utf8');
+
 console.log(`wrote ${rows.length} description files to publish/`);
