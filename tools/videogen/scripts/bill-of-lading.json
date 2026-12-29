@@ -1,0 +1,118 @@
+{
+  "slug": "bill-of-lading",
+  "title": "The document used against you",
+  "style": "ledger-dark",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "voice": { "lengthScale": 1.06, "pad": 0.5 },
+  "scenes": [
+    {
+      "narration": "A bill of lading looks like a delivery note. It is not. It is three documents at once, and the third one is the reason this matters.",
+      "minDuration": 11,
+      "visual": {
+        "type": "title",
+        "kicker": "Bill of lading",
+        "text": "It looks like a delivery note.",
+        "sub": "It is a receipt, a contract, and a document of title."
+      }
+    },
+    {
+      "narration": "It is a receipt, proving the carrier took the freight. It is a contract, setting the terms of carriage. And it is a document of title, meaning it governs who owns the goods in transit.",
+      "minDuration": 14,
+      "visual": {
+        "type": "bullets",
+        "kicker": "Three at once",
+        "heading": "What the paper is doing",
+        "items": [
+          { "mark": "1", "text": "A receipt — the carrier took the freight" },
+          { "mark": "2", "text": "A contract — the terms of carriage" },
+          { "mark": "3", "text": "A document of title — who owns it in transit" }
+        ]
+      }
+    },
+    {
+      "narration": "But here is the sentence worth remembering. It is also the evidence used against you when an invoice is corrected. Everything you declared on it is what the carrier's inspection certificate will quote back at you.",
+      "minDuration": 15,
+      "visual": {
+        "type": "quote",
+        "kicker": "The part that bites",
+        "text": "\"It is the evidence used against you when an invoice is corrected.\""
+      }
+    },
+    {
+      "narration": "Which reframes the whole document. The fields are not administration. They are the claims you are making, and four of them are entirely yours: the dimensions, the weight, the class, and the accessorials you declared.",
+      "minDuration": 16,
+      "visual": {
+        "type": "bullets",
+        "kicker": "Four fields",
+        "heading": "Yours, and checkable in two minutes",
+        "items": [
+          { "mark": "→", "text": "Dimensions — the finished, wrapped unit" },
+          { "mark": "→", "text": "Weight — including pallet and packaging" },
+          { "mark": "→", "text": "Class — derived from those two" },
+          { "mark": "→", "text": "Accessorials — declared, not discovered" }
+        ]
+      }
+    },
+    {
+      "narration": "All four are checkable in about two minutes before the truck leaves. All four are what you will be arguing about weeks later if you do not.",
+      "minDuration": 11,
+      "visual": {
+        "type": "compare",
+        "kicker": "The trade",
+        "heading": "Two minutes, or six weeks",
+        "sides": [
+          { "label": "Before the truck leaves", "value": "2 min", "win": true, "note": "Check four fields." },
+          { "label": "After the invoice", "value": "6 wks", "note": "Dispute, certificate, rebill." }
+        ]
+      }
+    },
+    {
+      "narration": "Now the delivery end, which is a separate trap. The consignee's signature on the delivery receipt is evidence that the freight arrived in good order.",
+      "minDuration": 12,
+      "visual": {
+        "type": "title",
+        "kicker": "At the other end",
+        "text": "A signature is evidence.",
+        "sub": "That the freight arrived in good order."
+      }
+    },
+    {
+      "narration": "So if anything looks wrong — a crushed corner, a broken band, a short count — it must be noted on the receipt, before signing. Not afterwards. A clear signature makes a concealed damage claim much harder to win.",
+      "minDuration": 16,
+      "visual": {
+        "type": "bullets",
+        "kicker": "Before signing",
+        "heading": "Note it on the receipt",
+        "items": [
+          { "mark": "•", "text": "A crushed corner" },
+          { "mark": "•", "text": "A broken band" },
+          { "mark": "•", "text": "A short count" }
+        ]
+      }
+    },
+    {
+      "narration": "And one phrase that is worth hearing stated plainly, because it is said on docks every day and it carries no weight at all. I'll call you about it tomorrow is not a notation.",
+      "minDuration": 14,
+      "visual": {
+        "type": "quote",
+        "kicker": "Carries no weight",
+        "text": "\"I'll call you about it tomorrow\" is not a notation."
+      }
+    },
+    {
+      "narration": "There is a field by field walkthrough of the document on the site. The link is below.",
+      "minDuration": 7,
+      "visual": {
+        "type": "end",
+        "text": "Field-by-field bill of lading guide",
+        "url": "zazzyguy8-ai.github.io/automation-studio-/bill-of-lading/"
+      }
+    }
+  ],
+  "thumbnail": {
+    "type": "quote",
+    "kicker": "Bill of lading",
+    "text": "\"I'll call you about it tomorrow\" is not a notation."
+  }
+}

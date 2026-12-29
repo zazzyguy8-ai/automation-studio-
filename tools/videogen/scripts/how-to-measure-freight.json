@@ -1,0 +1,121 @@
+{
+  "slug": "how-to-measure-freight",
+  "title": "Measure it the way the dimensioner will",
+  "style": "ledger-dark",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "voice": { "lengthScale": 1.06, "pad": 0.5 },
+  "scenes": [
+    {
+      "narration": "Almost every reclassification traces back to a tape measure used at the wrong moment. Not to dishonesty, and not to a difficult shipment. To timing.",
+      "minDuration": 11,
+      "visual": {
+        "type": "quote",
+        "kicker": "Measuring freight",
+        "text": "\"Almost every reclassification traces back to a tape measure used at the wrong moment.\""
+      }
+    },
+    {
+      "narration": "Here is the rule that fixes most of it. Build it, band it, wrap it, and then measure. In that order.",
+      "minDuration": 9,
+      "visual": {
+        "type": "title",
+        "kicker": "The whole fix",
+        "text": "Build it. Band it. Wrap it. Then measure.",
+        "sub": "In that order, and not before."
+      }
+    },
+    {
+      "narration": "Because the carrier's scanner does not see the neat stack you assembled. It sees the finished unit on the dock, after the shrink wrap has bulged, the corner boards have stuck out, and the load has settled.",
+      "minDuration": 14,
+      "visual": {
+        "type": "bullets",
+        "kicker": "What the machine sees",
+        "heading": "Not what you built",
+        "items": [
+          { "mark": "•", "text": "Shrink wrap bulges outward" },
+          { "mark": "•", "text": "Corner boards stick out" },
+          { "mark": "•", "text": "The load settles and spreads" }
+        ]
+      }
+    },
+    {
+      "narration": "Overhang is the one that catches people. If a carton overhangs the pallet by two inches, your pallet is fifty inches wide. It is not forty-eight. The number you write down is the widest point, wherever that point happens to be.",
+      "minDuration": 16,
+      "visual": {
+        "type": "compare",
+        "kicker": "Overhang",
+        "heading": "Two inches over",
+        "sides": [
+          { "label": "What you call it", "value": "48\"", "note": "The pallet's own width." },
+          { "label": "What it measures", "value": "50\"", "note": "The widest point. This is the number." }
+        ]
+      }
+    },
+    {
+      "narration": "If the unit is not a tidy box, do not try to be clever about it. Measure the smallest rectangular box the whole thing would fit inside. That is what it occupies on a trailer, and that is what you are paying for.",
+      "minDuration": 15,
+      "visual": {
+        "type": "quote",
+        "kicker": "Awkward shapes",
+        "text": "\"Measure the smallest box it would fit inside. That is what it occupies on a trailer.\""
+      }
+    },
+    {
+      "narration": "Height includes the pallet, which is about five and a half inches on a standard one. And weight includes the pallet too, typically thirty-five to fifty pounds, plus packaging, dunnage and wrap.",
+      "minDuration": 14,
+      "visual": {
+        "type": "table",
+        "kicker": "What counts",
+        "heading": "Things people leave out",
+        "columns": [
+          { "label": "Item" },
+          { "label": "Typical", "num": true }
+        ],
+        "rows": [
+          { "cells": ["Pallet height", "5.5 in"], "highlight": true },
+          { "cells": ["Pallet weight", "35–50 lb"], "highlight": true },
+          { "cells": ["Packaging, dunnage, wrap", "all of it"] }
+        ]
+      }
+    },
+    {
+      "narration": "Fifty pounds of pallet is not a rounding error. On a shipment near a density band edge it is the whole difference between the class you declared and the class you get billed.",
+      "minDuration": 13,
+      "visual": {
+        "type": "stat",
+        "kicker": "Why it matters",
+        "value": "50",
+        "unit": "lb of pallet",
+        "note": "Enough, on its own, to move a near-edge shipment into the next class."
+      }
+    },
+    {
+      "narration": "And the last habit, which costs nothing. Weigh it rather than estimate it. An estimate that has been right for a year is still an estimate, and the certified scale on the dock does not care how confident you were.",
+      "minDuration": 15,
+      "visual": {
+        "type": "quote",
+        "kicker": "The free one",
+        "text": "\"Weigh it. An estimate that has been right for a year is still an estimate.\""
+      }
+    },
+    {
+      "narration": "Five steps, two minutes, and the problem mostly disappears. There is a full guide and a density calculator on the site. The link is below.",
+      "minDuration": 9,
+      "visual": {
+        "type": "end",
+        "text": "Full measuring guide and density calculator",
+        "url": "zazzyguy8-ai.github.io/automation-studio-/how-to-measure-freight/"
+      }
+    }
+  ],
+  "thumbnail": {
+    "type": "compare",
+    "kicker": "Two inches of overhang",
+    "heading": "You call it 48. It measures 50.",
+    "sides": [
+      { "label": "What you call it", "value": "48\"", "note": "The pallet's width." },
+      { "label": "What it measures", "value": "50\"", "win": true, "note": "The widest point." }
+    ]
+  }
+}
