@@ -1,0 +1,223 @@
+---
+import { SITE, NAV, SECTIONS, UPDATED, href } from '../site.js';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Page-specific last-reviewed date; falls back to the site-wide one. */
+  updated?: string;
+  /** JSON-LD objects to emit in addition to the site-wide ones. */
+  schema?: unknown[];
+  wide?: boolean;
+  /** Keep the page out of the index: the 404, and anything thin by design. */
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  updated = UPDATED,
+  schema = [],
+  wide = false,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+// Astro.url.pathname carries the base, so comparing it to '/' never matched
+// and the home page wore the suffix meant for inner pages.
+const isHome = Astro.url.pathname.replace(/\/+$/, '') === SITE.base.replace(/\/+$/, '');
+const fullTitle = isHome ? title : `${title} | ${SITE.shortName}`;
+
+// Breadcrumbs are derived from the URL rather than declared per page, so a
+// new page cannot forget them and they cannot drift from where it actually
+// lives.
+const trail = Astro.url.pathname
+  .replace(SITE.base, '')
+  .split('/')
+  .filter(Boolean);
+const crumbs = isHome
+  ? []
+  : [
+      { label: 'Home', url: href('/') },
+      ...trail.slice(0, -1).map((seg, i) => {
+        const known = SECTIONS[seg];
+        return {
+          label: known?.label ?? seg.replace(/-/g, ' '),
+          url: known?.hasIndex ? href(`/${trail.slice(0, i + 1).join('/')}/`) : null,
+        };
+      }),
+      { label: title, url: null },
+    ];
+
+const baseSchema = [
+  ...(crumbs.length > 1
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: crumbs.map((c, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: c.label,
+            ...(c.url ? { item: new URL(c.url, SITE.url).href } : {}),
+          })),
+        },
+      ]
+    : []),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.url,
+    description: SITE.description,
+    inLanguage: SITE.locale,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    email: SITE.operator.email,
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+
+    {SITE.verification.google && (
+      <meta name="google-site-verification" content={SITE.verification.google} />
+    )}
+    {SITE.verification.bing && <meta name="msvalidate.01" content={SITE.verification.bing} />}
+
+    <link rel="sitemap" href={href('/sitemap-index.xml')} />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2310161d'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%23f0b429' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E"
+    />
+
+    {
+      [...baseSchema, ...schema].map((s) => (
+        <script type="application/ld+json" set:html={JSON.stringify(s)} />
+      ))
+    }
+
+    {
+      SITE.analytics.domain && (
+        <script
+          defer
+          data-domain={SITE.analytics.domain}
+          src="https://plausible.io/js/script.js"
+        />
+      )
+    }
+    {
+      SITE.adsense.client && (
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense.client}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
+  </head>
+
+  <body>
+    <a class="sr-only" href="#main">Skip to content</a>
+
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href={href('/')}>{SITE.shortName}<span>.tools</span></a>
+        <nav class="site-nav" aria-label="Primary">
+          {
+            NAV.map((item) => (
+              <a
+                href={href(item.href)}
+                aria-current={Astro.url.pathname === href(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      {crumbs.length > 1 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            {crumbs.map((c, i) => (
+              <li>
+                {c.url && i < crumbs.length - 1 ? (
+                  <a href={c.url}>{c.label}</a>
+                ) : (
+                  <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.label}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <div class={wide ? 'wrap' : 'wrap narrow'}>
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="foot-cols">
+          <div>
+            <h2>Calculators</h2>
+            <ul>
+              <li><a href={href('/')}>Voltage drop calculator</a></li>
+              <li><a href={href('/tools/wire-size-calculator/')}>Wire size for a drop budget</a></li>
+              <li><a href={href('/tools/conduit-fill-calculator/')}>Conduit fill calculator</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Reference</h2>
+            <ul>
+              <li><a href={href('/methodology/')}>Methodology and constants</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>About</h2>
+            <ul>
+              <li><a href={href('/about/')}>About this site</a></li>
+              <li><a href={href('/privacy/')}>Privacy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="colophon">
+          Estimates for planning. Voltage drop uses the conventional K-factor method at about
+          75&nbsp;°C and does not include skin effect or raceway reactance; conduit fill is
+          computed from the diameters you enter. These tools do not size conductors for
+          ampacity. NFPA&nbsp;70 (the National Electrical Code) and your local amendments are
+          the authority. Not affiliated with NFPA.
+          Page last reviewed {updated}.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

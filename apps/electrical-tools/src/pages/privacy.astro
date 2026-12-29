@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.js';
+---
+
+<Base title="Privacy" description="What this site collects, which is almost nothing.">
+  <h1>Privacy</h1>
+  <p class="lede">
+    The calculators run in your browser. Nothing you type into them is transmitted, logged or
+    stored anywhere.
+  </p>
+
+  <h2>What is collected</h2>
+  <p>
+    No accounts, no cookies set by this site, no analytics at the time of writing. The pages are
+    static files served by GitHub Pages, which like any web host records request logs including
+    IP addresses. That is GitHub's processing, covered by their privacy statement.
+  </p>
+
+  <h2>If that changes</h2>
+  <p>
+    If advertising or analytics are added later, this page will say so before they go live,
+    naming the provider. Any such provider sets its own cookies and has its own policy.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    {SITE.operator.name}, {SITE.operator.country} —
+    <span class="mono">{SITE.operator.email}</span>
+  </p>
+</Base>

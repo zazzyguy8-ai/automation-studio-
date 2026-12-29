@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import VoltageDropCalc from '../components/VoltageDropCalc.astro';
+import { href, SITE } from '../site.js';
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is an acceptable voltage drop?',
+      acceptedAnswer: { '@type': 'Answer', text: 'The figures everyone quotes are 3% on a branch circuit and 5% on feeder and branch combined. In the NEC both are informational notes rather than enforceable rules, so an inspector cannot fail you on voltage drop alone in most cases, but equipment will still run badly below them.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'Why does three-phase drop less than single-phase?',
+      acceptedAnswer: { '@type': 'Answer', text: 'A single-phase circuit carries current out and back along two conductors, so the drop is counted twice. A balanced three-phase circuit uses a factor of the square root of 3 instead of 2, which is about 13% less drop for the same conductor, current and distance.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'Does voltage drop decide my wire size?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Only half of it. The conductor must also be able to carry the current without overheating, which is the ampacity requirement in NEC Article 310, and it must coordinate with the overcurrent device. Voltage drop often governs on long runs, ampacity on short ones. Both have to pass.' },
+    },
+  ],
+}];
+---
+
+<Base
+  title="Voltage drop calculator"
+  description={SITE.description}
+  schema={schema}
+>
+  <h1>Voltage drop calculator</h1>
+  <p class="lede">
+    Work out how much voltage a run loses, in volts and as a percentage, for copper or
+    aluminium on single- or three-phase. Everything is computed in your browser from the
+    conductor's own geometry — nothing is sent anywhere.
+  </p>
+
+  <VoltageDropCalc />
+
+  <h2>How the number is arrived at</h2>
+  <p>
+    Voltage drop is Ohm's law applied to the length of the run. The conventional form, and
+    the one this calculator uses, is:
+  </p>
+  <p class="mono">
+    single phase: VD = 2 × K × I × L ÷ CM<br />
+    three phase: VD = √3 × K × I × L ÷ CM
+  </p>
+  <p>
+    <strong>I</strong> is the load in amperes and <strong>L</strong> the one-way length of the
+    run in feet — the 2 is there because the current has to come back, which is also why a
+    balanced three-phase circuit uses √3 instead. <strong>CM</strong> is the conductor's
+    cross-sectional area in circular mils. <strong>K</strong> is resistivity in
+    ohm-circular-mils per foot: about 12.9 for copper and 21.2 for aluminium at the 75 °C the
+    trade assumes unless it says otherwise.
+  </p>
+  <p>
+    The conductor areas are not looked up in a table here. American Wire Gauge is a defined
+    geometric series — the diameter of gauge <em>n</em> is 5 × 92<sup>(36−n)/39</sup> mils — so
+    the area is computed from the definition. That is exact rather than rounded, and it means
+    this site carries none of anyone else's published data. The
+    <a href={href('/methodology/')}>methodology page</a> shows the computed figures against the
+    published series.
+  </p>
+
+  <h2>What counts as too much</h2>
+  <p>
+    Three per cent on a branch circuit, five per cent on feeder and branch together. It is worth
+    knowing that in the NEC these live in informational notes to 210.19(A) and 215.2(A) — they
+    are recommendations, not enforceable limits, and people routinely assume otherwise. They are
+    still the right target: motors run hot and lose torque on low voltage, LED drivers flicker,
+    and heaters simply take longer.
+  </p>
+
+  <h2>Voltage drop is only half of sizing a conductor</h2>
+  <p>
+    A conductor that passes on voltage drop can still be illegal. It also has to carry the
+    current without overheating, which is the ampacity requirement in NEC Article 310, and it has
+    to coordinate with the breaker protecting it. On long runs voltage drop usually governs; on
+    short ones ampacity does. If you want the drop side solved directly, the
+    <a href={href('/tools/wire-size-calculator/')}>wire size calculator</a> returns the smallest
+    conductor that stays inside a budget you set.
+  </p>
+
+  <p class="disclaimer">
+    Estimates for planning. NFPA 70 (the National Electrical Code) and your local amendments are
+    the authority, and the exact AC resistance of a given conductor in a given raceway — which
+    includes skin effect and the raceway material — is in NEC Chapter 9, Table 9.
+  </p>
+</Base>
