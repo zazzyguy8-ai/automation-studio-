@@ -19,6 +19,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { narrate } from './lib/voice.mjs';
 import { buildFilm, buildThumbnail } from './lib/film.mjs';
+import { enforceChapterRules, formatChapters } from './lib/chapters.mjs';
 
 const require = createRequire(import.meta.url);   // ESM import ignores NODE_PATH
 const { chromium } = require('playwright');
@@ -47,8 +48,36 @@ const style = await import(`./lib/styles/${spec.style ?? 'ledger-dark'}.mjs`);
 
 // ---- 1. Narration first: its real durations drive everything downstream.
 process.stdout.write('narrating ');
-const { master, timeline, total } = await narrate(spec.scenes, work, spec.voice ?? {});
+const { master, timeline, captions, total } = await narrate(spec.scenes, work, spec.voice ?? {});
 console.log(`- ${spec.scenes.length} scenes, ${total.toFixed(1)}s`);
+
+// ---- 1b. Captions, written from the same measurements. Every start and end
+// below was measured from its own sentence's audio, not interpolated.
+const srtTime = (sec) => {
+  const ms = Math.round(sec * 1000);
+  const h = String(Math.floor(ms / 3600000)).padStart(2, '0');
+  const m = String(Math.floor(ms / 60000) % 60).padStart(2, '0');
+  const s2 = String(Math.floor(ms / 1000) % 60).padStart(2, '0');
+  return `${h}:${m}:${s2},${String(ms % 1000).padStart(3, '0')}`;
+};
+await writeFile(
+  join(outDir, `${slug}.srt`),
+  captions.map((c, n) => `${n + 1}\n${srtTime(c.start)} --> ${srtTime(c.end)}\n${c.text}\n`).join('\n'),
+  'utf8',
+);
+// YouTube reads chapters out of the description, and turns them off
+// entirely if any rule is broken - see lib/chapters.mjs.
+const wanted = spec.scenes.map((sc, i) => ({
+  seconds: i === 0 ? 0 : timeline[i].start,
+  label: sc.chapter ?? sc.visual?.kicker
+    ?? (sc.visual?.type === 'end' ? 'Links' : `Part ${i + 1}`),
+}));
+const chapters = enforceChapterRules(wanted);
+await writeFile(join(outDir, `${slug}-chapters.txt`),
+  chapters.length ? formatChapters(chapters) + '\n' : '', 'utf8');
+if (chapters.length < wanted.length) {
+  console.log(`  chapters: ${chapters.length} of ${wanted.length} scenes (10s minimum gap)`);
+}
 
 // ---- 2. The film, cut to those durations.
 const html = buildFilm({ scenes: spec.scenes, timeline, total, style, width, height });

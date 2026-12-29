@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:02,891
+Vehicles run out of space long before they run out of payload.
+
+2
+00:00:03,111 --> 00:00:09,171
+Dimensional weight is how carriers charge for the space, so that a pallet of pillows does not travel at the price of its weight.
+
+3
+00:00:13,000 --> 00:00:14,579
+The arithmetic is one line.
+
+4
+00:00:14,799 --> 00:00:19,013
+Length times width times height, divided by a number called the divisor.
+
+5
+00:00:19,233 --> 00:00:23,413
+You are then billed on whichever is greater, that figure or the actual weight.
+
+6
+00:00:26,000 --> 00:00:32,664
+Everything therefore turns on the divisor, and here is the part worth internalising: a smaller divisor is worse for you.
+
+7
+00:00:32,884 --> 00:00:35,531
+It converts the same volume into more billable weight.
+
+8
+00:00:39,000 --> 00:00:42,936
+Take an ordinary pallet, forty-eight by forty by forty-eight inches.
+
+9
+00:00:43,156 --> 00:00:45,269
+That is ninety-two thousand cubic inches.
+
+10
+00:00:45,489 --> 00:00:48,322
+Suppose it genuinely weighs three hundred pounds.
+
+11
+00:00:51,000 --> 00:00:57,780
+On the standard air freight divisor of one hundred and sixty-six, that pallet bills at five hundred and fifty-five pounds.
+
+12
+00:00:58,000 --> 00:01:00,694
+You are paying for two hundred and fifty-five pounds of air.
+
+13
+00:01:05,000 --> 00:01:07,159
+Now change one number in the contract.
+
+14
+00:01:07,379 --> 00:01:13,405
+On a divisor of one hundred and thirty-nine, the same pallet bills at six hundred and sixty-three pounds.
+
+15
+00:01:13,625 --> 00:01:15,158
+Nothing about the shipment changed.
+
+16
+00:01:18,000 --> 00:01:22,992
+That is roughly nineteen per cent on every light shipment you send, for the lifetime of the agreement.
+
+17
+00:01:23,212 --> 00:01:28,054
+Which is why the divisor is a number to negotiate, not a technicality to skim past.
+
+18
+00:01:31,000 --> 00:01:32,834
+One footnote that saves confusion.
+
+19
+00:01:33,054 --> 00:01:36,201
+Standard LTL freight does not use a divisor at all.
+
+20
+00:01:36,421 --> 00:01:40,403
+It solves the same problem through freight class, which is derived from density.
+
+21
+00:01:40,623 --> 00:01:42,724
+Same idea, different machinery.
+
+22
+00:01:45,000 --> 00:01:48,646
+There is a chargeable weight calculator on the site that handles each divisor.
+
+23
+00:01:48,866 --> 00:01:49,794
+The link is below.

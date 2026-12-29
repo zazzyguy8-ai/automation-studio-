@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:02,322
+You quoted class ninety-two and a half.
+
+2
+00:00:02,542 --> 00:00:05,758
+The invoice says class one hundred, plus a fee.
+
+3
+00:00:05,978 --> 00:00:10,181
+Here is why that happens, and why it keeps happening to the same handful of shipments.
+
+4
+00:00:12,000 --> 00:00:14,566
+First, the thing most shippers have not updated.
+
+5
+00:00:14,786 --> 00:00:26,059
+Freight passing through a terminal goes under a dimensioner: a scanner that measures a pallet to about a quarter of an inch, photographs it, and weighs it on a certified scale, in a couple of seconds.
+
+6
+00:00:27,000 --> 00:00:28,672
+This is no longer a spot check.
+
+7
+00:00:28,892 --> 00:00:31,597
+On many networks it is every shipment, every time.
+
+8
+00:00:31,817 --> 00:00:38,876
+If what it measures falls outside tolerance against your bill of lading, the shipment is rebilled automatically and a fee is added.
+
+9
+00:00:40,000 --> 00:00:41,904
+Now the part that explains the pattern.
+
+10
+00:00:42,124 --> 00:00:45,712
+Class comes from density, and density bands have hard edges.
+
+11
+00:00:45,932 --> 00:00:47,696
+There is no gradient between them.
+
+12
+00:00:49,000 --> 00:00:51,601
+A half inch of shrink wrap bulge will do that.
+
+13
+00:00:51,821 --> 00:00:54,212
+So will ten pounds of pallet variation.
+
+14
+00:00:54,432 --> 00:00:58,391
+Nothing about the freight changed — only which side of the line it landed on.
+
+15
+00:01:00,000 --> 00:01:02,740
+Which is why corrections cluster instead of spreading out.
+
+16
+00:01:02,960 --> 00:01:08,057
+A file of two hundred shipments usually has a handful sitting within a few per cent of a band edge.
+
+17
+00:01:08,277 --> 00:01:12,491
+Those are the ones that come back, again and again, while the rest never trouble you.
+
+18
+00:01:15,000 --> 00:01:18,634
+If you are already being charged, ask for the inspection certificate.
+
+19
+00:01:18,854 --> 00:01:22,674
+It should show the measurements taken, the weight, and usually photographs.
+
+20
+00:01:22,894 --> 00:01:28,582
+Disputes succeed most often when the carrier measured a different configuration than the one that actually shipped.
+
+21
+00:01:30,000 --> 00:01:35,085
+And to stop it recurring: measure the wrapped, loaded pallet at its widest and tallest point.
+
+22
+00:01:35,305 --> 00:01:36,524
+Weigh it rather than estimate.
+
+23
+00:01:36,744 --> 00:01:41,574
+And when the density lands close to a band edge, declare the safer side on purpose.
+
+24
+00:01:44,000 --> 00:01:49,886
+There is a bulk tool on the site that reads a file of shipments and flags every row sitting near a band edge.
+
+25
+00:01:50,106 --> 00:01:51,023
+The link is below.

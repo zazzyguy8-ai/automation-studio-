@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:04,667
+Almost every reclassification traces back to a tape measure used at the wrong moment.
+
+2
+00:00:04,887 --> 00:00:07,697
+Not to dishonesty, and not to a difficult shipment.
+
+3
+00:00:07,917 --> 00:00:08,648
+To timing.
+
+4
+00:00:11,000 --> 00:00:12,892
+Here is the rule that fixes most of it.
+
+5
+00:00:13,112 --> 00:00:15,945
+Build it, band it, wrap it, and then measure.
+
+6
+00:00:16,165 --> 00:00:16,885
+In that order.
+
+7
+00:00:20,000 --> 00:00:23,309
+Because the carrier's scanner does not see the neat stack you assembled.
+
+8
+00:00:23,529 --> 00:00:30,356
+It sees the finished unit on the dock, after the shrink wrap has bulged, the corner boards have stuck out, and the load has settled.
+
+9
+00:00:34,000 --> 00:00:36,310
+Overhang is the one that catches people.
+
+10
+00:00:36,530 --> 00:00:41,140
+If a carton overhangs the pallet by two inches, your pallet is fifty inches wide.
+
+11
+00:00:41,360 --> 00:00:42,509
+It is not forty-eight.
+
+12
+00:00:42,729 --> 00:00:46,804
+The number you write down is the widest point, wherever that point happens to be.
+
+13
+00:00:50,000 --> 00:00:53,239
+If the unit is not a tidy box, do not try to be clever about it.
+
+14
+00:00:53,459 --> 00:00:57,023
+Measure the smallest rectangular box the whole thing would fit inside.
+
+15
+00:00:57,243 --> 00:01:00,750
+That is what it occupies on a trailer, and that is what you are paying for.
+
+16
+00:01:05,000 --> 00:01:09,284
+Height includes the pallet, which is about five and a half inches on a standard one.
+
+17
+00:01:09,504 --> 00:01:15,890
+And weight includes the pallet too, typically thirty-five to fifty pounds, plus packaging, dunnage and wrap.
+
+18
+00:01:19,000 --> 00:01:21,380
+Fifty pounds of pallet is not a rounding error.
+
+19
+00:01:21,600 --> 00:01:27,324
+On a shipment near a density band edge it is the whole difference between the class you declared and the class you get billed.
+
+20
+00:01:32,000 --> 00:01:34,101
+And the last habit, which costs nothing.
+
+21
+00:01:34,321 --> 00:01:35,587
+Weigh it rather than estimate it.
+
+22
+00:01:35,807 --> 00:01:42,274
+An estimate that has been right for a year is still an estimate, and the certified scale on the dock does not care how confident you were.
+
+23
+00:01:47,000 --> 00:01:50,495
+Five steps, two minutes, and the problem mostly disappears.
+
+24
+00:01:50,715 --> 00:01:53,605
+There is a full guide and a density calculator on the site.
+
+25
+00:01:53,825 --> 00:01:54,754
+The link is below.

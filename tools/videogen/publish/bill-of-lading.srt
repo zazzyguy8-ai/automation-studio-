@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:02,380
+A bill of lading looks like a delivery note.
+
+2
+00:00:02,600 --> 00:00:03,111
+It is not.
+
+3
+00:00:03,331 --> 00:00:07,545
+It is three documents at once, and the third one is the reason this matters.
+
+4
+00:00:11,000 --> 00:00:13,647
+It is a receipt, proving the carrier took the freight.
+
+5
+00:00:13,867 --> 00:00:16,572
+It is a contract, setting the terms of carriage.
+
+6
+00:00:16,792 --> 00:00:21,018
+And it is a document of title, meaning it governs who owns the goods in transit.
+
+7
+00:00:25,000 --> 00:00:27,043
+But here is the sentence worth remembering.
+
+8
+00:00:27,263 --> 00:00:31,188
+It is also the evidence used against you when an invoice is corrected.
+
+9
+00:00:31,408 --> 00:00:36,052
+Everything you declared on it is what the carrier's inspection certificate will quote back at you.
+
+10
+00:00:40,000 --> 00:00:41,730
+Which reframes the whole document.
+
+11
+00:00:41,950 --> 00:00:43,773
+The fields are not administration.
+
+12
+00:00:43,993 --> 00:00:52,224
+They are the claims you are making, and four of them are entirely yours: the dimensions, the weight, the class, and the accessorials you declared.
+
+13
+00:00:56,000 --> 00:00:59,344
+All four are checkable in about two minutes before the truck leaves.
+
+14
+00:00:59,564 --> 00:01:02,803
+All four are what you will be arguing about weeks later if you do not.
+
+15
+00:01:07,000 --> 00:01:09,450
+Now the delivery end, which is a separate trap.
+
+16
+00:01:09,670 --> 00:01:14,349
+The consignee's signature on the delivery receipt is evidence that the freight arrived in good order.
+
+17
+00:01:19,000 --> 00:01:26,535
+So if anything looks wrong — a crushed corner, a broken band, a short count — it must be noted on the receipt, before signing.
+
+18
+00:01:26,755 --> 00:01:27,707
+Not afterwards.
+
+19
+00:01:27,927 --> 00:01:31,549
+A clear signature makes a concealed damage claim much harder to win.
+
+20
+00:01:35,000 --> 00:01:41,014
+And one phrase that is worth hearing stated plainly, because it is said on docks every day and it carries no weight at all.
+
+21
+00:01:41,234 --> 00:01:43,649
+I'll call you about it tomorrow is not a notation.
+
+22
+00:01:49,000 --> 00:01:52,506
+There is a field by field walkthrough of the document on the site.
+
+23
+00:01:52,726 --> 00:01:53,597
+The link is below.

@@ -63,6 +63,17 @@ export async function durationOf(file) {
 }
 
 /**
+ * Split a line into sentences. Captions are cut here, so this is also what
+ * decides where a subtitle breaks.
+ */
+export function sentences(text) {
+  return String(text)
+    .split(/(?<=[.?!])\s+/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+}
+
+/**
  * Build the whole narration track.
  *
  * All lines are spoken by one Python process that loads the voice once. Doing
@@ -74,13 +85,20 @@ export async function durationOf(file) {
  * end of every scene, in seconds.
  */
 export async function narrate(scenes, workDir, opts = {}) {
-  const { pad = 0.45, lengthScale = 1.05, voice = 'ryan-high' } = opts;
+  const { pad = 0.45, lengthScale = 1.05, voice = 'ryan-high', sentenceGap = 0.22 } = opts;
+  const gapJobs = [];
   const { model, config } = await ensureVoice(voice);
   await mkdir(workDir, { recursive: true });
 
-  const lines = scenes
-    .map((s, i) => ({ id: `line-${String(i).padStart(3, '0')}`, text: (s.narration ?? '').trim(), i }))
-    .filter((l) => l.text);
+  // One synthesis per SENTENCE, not per scene. Two reasons: every caption
+  // then has a measured start and end rather than a guess interpolated across
+  // a scene, and the small gap between sentences reads as natural phrasing.
+  const lines = [];
+  scenes.forEach((sc, i) => {
+    sentences(sc.narration ?? '').forEach((text, j) => {
+      lines.push({ id: `line-${String(i).padStart(3, '0')}-${String(j).padStart(2, '0')}`, text, i, j });
+    });
+  });
 
   const spoken = new Map();
   if (lines.length) {
@@ -98,18 +116,39 @@ export async function narrate(scenes, workDir, opts = {}) {
     );
     const manifest = JSON.parse(stdout);
     for (const [n, entry] of manifest.lines.entries()) {
-      spoken.set(lines[n].i, entry);
+      const { i, text } = lines[n];
+      if (!spoken.has(i)) spoken.set(i, []);
+      spoken.get(i).push({ ...entry, text });
     }
   }
 
   const timeline = [];
+  const captions = [];
   const parts = [];
   let t = 0;
 
   for (const [i, scene] of scenes.entries()) {
-    const entry = spoken.get(i);
-    const said = entry ? entry.duration : 0;
-    if (entry) parts.push(entry.path);
+    const pieces = spoken.get(i) ?? [];
+    let said = 0;
+
+    pieces.forEach((piece, j) => {
+      captions.push({
+        scene: i,
+        start: t + said,
+        end: t + said + piece.duration,
+        text: piece.text,
+      });
+      parts.push(piece.path);
+      said += piece.duration;
+
+      // A breath between sentences, inside the scene.
+      if (j < pieces.length - 1 && sentenceGap > 0.001) {
+        const gap = join(workDir, `gap-${String(i).padStart(3, '0')}-${j}.wav`);
+        gapJobs.push({ path: gap, seconds: sentenceGap });
+        parts.push(gap);
+        said += sentenceGap;
+      }
+    });
 
     // A scene may insist on being longer than its line (a slow reveal, a
     // lingering end card), but never shorter than it.
@@ -126,11 +165,18 @@ export async function narrate(scenes, workDir, opts = {}) {
     t += hold;
   }
 
+  // The inter-sentence gaps, made once each. Their durations are already
+  // accounted for in the caption times above.
+  for (const g of gapJobs) {
+    await run('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi',
+      '-i', `anullsrc=r=22050:cl=mono:d=${g.seconds.toFixed(3)}`, g.path]);
+  }
+
   const listFile = join(workDir, 'concat.txt');
   await writeFile(listFile, parts.map((p) => `file '${p}'`).join('\n'), 'utf8');
   const master = join(workDir, 'narration.wav');
   await run('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0',
     '-i', listFile, '-c', 'copy', master]);
 
-  return { master, timeline, total: t };
+  return { master, timeline, captions, total: t };
 }
