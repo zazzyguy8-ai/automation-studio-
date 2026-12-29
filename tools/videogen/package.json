@@ -1,0 +1,10 @@
+{
+  "name": "videogen",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-cost video pipeline: local neural voice, code-rendered visuals, ffmpeg assembly.",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
