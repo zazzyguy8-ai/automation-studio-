@@ -1,0 +1,118 @@
+{
+  "slug": "accessorial-charges",
+  "title": "What the LTL base rate actually buys",
+  "style": "ledger-dark",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "voice": { "lengthScale": 1.06, "pad": 0.5 },
+  "scenes": [
+    {
+      "narration": "Here is the sentence that explains almost every surprise freight invoice. The base rate covers a forklift at both ends, and nothing else.",
+      "minDuration": 9,
+      "visual": {
+        "type": "quote",
+        "kicker": "LTL Freight",
+        "text": "\"The base rate covers a forklift at both ends — and nothing else.\""
+      }
+    },
+    {
+      "narration": "Everything past that is an accessorial. Accessorials are where the quote and the invoice stop agreeing, and they are not rare additions. They are the normal case.",
+      "minDuration": 9,
+      "visual": {
+        "type": "title",
+        "kicker": "The gap",
+        "text": "Quotes and invoices part company here.",
+        "sub": "Not exceptions. The ordinary condition of an LTL shipment."
+      }
+    },
+    {
+      "narration": "They fall into three groups, and the first is about where the truck has to go. No dock means a liftgate. A house, a farm, or a home business means residential, and that is the carrier's judgement, not yours.",
+      "minDuration": 14,
+      "visual": {
+        "type": "bullets",
+        "kicker": "Group one",
+        "heading": "At pickup or delivery",
+        "items": [
+          { "mark": "•", "text": "Liftgate — no dock, no forklift" },
+          { "mark": "•", "text": "Residential — homes, farms, home businesses" },
+          { "mark": "•", "text": "Inside delivery — past the threshold" },
+          { "mark": "•", "text": "Limited access — schools, sites, storage, mines" },
+          { "mark": "•", "text": "Appointment — cheap to declare, expensive to discover" }
+        ]
+      }
+    },
+    {
+      "narration": "The second group is about the freight itself. Long freight takes deck space out of proportion to its weight, and past a linear foot threshold your class rating can stop applying altogether. At that point you are buying deck, not class.",
+      "minDuration": 14,
+      "visual": {
+        "type": "bullets",
+        "kicker": "Group two",
+        "heading": "Because of the freight",
+        "items": [
+          { "mark": "•", "text": "Excessive length — often past 8 or 12 feet" },
+          { "mark": "•", "text": "Linear foot charge — class stops applying" },
+          { "mark": "•", "text": "Overweight handling unit" },
+          { "mark": "•", "text": "Hazardous materials" },
+          { "mark": "•", "text": "Protect from freezing" }
+        ]
+      }
+    },
+    {
+      "narration": "The third group is corrections after the fact. The scale disagreed with your paperwork. The measured density produced a different class. Nobody was there to receive it. These arrive weeks later, attached to a shipment you have already forgotten.",
+      "minDuration": 15,
+      "visual": {
+        "type": "bullets",
+        "kicker": "Group three",
+        "heading": "Corrections after the fact",
+        "items": [
+          { "mark": "→", "text": "Reweigh — the scale disagreed" },
+          { "mark": "→", "text": "Reclassification — the density disagreed" },
+          { "mark": "→", "text": "Redelivery — nobody could receive it" },
+          { "mark": "→", "text": "Detention — the driver waited" },
+          { "mark": "→", "text": "Storage — it sat at the terminal" }
+        ]
+      }
+    },
+    {
+      "narration": "Notice the asymmetry. Declaring a liftgate when you book costs you a known amount. Discovering you needed one costs that amount plus a failed delivery plus a redelivery. The cheap moment is always before the truck leaves.",
+      "minDuration": 14,
+      "visual": {
+        "type": "compare",
+        "kicker": "The asymmetry",
+        "heading": "Declared versus discovered",
+        "sides": [
+          { "label": "Declared at booking", "value": "1×", "win": true, "note": "A known line on the quote." },
+          { "label": "Discovered at the door", "value": "3×", "note": "The charge, a failed delivery, and a redelivery." }
+        ]
+      }
+    },
+    {
+      "narration": "So the useful habit is boring. Before you book, walk the delivery end in your head. Is there a dock. Is anyone there. Does it count as residential. Three questions, asked early, remove most of the surprises.",
+      "minDuration": 14,
+      "visual": {
+        "type": "bullets",
+        "kicker": "What to do",
+        "heading": "Three questions, before booking",
+        "items": [
+          { "mark": "1", "text": "Is there a dock, or does this need a liftgate?" },
+          { "mark": "2", "text": "Will somebody be there, or is an appointment needed?" },
+          { "mark": "3", "text": "Could the carrier call this address residential?" }
+        ]
+      }
+    },
+    {
+      "narration": "There is a full list of the charges and what triggers each one on the site. The link is below.",
+      "minDuration": 7,
+      "visual": {
+        "type": "end",
+        "text": "Full accessorial list and what triggers each",
+        "url": "zazzyguy8-ai.github.io/automation-studio-/accessorial-charges/"
+      }
+    }
+  ],
+  "thumbnail": {
+    "type": "quote",
+    "kicker": "LTL Freight",
+    "text": "\"The base rate covers a forklift at both ends — and nothing else.\""
+  }
+}
