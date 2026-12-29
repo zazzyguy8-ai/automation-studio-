@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import { awgCircularMils, awgLabel } from '../lib/awg.ts';
+import { K } from '../lib/voltdrop.ts';
+
+// The published ASTM B258 series, to the three significant figures the
+// standard quotes, shown against what this site computes. The same comparison
+// runs as a unit test, so this table cannot quietly drift.
+const PUBLISHED: Array<[number, number]> = [
+  [14, 4110], [12, 6530], [10, 10380], [8, 16510], [6, 26240],
+  [4, 41740], [3, 52620], [2, 66360], [1, 83690],
+  [0, 105600], [-1, 133100], [-2, 167800], [-3, 211600],
+];
+const rows = PUBLISHED.map(([gauge, published]) => {
+  const computed = awgCircularMils(gauge);
+  return {
+    label: awgLabel(gauge),
+    published,
+    computed,
+    errPct: (Math.abs(computed - published) / published) * 100,
+  };
+});
+const worst = Math.max(...rows.map((r) => r.errPct));
+---
+
+<Base
+  title="Methodology"
+  description="How the voltage drop, wire size and conduit fill figures on this site are calculated, which constants are used, and what is deliberately not reproduced here."
+>
+  <h1>Methodology</h1>
+  <p class="lede">
+    Every figure on this site is computed from a published formula or a dimension you supply.
+    Nothing is transcribed from a copyrighted table. Here is exactly how, so you can check it.
+  </p>
+
+  <h2>Conductor areas are computed, not looked up</h2>
+  <p>
+    American Wire Gauge is not a table of arbitrary numbers — it is a geometric series fixed by
+    two endpoints. 4/0 is 460 mils in diameter and 36 AWG is 5 mils, with 39 steps between them,
+    so the diameter of gauge <em>n</em> is:
+  </p>
+  <p class="mono">d(n) = 5 × 92<sup>(36 − n) / 39</sup> mils</p>
+  <p>
+    A circular mil is the square of the diameter in mils, so the area follows directly. Computing
+    it gives an exact value rather than the three significant figures the standard prints, and it
+    means there is no table here to be wrong or to belong to someone else. The comparison below is
+    also a unit test in the build, so it cannot drift:
+  </p>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Size</th><th>Published (cmil)</th><th>Computed (cmil)</th><th>Difference</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td class="mono">{r.label}</td>
+            <td class="mono">{r.published.toLocaleString('en-US')}</td>
+            <td class="mono">{r.computed.toLocaleString('en-US', { maximumFractionDigits: 0 })}</td>
+            <td class="mono">{r.errPct.toFixed(2)}%</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="meta">
+    Worst disagreement across the series: {worst.toFixed(2)}%, which is rounding in the published
+    figures rather than error in the formula.
+  </p>
+
+  <h2>Resistivity</h2>
+  <p>
+    Voltage drop uses K, the resistivity of the conductor in ohm-circular-mils per foot:
+    <strong>{K.copper}</strong> for copper and <strong>{K.aluminum}</strong> for aluminium. These
+    are the conventional trade values for conductors running near 75 °C, which is the assumption
+    unless a job says otherwise.
+  </p>
+  <p>
+    This is an approximation, and it is worth being clear about what it leaves out. It is DC
+    resistance scaled for temperature. It does not include skin effect, which matters on large
+    conductors, or the effect of a steel raceway, which raises reactance. Exact AC resistance and
+    reactance per size and raceway type are published in NEC Chapter 9, Tables 8 and 9. For the
+    runs most people are sizing, the difference is small; on large feeders it is not, and you
+    should use the Code tables.
+  </p>
+
+  <h2>Conduit fill</h2>
+  <p>
+    Pure geometry: the area of the conductors against the area of the raceway, compared with the
+    53 / 31 / 40 per cent limits in NEC Chapter 9, Table 1. The calculator asks you for both
+    diameters rather than looking them up, because the raceway and conductor dimension tables
+    (Chapter 9, Tables 4 and 5) are NFPA's published work.
+  </p>
+
+  <h2>What is deliberately not here</h2>
+  <ul>
+    <li><strong>Ampacity tables.</strong> NEC Table 310.16 and its adjustment factors are not reproduced or approximated anywhere on this site. Sizing for ampacity needs the Code.</li>
+    <li><strong>Raceway and conductor dimension tables.</strong> Chapter 9, Tables 4 and 5.</li>
+    <li><strong>Code text.</strong> Articles are cited by number so you can look them up; none of the wording is reproduced.</li>
+  </ul>
+  <p>
+    NFPA publishes the National Electrical Code and makes a read-only copy available at
+    <a href="https://www.nfpa.org/codes-and-standards" rel="nofollow noopener" target="_blank">nfpa.org</a>.
+    It is the authority. Everything here is an estimate for planning.
+  </p>
+</Base>

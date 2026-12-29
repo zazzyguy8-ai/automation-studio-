@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, NAV } from '../site.js';
+---
+
+<Base title="Page not found" description="That page does not exist." noindex>
+  <h1>Page not found</h1>
+  <p class="lede">That address does not exist here. The tools are all one click away:</p>
+  <ul>
+    {NAV.map((n) => <li><a href={href(n.href)}>{n.label}</a></li>)}
+  </ul>
+</Base>

@@ -1,0 +1,95 @@
+# Combined Pages deploy for BOTH sites.
+#
+# This file is deliberately not in .github/workflows and carries a .example
+# suffix so GitHub will not run it. Copy it to
+# .github/workflows/deploy-pages.yml ON THE DEPLOY BRANCH, in the same commit
+# that brings apps/electrical-tools onto that branch, and delete
+# deploy-freight-tools.yml at the same time.
+#
+# Why it has to be one workflow: a repository has exactly one GitHub Pages
+# site. Each deploy replaces the whole thing. Two workflows each uploading
+# their own app would mean whichever ran last wiped the other site. So both
+# apps are built in one job and uploaded as a single artifact, with the
+# electrical site nested inside the freight site's output at /electrical/.
+#
+# That nesting is what apps/electrical-tools/src/site.js already expects:
+#   base: '/automation-studio-/electrical'
+
+name: Deploy Pages sites
+
+on:
+  push:
+    branches: [claude/dreamy-curie-q7zorj]
+    paths:
+      - 'apps/freight-tools/**'
+      - 'apps/electrical-tools/**'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # --- freight site, served at the root of the Pages site ---
+      - run: npm ci
+        working-directory: apps/freight-tools
+      - run: npm test
+        working-directory: apps/freight-tools
+      - run: npm run build
+        working-directory: apps/freight-tools
+      - run: node scripts/check-links.mjs
+        working-directory: apps/freight-tools
+
+      # --- electrical site, served at /electrical/ ---
+      - run: npm ci
+        working-directory: apps/electrical-tools
+      - run: npm test
+        working-directory: apps/electrical-tools
+      - run: npm run build
+        working-directory: apps/electrical-tools
+      - run: node scripts/check-links.mjs
+        working-directory: apps/electrical-tools
+
+      # Nest the second site inside the first one's output. Done after both
+      # builds so a failure in either leaves the live site untouched.
+      - name: Combine the two builds
+        run: |
+          set -euo pipefail
+          test -f apps/freight-tools/dist/index.html
+          test -f apps/electrical-tools/dist/index.html
+          mkdir -p apps/freight-tools/dist/electrical
+          cp -R apps/electrical-tools/dist/. apps/freight-tools/dist/electrical/
+          test -f apps/freight-tools/dist/electrical/index.html
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/freight-tools/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

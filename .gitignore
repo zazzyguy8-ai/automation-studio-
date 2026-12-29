@@ -6,3 +6,8 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .data
+
+# Second site's build output and dependencies.
+apps/electrical-tools/node_modules/
+apps/electrical-tools/dist/
+apps/electrical-tools/.astro/

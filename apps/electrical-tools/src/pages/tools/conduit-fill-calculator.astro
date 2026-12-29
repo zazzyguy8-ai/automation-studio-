@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import ConduitFillCalc from '../../components/ConduitFillCalc.astro';
+---
+
+<Base
+  title="Conduit fill calculator"
+  description="Check conduit fill from the raceway's internal diameter and the conductor's outside diameter, against the 53 / 31 / 40 per cent limits. Works for any raceway or cable."
+>
+  <h1>Conduit fill calculator</h1>
+  <p class="lede">
+    Enter the raceway's internal diameter and the conductor's outside diameter and this gives the
+    fill percentage, the limit that applies, and the most conductors of that size that will fit.
+  </p>
+
+  <ConduitFillCalc />
+
+  <h2>The rule</h2>
+  <p>
+    Conduit fill is geometry. Add up the cross-sectional area of everything going in, and compare
+    it with the area of the raceway. How much of the raceway you are allowed to use depends only
+    on how many conductors there are:
+  </p>
+  <ul>
+    <li><strong>One conductor</strong> — 53%</li>
+    <li><strong>Two conductors</strong> — 31%</li>
+    <li><strong>Three or more</strong> — 40%</li>
+  </ul>
+  <p>
+    Those are NEC Chapter 9, Table 1. The two-conductor case catches people out: a pair is held to
+    a <em>stricter</em> proportion than a trio, because two round conductors in a round pipe waste
+    more space than three do. It is a packing problem, not an arbitrary penalty.
+  </p>
+
+  <h2>Why this asks for diameters instead of a dropdown</h2>
+  <p>
+    Most fill calculators ask you to pick "1/2 inch EMT" and "12 AWG THHN" and then look the
+    dimensions up. Those dimension tables — raceway areas in Chapter 9 Table 4, insulated
+    conductor areas in Table 5 — are NFPA's published work, and this site does not reproduce them.
+    Both numbers are printed in any manufacturer's catalogue and the conductor diameter is usually
+    on the reel, so entering them takes a moment and the calculator then works for anything,
+    including cable types and raceways that are not in the common tables at all.
+  </p>
+  <p>
+    As a sanity check on the method: a half-inch EMT has an internal diameter of 0.622 in and
+    12 AWG THHN an outside diameter of 0.130 in. Those are the defaults above, and the answer
+    comes out at nine conductors — which is what the published fill tables say, arrived at from
+    the geometry alone.
+  </p>
+
+  <p class="disclaimer">
+    Estimates for planning. NFPA 70 is the authority, and fill is not the only constraint on a
+    raceway — conductor bundling also triggers the ampacity adjustment factors in 310.15, and
+    there are separate limits on the number of bends between pull points.
+  </p>
+</Base>

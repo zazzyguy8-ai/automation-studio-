@@ -1,0 +1,119 @@
+---
+import { FILL_LIMITS } from '../lib/conduit.ts';
+const limits = FILL_LIMITS;
+---
+
+<div class="tool" data-cf>
+  <div class="tool-head">
+    <span>Conduit fill calculator</span>
+    <span class="hint">Works from the two diameters, so it fits any raceway or cable.</span>
+  </div>
+
+  <div class="tool-body">
+    <div class="field-row">
+      <div class="field">
+        <label for="cf-id">Raceway internal diameter (in)</label>
+        <input id="cf-id" type="number" inputmode="decimal" min="0" step="any" value="0.622" />
+      </div>
+      <div class="field">
+        <label for="cf-od">Conductor outside diameter (in)</label>
+        <input id="cf-od" type="number" inputmode="decimal" min="0" step="any" value="0.130" />
+      </div>
+      <div class="field">
+        <label for="cf-count">How many conductors</label>
+        <input id="cf-count" type="number" inputmode="numeric" min="1" step="1" value="9" />
+      </div>
+    </div>
+
+    <div class="note" data-error hidden><span data-out="error-text"></span></div>
+
+    <div class="result" data-result hidden>
+      <div class="result-top">
+        <div>
+          <span class="result-label">Fill</span>
+          <span class="result-class" data-out="pct">—</span>
+        </div>
+        <div>
+          <span class="result-label">Allowed</span>
+          <span class="result-figure" data-out="limit">—</span>
+        </div>
+        <div>
+          <span class="result-label">Most that fit</span>
+          <span class="result-figure" data-out="max">—</span>
+        </div>
+      </div>
+      <p class="meta" data-out="verdict"></p>
+      <p class="meta mono" data-out="working"></p>
+    </div>
+
+    <p class="disclaimer">
+      Both diameters come off the manufacturer's catalogue or the print on the conductor. This
+      site does not reproduce the raceway and conductor dimension tables in NEC Chapter 9 —
+      those are NFPA's published work. The fill limits themselves
+      ({limits.one}% for one conductor, {limits.two}% for two, {limits.many}% for three or more)
+      are Chapter 9, Table 1. Results are estimates; NFPA 70 is the authority.
+    </p>
+  </div>
+</div>
+
+<script define:vars={{ limits }}>
+  const fmt = (n, p = 2) =>
+    n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: p });
+  const area = (d) => (Math.PI / 4) * d * d;
+  const limitFor = (n) => (n <= 0 ? 0 : n === 1 ? limits.one : n === 2 ? limits.two : limits.many);
+
+  document.querySelectorAll('[data-cf]').forEach((root) => {
+    const $ = (s) => root.querySelector(s);
+    const out = (n) => root.querySelector(`[data-out="${n}"]`);
+    const result = $('[data-result]');
+    const errorBox = $('[data-error]');
+
+    function compute() {
+      const id = parseFloat($('#cf-id').value);
+      const od = parseFloat($('#cf-od').value);
+      const count = parseInt($('#cf-count').value, 10);
+
+      if (![id, od].every(Number.isFinite) || !Number.isFinite(count)) {
+        return fail('Fill in both diameters and the conductor count.');
+      }
+      if (id <= 0 || od <= 0) return fail('Diameters have to be greater than zero.');
+      if (count < 1) return fail('There has to be at least one conductor.');
+      if (od >= id) return fail('A conductor that wide will not enter the raceway at all.');
+
+      const racewayArea = area(id);
+      const conductorArea = area(od) * count;
+      const limit = limitFor(count);
+      const pct = (conductorArea / racewayArea) * 100;
+      const ok = pct <= limit + 1e-9;
+
+      // The allowance itself moves with the count, so the maximum cannot be a
+      // single division: 2 conductors are held to 31% where 3 get 40%.
+      let max = 0;
+      for (let n = 1; n <= 1000; n++) {
+        if (area(od) * n <= racewayArea * (limitFor(n) / 100) + 1e-12) max = n;
+        else if (n > 2) break;
+      }
+
+      errorBox.hidden = true;
+      result.hidden = false;
+      out('pct').textContent = `${fmt(pct, 1)}%`;
+      out('limit').textContent = `${limit}%`;
+      out('max').textContent = String(max);
+      out('verdict').textContent = ok
+        ? `${count} conductor${count === 1 ? '' : 's'} fit. ${max - count} more of the same size would still fit.`
+        : `Over the ${limit}% limit. The most that fit at this size is ${max}.`;
+      out('verdict').className = `meta verdict-${ok ? 'good' : 'over'}`;
+      out('working').textContent =
+        `${count} \u00D7 ${fmt(area(od), 4)} in\u00B2 = ${fmt(conductorArea, 4)} in\u00B2 of ${fmt(racewayArea, 4)} in\u00B2`;
+    }
+
+    function fail(msg) {
+      result.hidden = true;
+      errorBox.hidden = false;
+      out('error-text').textContent = msg;
+    }
+
+    root.querySelectorAll('input').forEach((el) => el.addEventListener('input', compute));
+    compute();
+  });
+</script>

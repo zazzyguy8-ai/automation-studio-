@@ -1,0 +1,153 @@
+---
+import { COMMON_SIZES } from '../lib/awg.ts';
+import { K, RECOMMENDED } from '../lib/voltdrop.ts';
+const sizes = COMMON_SIZES.map((c) => ({ label: c.label, cm: c.circularMils }));
+const k = K;
+const rec = RECOMMENDED;
+---
+
+<div class="tool" data-ws>
+  <div class="tool-head">
+    <span>Wire size for a voltage drop budget</span>
+    <span class="hint">Sizes for voltage drop only — see the note below.</span>
+  </div>
+
+  <div class="tool-body">
+    <div class="field-row">
+      <div class="field">
+        <label for="ws-volts">System voltage</label>
+        <input id="ws-volts" type="number" inputmode="decimal" min="1" step="any" value="240" />
+      </div>
+      <div class="field">
+        <label for="ws-amps">Load current (A)</label>
+        <input id="ws-amps" type="number" inputmode="decimal" min="0" step="any" value="30" />
+      </div>
+      <div class="field">
+        <label for="ws-length">One-way run</label>
+        <input id="ws-length" type="number" inputmode="decimal" min="0" step="any" value="150" />
+      </div>
+      <div class="field">
+        <label for="ws-max">Max drop (%)</label>
+        <input id="ws-max" type="number" inputmode="decimal" min="0.1" step="any" value="3" />
+      </div>
+    </div>
+
+    <div class="field-row" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+      <div class="field">
+        <label id="ws-len-unit-label">Run units</label>
+        <div class="unit-toggle" role="group" aria-labelledby="ws-len-unit-label">
+          <button type="button" data-unit="len" data-value="ft" aria-pressed="true">feet</button>
+          <button type="button" data-unit="len" data-value="m" aria-pressed="false">metres</button>
+        </div>
+      </div>
+      <div class="field">
+        <label id="ws-mat-label">Conductor</label>
+        <div class="unit-toggle" role="group" aria-labelledby="ws-mat-label">
+          <button type="button" data-unit="mat" data-value="copper" aria-pressed="true">copper</button>
+          <button type="button" data-unit="mat" data-value="aluminum" aria-pressed="false">aluminium</button>
+        </div>
+      </div>
+      <div class="field">
+        <label id="ws-phase-label">Phase</label>
+        <div class="unit-toggle" role="group" aria-labelledby="ws-phase-label">
+          <button type="button" data-unit="phase" data-value="single" aria-pressed="true">1-phase</button>
+          <button type="button" data-unit="phase" data-value="three" aria-pressed="false">3-phase</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="note" data-error hidden><span data-out="error-text"></span></div>
+
+    <div class="result" data-result hidden>
+      <div class="result-top">
+        <div>
+          <span class="result-label">Smallest conductor that fits the budget</span>
+          <span class="result-class" data-out="size">—</span>
+        </div>
+        <div>
+          <span class="result-label">Drop at that size</span>
+          <span class="result-figure" data-out="pct">—</span>
+        </div>
+      </div>
+      <p class="meta" data-out="working"></p>
+    </div>
+
+    <p class="disclaimer">
+      This sizes the conductor for <strong>voltage drop only</strong>. Whether it may carry the
+      current at all is a separate question, governed by the ampacity and overcurrent rules in
+      NEC Article 310 and Article 240. A conductor that passes here can still be too small to be
+      legal. Check both.
+    </p>
+  </div>
+</div>
+
+<script define:vars={{ sizes, k, rec }}>
+  const FT_PER_M = 3.280839895013123;
+  const fmt = (n, p = 2) =>
+    n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: p });
+
+  document.querySelectorAll('[data-ws]').forEach((root) => {
+    const $ = (s) => root.querySelector(s);
+    const out = (n) => root.querySelector(`[data-out="${n}"]`);
+    const result = $('[data-result]');
+    const errorBox = $('[data-error]');
+    const state = { len: 'ft', mat: 'copper', phase: 'single' };
+
+    function compute() {
+      const volts = parseFloat($('#ws-volts').value);
+      const amps = parseFloat($('#ws-amps').value);
+      const rawLen = parseFloat($('#ws-length').value);
+      const maxPct = parseFloat($('#ws-max').value);
+
+      if (![volts, amps, rawLen, maxPct].every((v) => Number.isFinite(v))) {
+        return fail('Fill in voltage, current, run length and the drop budget.');
+      }
+      if (volts <= 0 || maxPct <= 0) return fail('Voltage and the drop budget must be above zero.');
+      if (amps < 0 || rawLen < 0) return fail('Current and length cannot be negative.');
+
+      const lengthFt = state.len === 'm' ? rawLen * FT_PER_M : rawLen;
+      const factor = state.phase === 'three' ? Math.sqrt(3) : 2;
+      const kv = k[state.mat];
+
+      let pick = null;
+      for (const s of sizes) {
+        const dv = (factor * kv * amps * lengthFt) / s.cm;
+        const pct = (dv / volts) * 100;
+        if (pct <= maxPct) { pick = { s, dv, pct }; break; }
+      }
+
+      if (!pick) {
+        return fail(
+          `No conductor up to ${sizes[sizes.length - 1].label} keeps the drop under ${fmt(maxPct, 2)}% on that run. ` +
+          'Shorten it, raise the voltage, or run parallel sets.',
+        );
+      }
+
+      errorBox.hidden = true;
+      result.hidden = false;
+      out('size').textContent = pick.s.label;
+      out('pct').textContent = `${fmt(pick.pct, 2)}%`;
+      out('working').textContent =
+        `${fmt(pick.dv, 2)} V lost over ${fmt(lengthFt, 1)} ft of ${state.mat} at ${fmt(amps, 1)} A.`;
+    }
+
+    function fail(msg) {
+      result.hidden = true;
+      errorBox.hidden = false;
+      out('error-text').textContent = msg;
+    }
+
+    root.querySelectorAll('[data-unit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const g = btn.dataset.unit;
+        state[g] = btn.dataset.value;
+        root.querySelectorAll(`[data-unit="${g}"]`).forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === btn)),
+        );
+        compute();
+      });
+    });
+    root.querySelectorAll('input').forEach((el) => el.addEventListener('input', compute));
+    compute();
+  });
+</script>

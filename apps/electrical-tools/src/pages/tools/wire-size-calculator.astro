@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import WireSizeCalc from '../../components/WireSizeCalc.astro';
+import { href } from '../../site.js';
+---
+
+<Base
+  title="Wire size calculator"
+  description="Find the smallest copper or aluminium conductor that keeps voltage drop inside a budget you set, for single- or three-phase runs. Computed from AWG geometry."
+>
+  <h1>Wire size calculator</h1>
+  <p class="lede">
+    Give it the load, the distance and the drop you are willing to accept, and it returns the
+    smallest conductor that stays inside it — the voltage-drop half of sizing a run.
+  </p>
+
+  <WireSizeCalc />
+
+  <h2>What this answers, and what it does not</h2>
+  <p>
+    There are two independent questions behind "what size wire do I need", and they have
+    different answers:
+  </p>
+  <ul>
+    <li>
+      <strong>Can the conductor carry the current without overheating?</strong> That is ampacity,
+      set by NEC Article 310 and adjusted for ambient temperature, how many current-carrying
+      conductors share the raceway, and the termination temperature rating. This calculator does
+      not answer it.
+    </li>
+    <li>
+      <strong>Will enough voltage survive the trip?</strong> That is voltage drop, and it is what
+      this calculator answers.
+    </li>
+  </ul>
+  <p>
+    Short runs are usually decided by ampacity, long runs by voltage drop. The honest way to use
+    this tool is to size for ampacity from the Code first, then check the result here and go up
+    if the drop is unacceptable. Taking the answer below as a final size would be a mistake.
+  </p>
+
+  <h2>Why going up one size helps so much</h2>
+  <p>
+    Drop is inversely proportional to area, and each AWG step changes area by about 26%. Three
+    steps roughly doubles it, which halves the drop. That is why the usual fix for a long run is
+    two sizes up rather than ten, and why running the circuit at a higher voltage helps even more:
+    the same power at twice the voltage is half the current and therefore half the drop, against a
+    nominal that is twice as large — a factor of four in percentage terms.
+  </p>
+  <p>
+    To see the drop for a size you have already chosen, use the
+    <a href={href('/')}>voltage drop calculator</a>.
+  </p>
+
+  <p class="disclaimer">
+    Estimates for planning, covering voltage drop only. NFPA 70 and your local amendments are the
+    authority on conductor sizing.
+  </p>
+</Base>

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, SITE } from '../site.js';
+---
+
+<Base
+  title="About"
+  description="Who runs VoltDrop Tools, what the calculators are for, and what they are not."
+>
+  <h1>About {SITE.name}</h1>
+  <p class="lede">{SITE.tagline}</p>
+
+  <h2>What this is</h2>
+  <p>
+    Three calculators electricians and estimators reach for constantly — voltage drop, conductor
+    size for a drop budget, and conduit fill — built to be checkable. Each one shows its working,
+    runs entirely in your browser, and sends nothing anywhere. There is no signup and no quote
+    wall.
+  </p>
+
+  <h2>Why the arithmetic is shown</h2>
+  <p>
+    A calculator that returns a number with no working is impossible to trust and impossible to
+    check against a drawing. Every result here prints the expression it came from, and the
+    <a href={href('/methodology/')}>methodology page</a> sets out the constants and compares the
+    computed conductor areas against the published series.
+  </p>
+
+  <h2>What it is not</h2>
+  <p>
+    It is not a substitute for the Code, and it does not size conductors for ampacity. Voltage
+    drop and ampacity are separate requirements and a conductor has to satisfy both. Results are
+    estimates for planning; NFPA 70 and your local amendments decide what is actually permitted.
+  </p>
+
+  <h2>Who runs it</h2>
+  <p>
+    {SITE.name} is operated by {SITE.operator.name} ({SITE.operator.country}).
+    Corrections are welcome — if a figure here disagrees with the Code, the Code is right and
+    this should be fixed. Reach us at <span class="mono">{SITE.operator.email}</span>.
+  </p>
+</Base>

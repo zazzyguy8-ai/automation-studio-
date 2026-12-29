@@ -1,0 +1,19 @@
+{
+  "name": "electrical-tools",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --experimental-strip-types --test src/lib/*.test.ts",
+    "check-links": "node scripts/check-links.mjs",
+    "verify": "npm test && npm run build && npm run check-links && npm run browser-check",
+    "browser-check": "node scripts/browser-check.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.1.1"
+  }
+}
