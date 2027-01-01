@@ -176,7 +176,7 @@ function hairFront(style, col) {
   switch (style) {
     case 'long':
     case 'bob':
-      return `<path d="M -128 -10 q 0 -120 128 -120 q 128 0 128 120
+      return `<path d="M -130 -10 q 0 -142 130 -142 q 130 0 130 142
                        q -18 -62 -72 -76 q -26 40 -86 30 q -56 -10 -70 46 z" ${s}/>`;
     case 'bun':
       return `<path d="M -116 -30 q 10 -98 116 -98 q 106 0 116 98 q -40 -52 -116 -52 q -76 0 -116 52 z" ${s}/>`;
@@ -196,8 +196,8 @@ function hat(style, col, col2) {
   switch (style) {
     case 'bucket':
       return `<g data-rig="hat">
-        <path d="M -104 -76 q 4 -92 104 -92 q 100 0 104 92 z" fill="${col}" ${s}/>
-        <path d="M -150 -76 q 150 38 300 0 q -16 46 -150 46 q -134 0 -150 -46 z"
+        <path d="M -106 -74 q 6 -64 106 -64 q 100 0 106 64 z" fill="${col}" ${s}/>
+        <path d="M -142 -74 q 142 36 284 0 q -18 52 -142 52 q -124 0 -142 -52 z"
               fill="${col2}" ${s}/>
       </g>`;
     case 'cap':
@@ -220,14 +220,18 @@ function glasses(style) {
   const s = `fill="none" stroke="${OUT}" stroke-width="${SW * 0.85}"`;
   if (style === 'round') {
     return `<g data-rig="glasses">
-      <circle cx="-62" cy="14" r="46" fill="#cfe4f2" opacity=".32"/>
-      <circle cx="62" cy="14" r="46" fill="#cfe4f2" opacity=".32"/>
+      <circle cx="-62" cy="14" r="46" fill="#dff0ff" opacity=".13"/>
+      <circle cx="62" cy="14" r="46" fill="#dff0ff" opacity=".13"/>
+      <path d="M -88 -8 l 26 -14 l 12 8 l -26 14 z" fill="#fff" opacity=".42"/>
+      <path d="M 36 -8 l 26 -14 l 12 8 l -26 14 z" fill="#fff" opacity=".42"/>
       <circle cx="-62" cy="14" r="46" ${s}/><circle cx="62" cy="14" r="46" ${s}/>
       <path d="M -16 12 h 32" ${s}/></g>`;
   }
   return `<g data-rig="glasses">
-    <rect x="-112" y="-16" width="96" height="60" rx="16" fill="#cfe4f2" opacity=".32"/>
-    <rect x="16" y="-16" width="96" height="60" rx="16" fill="#cfe4f2" opacity=".32"/>
+    <rect x="-112" y="-16" width="96" height="60" rx="16" fill="#dff0ff" opacity=".13"/>
+    <rect x="16" y="-16" width="96" height="60" rx="16" fill="#dff0ff" opacity=".13"/>
+    <path d="M -106 34 l 34 -44 l 16 0 l -34 44 z" fill="#fff" opacity=".40"/>
+    <path d="M 22 34 l 34 -44 l 16 0 l -34 44 z" fill="#fff" opacity=".40"/>
     <rect x="-112" y="-16" width="96" height="60" rx="16" ${s}/>
     <rect x="16" y="-16" width="96" height="60" rx="16" ${s}/>
     <path d="M -16 12 h 32" ${s}/></g>`;
@@ -340,6 +344,8 @@ export function avatar(opts = {}) {
         ${glassesStyle !== 'none' ? glasses(glassesStyle) : ''}
         <path d="M 0 42 q 10 16 -4 22" fill="none" stroke="${OUT}"
               stroke-width="${SW * 0.6}" stroke-linecap="round" opacity=".65"/>
+        <ellipse cx="-86" cy="70" rx="26" ry="17" fill="#ff7e9d" opacity=".28"/>
+        <ellipse cx="86"  cy="70" rx="26" ry="17" fill="#ff7e9d" opacity=".28"/>
         ${mouth(0, 92, f.mouth)}
         ${hatStyle !== 'none' ? hat(hatStyle, hatColor, hatColor2) : ''}
       </g>
