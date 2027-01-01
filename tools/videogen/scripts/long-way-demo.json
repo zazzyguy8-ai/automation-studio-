@@ -1,0 +1,455 @@
+{
+  "title": "Long Way (demo)",
+  "fps": 30,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "bpm": 92,
+  "duration": 20.2,
+  "handle": "yourhandle",
+  "music": {
+    "seed": 11
+  },
+  "cast": {
+    "she": {
+      "skin": "sand",
+      "hair": "long",
+      "hairColor": "#3a2318",
+      "jacket": "#6b4fa8",
+      "jacketShade": "#5a3f92",
+      "top": "#ef6ca8",
+      "trousers": "#5b4aa0",
+      "shoes": "#f3f1f6",
+      "earrings": true
+    },
+    "him": {
+      "skin": "umber",
+      "hair": "fade",
+      "hairColor": "#1d1622",
+      "hat": "bucket",
+      "hatColor": "#6b4fa8",
+      "hatColor2": "#5a3f92",
+      "glasses": "square",
+      "jacket": "#262a35",
+      "jacketShade": "#1d212b",
+      "top": "#6b4fa8",
+      "trousers": "#57604a",
+      "shoes": "#f3f1f6"
+    }
+  },
+  "shots": [
+    {
+      "at": 0.0,
+      "end": 3.6,
+      "scene": "streetSnow",
+      "fx": "snow",
+      "camera": {
+        "from": {
+          "z": 0.92,
+          "y": 0
+        },
+        "to": {
+          "z": 1.049,
+          "y": -40
+        }
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -402,
+          "pose": "pocket",
+          "face": "neutral",
+          "size": 1320,
+          "foot": 217
+        },
+        {
+          "who": "him",
+          "x": 402,
+          "pose": "pocket",
+          "face": "neutral",
+          "size": 1370,
+          "foot": 217
+        }
+      ]
+    },
+    {
+      "at": 3.6,
+      "end": 6.7,
+      "scene": "streetSnow",
+      "fx": "snow",
+      "camera": {
+        "from": {
+          "z": 1.178,
+          "y": -90
+        },
+        "to": {
+          "z": 1.288,
+          "y": -120
+        }
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -201,
+          "pose": "clasp",
+          "face": "smile",
+          "size": 1370,
+          "foot": 217
+        },
+        {
+          "who": "him",
+          "x": 227,
+          "pose": "armAround",
+          "face": "beam",
+          "size": 1420,
+          "foot": 217
+        }
+      ]
+    },
+    {
+      "at": 6.7,
+      "end": 9.8,
+      "scene": "streetDusk",
+      "fx": "petals",
+      "camera": {
+        "from": {
+          "z": 1.03,
+          "y": -30
+        },
+        "to": {
+          "z": 1.233,
+          "y": -90
+        }
+      },
+      "ring": {
+        "x": 540,
+        "y": 1180,
+        "size": 600,
+        "at": 0.5,
+        "dur": 0.6
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -187,
+          "pose": "heldClose",
+          "face": "beam",
+          "size": 1395,
+          "foot": 203
+        },
+        {
+          "who": "him",
+          "x": 213,
+          "pose": "armAround",
+          "face": "smile",
+          "size": 1445,
+          "foot": 203
+        }
+      ]
+    },
+    {
+      "at": 9.8,
+      "end": 12.9,
+      "scene": "corridor",
+      "fx": null,
+      "camera": {
+        "from": {
+          "z": 0.975,
+          "y": 0
+        },
+        "to": {
+          "z": 1.141,
+          "y": -50
+        }
+      },
+      "cast": [
+        {
+          "who": "him",
+          "x": 307,
+          "pose": "point",
+          "face": "wink",
+          "size": 1433,
+          "foot": 188
+        }
+      ]
+    },
+    {
+      "at": 12.9,
+      "end": 16.0,
+      "scene": "room",
+      "fx": "sparks",
+      "camera": {
+        "from": {
+          "z": 1.233,
+          "y": -80
+        },
+        "to": {
+          "z": 1.067,
+          "y": -30
+        }
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -187,
+          "pose": "clasp",
+          "face": "laugh",
+          "size": 1420,
+          "foot": 246
+        },
+        {
+          "who": "him",
+          "x": 227,
+          "pose": "armAround",
+          "face": "beam",
+          "size": 1470,
+          "foot": 246
+        }
+      ]
+    },
+    {
+      "at": 16.0,
+      "end": 20.2,
+      "scene": "rooftop",
+      "fx": "petals",
+      "camera": {
+        "from": {
+          "z": 1.306,
+          "y": -130
+        },
+        "to": {
+          "z": 0.92,
+          "y": 0
+        }
+      },
+      "ring": {
+        "x": 540,
+        "y": 1200,
+        "size": 760,
+        "at": 1.4,
+        "dur": 0.8
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -254,
+          "pose": "handsUp",
+          "face": "laugh",
+          "size": 1345,
+          "foot": 290
+        },
+        {
+          "who": "him",
+          "x": 280,
+          "pose": "handsUp",
+          "face": "beam",
+          "size": 1395,
+          "foot": 290
+        }
+      ]
+    }
+  ],
+  "lyrics": [
+    {
+      "at": 0.6,
+      "end": 3.5999999999999996,
+      "line": "EVERY STREET IN THIS TOWN IS",
+      "words": [
+        [
+          0.6,
+          "EVERY"
+        ],
+        [
+          0.879,
+          "STREET"
+        ],
+        [
+          1.158,
+          "IN"
+        ],
+        [
+          1.437,
+          "THIS"
+        ],
+        [
+          1.716,
+          "TOWN"
+        ],
+        [
+          1.995,
+          "IS"
+        ]
+      ],
+      "hero": {
+        "text": "COLD",
+        "at": 2.374,
+        "color": "ice"
+      }
+    },
+    {
+      "at": 3.7,
+      "end": 6.7,
+      "line": "TILL YOU SHOW UP AND IT'S",
+      "words": [
+        [
+          3.7,
+          "TILL"
+        ],
+        [
+          3.979,
+          "YOU"
+        ],
+        [
+          4.258,
+          "SHOW"
+        ],
+        [
+          4.537,
+          "UP"
+        ],
+        [
+          4.816,
+          "AND"
+        ],
+        [
+          5.095,
+          "IT'S"
+        ]
+      ],
+      "hero": {
+        "text": "GOLD",
+        "at": 5.474,
+        "color": "gold"
+      }
+    },
+    {
+      "at": 6.8,
+      "end": 9.8,
+      "line": "ONE LOOK, ONE SECOND, I'M",
+      "words": [
+        [
+          6.8,
+          "ONE"
+        ],
+        [
+          7.135,
+          "LOOK,"
+        ],
+        [
+          7.47,
+          "ONE"
+        ],
+        [
+          7.804,
+          "SECOND,"
+        ],
+        [
+          8.139,
+          "I'M"
+        ]
+      ],
+      "hero": {
+        "text": "GONE",
+        "at": 8.574,
+        "color": "violet"
+      }
+    },
+    {
+      "at": 9.9,
+      "end": 12.9,
+      "line": "DON'T SAY IT BACK, JUST",
+      "words": [
+        [
+          9.9,
+          "DON'T"
+        ],
+        [
+          10.235,
+          "SAY"
+        ],
+        [
+          10.57,
+          "IT"
+        ],
+        [
+          10.904,
+          "BACK,"
+        ],
+        [
+          11.239,
+          "JUST"
+        ]
+      ],
+      "hero": {
+        "text": "STAY",
+        "at": 11.674,
+        "color": "mint"
+      }
+    },
+    {
+      "at": 13.0,
+      "end": 16.0,
+      "line": "I'LL TAKE THE LONG WAY",
+      "words": [
+        [
+          13.0,
+          "I'LL"
+        ],
+        [
+          13.335,
+          "TAKE"
+        ],
+        [
+          13.67,
+          "THE"
+        ],
+        [
+          14.004,
+          "LONG"
+        ],
+        [
+          14.339,
+          "WAY"
+        ]
+      ],
+      "hero": {
+        "text": "HOME",
+        "at": 14.774,
+        "color": "pink"
+      }
+    },
+    {
+      "at": 16.1,
+      "end": 19.7,
+      "line": "IF THE LONG WAY'S WITH",
+      "words": [
+        [
+          16.1,
+          "IF"
+        ],
+        [
+          16.509,
+          "THE"
+        ],
+        [
+          16.918,
+          "LONG"
+        ],
+        [
+          17.328,
+          "WAY'S"
+        ],
+        [
+          17.737,
+          "WITH"
+        ]
+      ],
+      "hero": {
+        "text": "YOU",
+        "at": 18.246,
+        "color": "magenta"
+      }
+    }
+  ]
+}
