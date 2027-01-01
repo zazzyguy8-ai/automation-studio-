@@ -150,20 +150,50 @@ if (spec.thumbnail) {
 
 await browser.close();
 
-// ---- 4. Mux.
+// ---- 3c. Music bed, if the script asks for one.
 //
-// No loudness pass here, and that is a measured decision rather than an
-// omission. This film runs 4 dB quieter on average than the social reference
-// (-16.5 dB mean against -12.4 dB) while both peak at 0, which looks like a
-// mastering gap. It is not: silence detection finds no gaps in either track,
-// and running loudnorm=I=-14:TP=-1:LRA=7 over ours moved the mean by 0.3 dB.
-// The reference is denser because it has a music bed under the voice. A
-// compressor cannot manufacture one, so the honest fix is a music bed, which
-// this pipeline still does not have.
+// This exists because of a measurement, not a hunch: a vertical film here ran
+// 4 dB quieter on average than the social reference while both peaked at full
+// scale. That was never a compression problem - loudnorm moved it by 0.3 dB -
+// it was that the reference has music under the voice.
+//
+// lib/music.py synthesises the bed from nothing and keeps 97% of its energy
+// below 300 Hz, so it sits under the narration rather than across it.
+// Sidechain ducking then pulls it further down whenever the voice is present.
+let bedPath = null;
+if (spec.music) {
+  bedPath = join(work, 'bed.wav');
+  const seed = spec.music.seed ?? 7;
+  await run('python3', ['-I', join(root, 'lib', 'music.py'),
+    bedPath, total.toFixed(3), String(seed)]);
+  console.log(`  music bed: ${total.toFixed(1)}s, seed ${seed}`);
+}
+
+// ---- 4. Mux.
 const mp4 = join(outDir, `${slug}.mp4`);
+// 0.60 was picked by measuring four mixes, not by taste: it lifts the mean
+// from -16.6 to -15.2 dB while the speech band moves 0.1 dB, i.e. the bed
+// fills the inter-word gaps without climbing onto the voice. A louder 0.75
+// reaches -14.3 dB and is there if a listener wants it - nobody in this
+// pipeline can hear the result, so the conservative setting is the default.
+const bedGain = spec.music?.gain ?? 0.60;
+const muxArgs = bedPath
+  ? [
+      '-i', bedPath,
+      '-filter_complex',
+      // [1]=narration, [2]=bed. sidechaincompress ducks its FIRST input by
+      // its second, so the bed is ducked by the voice and never the reverse.
+      `[2:a]volume=${bedGain}[bed];` +
+      `[bed][1:a]sidechaincompress=threshold=0.08:ratio=3:attack=20:release=120[duck];` +
+      `[duck][1:a]amix=inputs=2:duration=first:normalize=0,` +
+      `acompressor=threshold=0.6:ratio=3:attack=5:release=180[mix]`,
+      '-map', '0:v', '-map', '[mix]',
+    ]
+  : ['-map', '0:v', '-map', '1:a'];
 await run('ffmpeg', ['-y', '-v', 'error',
   '-framerate', String(fps), '-i', join(frameDir, 'f%06d.jpg'),
   '-i', master,
+  ...muxArgs,
   '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p',
   '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', mp4]);
 

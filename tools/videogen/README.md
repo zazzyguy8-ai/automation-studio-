@@ -119,13 +119,34 @@ batching is not an optimisation to skip.
 A 90-second 1080p film takes about two minutes end to end, almost all of it
 frame capture (~30 fps).
 
+## Music bed
+
+`lib/music.py` synthesises one from nothing — no sample library, no model, no
+licence. Switch it on per script:
+
+```jsonc
+"music": { "seed": 7, "gain": 0.60 }
+```
+
+It is a dark ambient bed in A minor: a detuned sub drone, a filtered triad
+pad, a 52 BPM pulse near a resting heart rate, a little air above 5 kHz, and a
+filter-opening riser over the last eight seconds. Seeded, so a film always
+gets the same bed.
+
+The design constraint is that it must not fight the narration. Speech lives at
+roughly 300–3400 Hz; this bed keeps **97.4% of its energy below 300 Hz** and
+only 2.3% in the speech band. On top of that, ffmpeg's `sidechaincompress`
+ducks it whenever the voice is present.
+
+Why it is there at all: the film measured 4 dB quieter on average than the
+social reference it copies, while both peaked at full scale. That looked like
+a mastering slip and was not — neither track has silent gaps and `loudnorm`
+moved ours by 0.3 dB. The gap was the missing music. With the bed in, the mean
+goes from −16.6 to −15.2 dB **while the speech band moves 0.1 dB**, which is
+the number that says the bed is filling the gaps between words rather than
+climbing onto the voice. `gain: 0.75` reaches −14.3 dB if a listener wants it;
+0.60 is the default because nobody in this pipeline can hear the result.
+
 ## What this does not do
 
-No music bed, no stock footage, and no upload.
-
-The music bed is the one that costs something measurable. A vertical film out
-of this pipeline runs about 4 dB quieter on average than the social reference
-it was modelled on, while both peak at full scale. That is not a mastering
-slip: neither track has silent gaps, and `loudnorm` over ours moves the mean by
-0.3 dB. The reference is denser because there is music under the voice, and no
-compressor can invent one.
+No stock footage and no upload.

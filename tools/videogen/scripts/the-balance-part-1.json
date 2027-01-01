@@ -230,5 +230,9 @@
         "cta": "FOLLOW FOR PART 2"
       }
     }
-  ]
+  ],
+  "music": {
+    "seed": 7,
+    "gain": 0.6
+  }
 }
