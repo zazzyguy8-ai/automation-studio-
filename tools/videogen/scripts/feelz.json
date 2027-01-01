@@ -1,0 +1,784 @@
+{
+  "title": "Feelz - Lil Peep (lyric)",
+  "fps": 30,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "bpm": 73.8,
+  "duration": 24.3,
+  "handle": "yourhandle",
+  "audio": "/tmp/claude-0/s/443522333621/scratchpad/song/audio44.wav",
+  "cast": {
+    "she": {
+      "skin": "sand",
+      "hair": "long",
+      "hairColor": "#3a2318",
+      "jacket": "#6b4fa8",
+      "jacketShade": "#5a3f92",
+      "top": "#ef6ca8",
+      "trousers": "#5b4aa0",
+      "shoes": "#f3f1f6",
+      "earrings": true
+    },
+    "him": {
+      "skin": "umber",
+      "hair": "fade",
+      "hairColor": "#1d1622",
+      "hat": "bucket",
+      "hatColor": "#6b4fa8",
+      "hatColor2": "#5a3f92",
+      "glasses": "square",
+      "jacket": "#262a35",
+      "jacketShade": "#1d212b",
+      "top": "#6b4fa8",
+      "trousers": "#57604a",
+      "shoes": "#f3f1f6"
+    }
+  },
+  "shots": [
+    {
+      "at": 0.0,
+      "end": 3.68,
+      "scene": "rooftop",
+      "fx": "sparks",
+      "camera": {
+        "from": {
+          "z": 1.0,
+          "y": 0
+        },
+        "to": {
+          "z": 1.081,
+          "y": -60
+        }
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -400,
+          "pose": "reachOut",
+          "face": "beam",
+          "size": 1136,
+          "foot": 205
+        },
+        {
+          "who": "him",
+          "x": 400,
+          "pose": "reachOut",
+          "face": "smile",
+          "size": 1168,
+          "foot": 205
+        }
+      ]
+    },
+    {
+      "at": 3.68,
+      "end": 6.16,
+      "scene": "streetSnow",
+      "fx": "snow",
+      "camera": {
+        "from": {
+          "z": 1.135,
+          "y": -90
+        },
+        "to": {
+          "z": 1.207,
+          "y": -130
+        }
+      },
+      "ring": {
+        "x": 540,
+        "y": 1020,
+        "size": 520,
+        "at": 1.9,
+        "dur": 0.5
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -340,
+          "pose": "clasp",
+          "face": "sad",
+          "size": 1136,
+          "foot": 205
+        },
+        {
+          "who": "him",
+          "x": 360,
+          "pose": "pocket",
+          "face": "neutral",
+          "size": 1168,
+          "foot": 205
+        }
+      ]
+    },
+    {
+      "at": 6.16,
+      "end": 8.0,
+      "scene": "room",
+      "fx": "sparks",
+      "camera": {
+        "from": {
+          "z": 1.18,
+          "y": -120
+        },
+        "to": {
+          "z": 1.099,
+          "y": -60
+        }
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -330,
+          "pose": "clasp",
+          "face": "beam",
+          "size": 1120,
+          "foot": 237
+        },
+        {
+          "who": "him",
+          "x": 350,
+          "pose": "armAround",
+          "face": "smile",
+          "size": 1152,
+          "foot": 237
+        }
+      ]
+    },
+    {
+      "at": 8.0,
+      "end": 10.18,
+      "scene": "streetDusk",
+      "fx": "petals",
+      "camera": {
+        "from": {
+          "z": 1.054,
+          "y": -30
+        },
+        "to": {
+          "z": 1.153,
+          "y": -100
+        }
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -330,
+          "pose": "heldClose",
+          "face": "smile",
+          "size": 1136,
+          "foot": 205
+        },
+        {
+          "who": "him",
+          "x": 350,
+          "pose": "armAround",
+          "face": "wink",
+          "size": 1168,
+          "foot": 205
+        }
+      ]
+    },
+    {
+      "at": 10.18,
+      "end": 12.18,
+      "scene": "corridor",
+      "fx": null,
+      "camera": {
+        "from": {
+          "z": 1.036,
+          "y": 0
+        },
+        "to": {
+          "z": 1.135,
+          "y": -70
+        }
+      },
+      "cast": [
+        {
+          "who": "him",
+          "x": 300,
+          "pose": "point",
+          "face": "wink",
+          "size": 1160,
+          "foot": 196
+        }
+      ]
+    },
+    {
+      "at": 12.18,
+      "end": 14.48,
+      "scene": "room",
+      "fx": "sparks",
+      "camera": {
+        "from": {
+          "z": 1.153,
+          "y": -100
+        },
+        "to": {
+          "z": 1.063,
+          "y": -30
+        }
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -330,
+          "pose": "clasp",
+          "face": "laugh",
+          "size": 1120,
+          "foot": 237
+        },
+        {
+          "who": "him",
+          "x": 350,
+          "pose": "armAround",
+          "face": "beam",
+          "size": 1152,
+          "foot": 237
+        }
+      ]
+    },
+    {
+      "at": 14.48,
+      "end": 16.56,
+      "scene": "streetDusk",
+      "fx": "petals",
+      "camera": {
+        "from": {
+          "z": 1.081,
+          "y": -50
+        },
+        "to": {
+          "z": 1.198,
+          "y": -130
+        }
+      },
+      "ring": {
+        "x": 540,
+        "y": 1060,
+        "size": 620,
+        "at": 1.2,
+        "dur": 0.6
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -300,
+          "pose": "hug",
+          "face": "soft",
+          "size": 1136,
+          "foot": 205
+        },
+        {
+          "who": "him",
+          "x": 320,
+          "pose": "hug",
+          "face": "soft",
+          "size": 1168,
+          "foot": 205
+        }
+      ]
+    },
+    {
+      "at": 16.56,
+      "end": 19.36,
+      "scene": "room",
+      "fx": null,
+      "camera": {
+        "from": {
+          "z": 1.117,
+          "y": -70
+        },
+        "to": {
+          "z": 1.18,
+          "y": -110
+        }
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -340,
+          "pose": "shrug",
+          "face": "sad",
+          "size": 1120,
+          "foot": 237
+        },
+        {
+          "who": "him",
+          "x": 360,
+          "pose": "reachOut",
+          "face": "shock",
+          "size": 1152,
+          "foot": 237
+        }
+      ]
+    },
+    {
+      "at": 19.36,
+      "end": 21.18,
+      "scene": "streetDusk",
+      "fx": "petals",
+      "camera": {
+        "from": {
+          "z": 1.171,
+          "y": -110
+        },
+        "to": {
+          "z": 1.072,
+          "y": -40
+        }
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -330,
+          "pose": "handsUp",
+          "face": "laugh",
+          "size": 1136,
+          "foot": 205
+        },
+        {
+          "who": "him",
+          "x": 350,
+          "pose": "shrug",
+          "face": "smile",
+          "size": 1168,
+          "foot": 205
+        }
+      ]
+    },
+    {
+      "at": 21.18,
+      "end": 24.3,
+      "scene": "rooftop",
+      "fx": "petals",
+      "camera": {
+        "from": {
+          "z": 1.198,
+          "y": -130
+        },
+        "to": {
+          "z": 0.991,
+          "y": 10
+        }
+      },
+      "ring": {
+        "x": 540,
+        "y": 1120,
+        "size": 820,
+        "at": 1.5,
+        "dur": 0.9
+      },
+      "cast": [
+        {
+          "who": "she",
+          "x": -330,
+          "pose": "heldClose",
+          "face": "beam",
+          "size": 1104,
+          "foot": 245
+        },
+        {
+          "who": "him",
+          "x": 350,
+          "pose": "armAround",
+          "face": "beam",
+          "size": 1136,
+          "foot": 245
+        }
+      ]
+    }
+  ],
+  "lyrics": [
+    {
+      "at": 1.18,
+      "end": 3.68,
+      "line": "I LOVE YOU TO THE SUN AND",
+      "words": [
+        [
+          1.18,
+          "I"
+        ],
+        [
+          1.7,
+          "LOVE"
+        ],
+        [
+          2.22,
+          "YOU"
+        ],
+        [
+          2.36,
+          "TO"
+        ],
+        [
+          2.58,
+          "THE"
+        ],
+        [
+          2.74,
+          "SUN"
+        ],
+        [
+          3.1,
+          "AND"
+        ]
+      ],
+      "hero": {
+        "text": "BACK",
+        "at": 3.42,
+        "color": "gold"
+      }
+    },
+    {
+      "at": 3.68,
+      "end": 6.16,
+      "line": "IT'S NOT THE WINTER BUT YOU'VE FROZEN MY",
+      "words": [
+        [
+          3.68,
+          "IT'S"
+        ],
+        [
+          4.06,
+          "NOT"
+        ],
+        [
+          4.2,
+          "THE"
+        ],
+        [
+          4.42,
+          "WINTER"
+        ],
+        [
+          4.7,
+          "BUT"
+        ],
+        [
+          5.02,
+          "YOU'VE"
+        ],
+        [
+          5.28,
+          "FROZEN"
+        ],
+        [
+          5.48,
+          "MY"
+        ]
+      ],
+      "hero": {
+        "text": "HEART",
+        "at": 5.88,
+        "color": "ice"
+      }
+    },
+    {
+      "at": 6.16,
+      "end": 8.0,
+      "line": "AND GOT ME WARMING UP MY",
+      "words": [
+        [
+          6.16,
+          "AND"
+        ],
+        [
+          6.46,
+          "GOT"
+        ],
+        [
+          6.7,
+          "ME"
+        ],
+        [
+          6.88,
+          "WARMING"
+        ],
+        [
+          7.18,
+          "UP"
+        ],
+        [
+          7.52,
+          "MY"
+        ]
+      ],
+      "hero": {
+        "text": "LIVER",
+        "at": 7.7,
+        "color": "red"
+      }
+    },
+    {
+      "at": 8.0,
+      "end": 10.18,
+      "line": "I WOULD NEVER PUT A KNIFE IN YOUR",
+      "words": [
+        [
+          8.0,
+          "I"
+        ],
+        [
+          8.36,
+          "WOULD"
+        ],
+        [
+          8.5,
+          "NEVER"
+        ],
+        [
+          8.8,
+          "PUT"
+        ],
+        [
+          9.12,
+          "A"
+        ],
+        [
+          9.34,
+          "KNIFE"
+        ],
+        [
+          9.5,
+          "IN"
+        ],
+        [
+          9.74,
+          "YOUR"
+        ]
+      ],
+      "hero": {
+        "text": "BACK",
+        "at": 9.9,
+        "color": "red"
+      }
+    },
+    {
+      "at": 10.18,
+      "end": 12.18,
+      "line": "THE LOVE I GIVE HER IS KINDA",
+      "words": [
+        [
+          10.18,
+          "THE"
+        ],
+        [
+          10.5,
+          "LOVE"
+        ],
+        [
+          10.72,
+          "I"
+        ],
+        [
+          10.92,
+          "GIVE"
+        ],
+        [
+          11.18,
+          "HER"
+        ],
+        [
+          11.36,
+          "IS"
+        ],
+        [
+          11.54,
+          "KINDA"
+        ]
+      ],
+      "hero": {
+        "text": "CREEPY",
+        "at": 11.8,
+        "color": "violet"
+      }
+    },
+    {
+      "at": 12.18,
+      "end": 14.48,
+      "line": "BUT F**K IT, SHE ORDERS AND I",
+      "words": [
+        [
+          12.18,
+          "BUT"
+        ],
+        [
+          12.52,
+          "F**K"
+        ],
+        [
+          12.78,
+          "IT,"
+        ],
+        [
+          12.98,
+          "SHE"
+        ],
+        [
+          13.16,
+          "ORDERS"
+        ],
+        [
+          13.52,
+          "AND"
+        ],
+        [
+          13.86,
+          "I"
+        ]
+      ],
+      "hero": {
+        "text": "DELIVER",
+        "at": 14.02,
+        "color": "magenta"
+      }
+    },
+    {
+      "at": 14.48,
+      "end": 16.56,
+      "line": "I COULD NEVER LEAVE YOU",
+      "words": [
+        [
+          14.48,
+          "I"
+        ],
+        [
+          15.18,
+          "COULD"
+        ],
+        [
+          15.38,
+          "NEVER"
+        ],
+        [
+          15.72,
+          "LEAVE"
+        ],
+        [
+          16.02,
+          "YOU"
+        ]
+      ],
+      "hero": {
+        "text": "ALONE",
+        "at": 16.28,
+        "color": "pink"
+      }
+    },
+    {
+      "at": 16.56,
+      "end": 19.36,
+      "line": "MY LITTLE MAMA IS MAD AT ME AT THE",
+      "words": [
+        [
+          16.56,
+          "MY"
+        ],
+        [
+          17.02,
+          "LITTLE"
+        ],
+        [
+          17.34,
+          "MAMA"
+        ],
+        [
+          17.74,
+          "IS"
+        ],
+        [
+          18.06,
+          "MAD"
+        ],
+        [
+          18.32,
+          "AT"
+        ],
+        [
+          18.48,
+          "ME"
+        ],
+        [
+          18.68,
+          "AT"
+        ],
+        [
+          18.94,
+          "THE"
+        ]
+      ],
+      "hero": {
+        "text": "MOMENT",
+        "at": 19.06,
+        "color": "violet"
+      }
+    },
+    {
+      "at": 19.36,
+      "end": 21.18,
+      "line": "THOUGH SHE'S SUCH A PRIMA",
+      "words": [
+        [
+          19.36,
+          "THOUGH"
+        ],
+        [
+          19.68,
+          "SHE'S"
+        ],
+        [
+          19.94,
+          "SUCH"
+        ],
+        [
+          20.12,
+          "A"
+        ],
+        [
+          20.32,
+          "PRIMA"
+        ]
+      ],
+      "hero": {
+        "text": "DONNA",
+        "at": 20.48,
+        "color": "gold"
+      }
+    },
+    {
+      "at": 21.18,
+      "end": 24.3,
+      "line": "WHEREVER YOU ARE IS MY",
+      "words": [
+        [
+          21.18,
+          "WHEREVER"
+        ],
+        [
+          21.76,
+          "YOU"
+        ],
+        [
+          22.28,
+          "ARE"
+        ],
+        [
+          22.58,
+          "IS"
+        ],
+        [
+          22.74,
+          "MY"
+        ]
+      ],
+      "hero": {
+        "text": "HOME",
+        "at": 22.94,
+        "color": "mint"
+      }
+    }
+  ]
+}

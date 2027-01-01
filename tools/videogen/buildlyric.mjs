@@ -83,9 +83,18 @@ for (let i = 0; i < frames; i++) {
 console.log(`\r  ${frames} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s      `);
 await browser.close();
 
-// ---- 2. Scratch audio, only if asked for.
+// ---- 2. Audio.
+//
+// spec.audio points at a real track and is for CHECKING SYNC ONLY - the file
+// it produces is a preview, not an upload. The upload gets its sound added in
+// the TikTok or Reels editor, which is both the licensed route and the one
+// that picks up a trending sound's distribution. No track is committed here.
 let bed = null;
-if (spec.music) {
+if (spec.audio) {
+  bed = resolve(dirname(specPath), spec.audio);
+  if (!existsSync(bed)) throw new Error(`audio not found: ${bed}`);
+  console.log(`  audio: ${basename(bed)} (preview only - add the sound in-app for the real post)`);
+} else if (spec.music) {
   bed = join(work, 'bed.wav');
   await run('python3', ['-I', join(root, 'lib', 'music.py'),
     bed, total.toFixed(3), String(spec.music.seed ?? 7)]);

@@ -150,3 +150,39 @@ climbing onto the voice. `gain: 0.75` reaches −14.3 dB if a listener wants it;
 ## What this does not do
 
 No stock footage and no upload.
+
+## Lyric videos
+
+A different pipeline, `buildlyric.mjs`, for the format that actually travels
+on TikTok: two consistent cartoon characters acting out a song, with the words
+landing on the beat.
+
+```bash
+node buildlyric.mjs scripts/feelz.json
+```
+
+Pieces: `lib/avatar.mjs` (a rigged flat-vector character), `lib/scenery.mjs`
+(backgrounds, drawn wider than the frame so the camera can move inside one)
+and `lib/lyricfilm.mjs` (shot list, camera, captions, transitions, particles).
+
+**Getting the timings.** Do not type them by hand and do not guess them from
+the lyrics. Transcribe the track with word timestamps and use those:
+
+```bash
+pip install faster-whisper
+export HF_HUB_DISABLE_XET=1   # the xet CDN host is not on the allowlist
+```
+
+Then pass the audio to `WhisperModel.transcribe` as a numpy float array, not a
+path — the container's `av` build rejects a keyword faster-whisper sends it.
+Cross-check anything that does not scan against a larger model before it goes
+on screen: `small` heard "it's not the winner", `medium` heard "winter".
+
+Tempo and the beat grid come from an onset envelope and its autocorrelation;
+half and double tempo are genuinely ambiguous, so both get reported and a
+human picks. For animation the half-time feel is usually the one to bounce to.
+
+**Audio is not baked in.** `"audio"` in a script points at a local file and
+produces a PREVIEW, for checking sync. The real post gets its sound added in
+the TikTok or Reels editor: that is the licensed route and the one that picks
+up a trending sound's distribution. No track is committed to this repository.

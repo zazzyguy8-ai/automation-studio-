@@ -65,12 +65,12 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:#000;
 /* Captions sit ABOVE the camera, so a push-in never drags the words with it. */
 #caps{position:absolute;left:0;right:0;top:6.5%;padding:0 56px;text-align:center;
   pointer-events:none;z-index:40}
-#line{font:900 58px/1.12 'Inter Display','Inter',sans-serif;letter-spacing:-.018em;
+#line{font:900 50px/1.10 'Inter Display','Inter',sans-serif;letter-spacing:-.018em;
   color:#fff;text-transform:uppercase;
   text-shadow:0 0 4px #000,0 0 4px #000,4px 4px 0 #15101c,-4px 4px 0 #15101c,
               4px -4px 0 #15101c,-4px -4px 0 #15101c,0 8px 26px rgba(0,0,0,.55)}
 #line .ghost{opacity:.34}
-#hero{margin-top:2px;font:900 126px/1.02 'Inter Display','Inter',sans-serif;
+#hero{margin-top:4px;font:900 112px/1.02 'Inter Display','Inter',sans-serif;
   letter-spacing:-.045em;text-transform:uppercase;display:none}
 #hero.on{display:block}
 #hero b{font-weight:900;-webkit-text-stroke:11px #15101c;paint-order:stroke fill}
@@ -131,7 +131,7 @@ export function buildLyricFilm(spec) {
       return `<div class="ch" data-ch="${c.who}"
         style="--foot:${c.foot ?? 120}px;--size:${c.size ?? 1180}px;--dx:${c.x ?? 0}px;--flip:${c.flip ? -1 : 1}">${svg}</div>`;
     }).join('');
-    return `<div class="shot" data-i="${i}">${scene(sh.scene)}<div class="cast">${people}</div></div>`;
+    return `<div class="shot" data-i="${i}">${scene(sh.scene, `s${i}`)}<div class="cast">${people}</div></div>`;
   }).join('\n');
 
   // Particle field. Fixed count, fixed seeds, so every run is identical.

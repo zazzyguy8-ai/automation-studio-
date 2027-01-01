@@ -206,12 +206,24 @@ export const SCENES = {
     <rect x="900" y="560" width="200" height="30" rx="12" fill="#f5cf55" ${sw(8)}/>`,
 };
 
-/** Wrap a scene body in the SVG the stage expects. */
-export function scene(name) {
+/**
+ * Wrap a scene body in the SVG the stage expects.
+ *
+ * `uid` suffixes every gradient id. Without it, using one scene in two shots
+ * puts two elements with the same id in one document, and the second one's
+ * sky rendered black - a rooftop sunset came out as a night sky purely
+ * because the shot list used that location twice.
+ */
+export function scene(name, uid = '') {
   const body = SCENES[name];
   if (!body) throw new Error(`unknown scene "${name}" (have: ${Object.keys(SCENES).join(', ')})`);
+  let svg = body();
+  if (uid) {
+    svg = svg.replace(/id="([A-Za-z][\w-]*)"/g, (_, id) => `id="${id}_${uid}"`)
+             .replace(/url\(#([A-Za-z][\w-]*)\)/g, (_, id) => `url(#${id}_${uid})`);
+  }
   return `<svg class="bg" viewBox="-140 -200 1360 2320" preserveAspectRatio="xMidYMid slice"
-            xmlns="http://www.w3.org/2000/svg">${body()}</svg>`;
+            xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
 }
 
 export const SCENE_NAMES = Object.keys(SCENES);
