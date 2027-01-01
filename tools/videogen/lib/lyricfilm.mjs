@@ -20,6 +20,7 @@
 
 import { avatar, POSES, AVATAR_RUNTIME } from './avatar.mjs';
 import { scene } from './scenery.mjs';
+import { prop } from './props.mjs';
 
 /** Hero-word colours. Names, so a script never carries a hex code. */
 export const HERO = {
@@ -56,6 +57,16 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:#000;
 .pt{position:absolute;border-radius:50%;background:#fff}
 .pt.petal{border-radius:60% 10% 60% 10%;background:#ff9ec4}
 .pt.spark{background:none;width:0;height:0}
+
+/* Props sit between the background and the characters unless told otherwise. */
+.prop{position:absolute;left:50%;top:0;width:var(--pw);height:var(--pw);
+  transform-origin:50% 50%;will-change:transform}
+.prop.front{z-index:6}
+.prop svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* A colour blip behind everything when a hero word lands. */
+#flash{position:absolute;inset:0;pointer-events:none;z-index:30;opacity:0;
+  mix-blend-mode:screen}
 
 /* The white ring the reference uses to point at a detail. */
 #ring{position:absolute;border-radius:50%;border:7px solid rgba(255,255,255,.85);
@@ -131,7 +142,11 @@ export function buildLyricFilm(spec) {
       return `<div class="ch" data-ch="${c.who}"
         style="--foot:${c.foot ?? 120}px;--size:${c.size ?? 1180}px;--dx:${c.x ?? 0}px;--flip:${c.flip ? -1 : 1}">${svg}</div>`;
     }).join('');
-    return `<div class="shot" data-i="${i}">${scene(sh.scene, `s${i}`)}<div class="cast">${people}</div></div>`;
+    const props = (sh.props ?? []).map((pr, k) =>
+      `<div class="prop${pr.front ? ' front' : ''}" data-pr="${k}"
+         style="--pw:${pr.size ?? 420}px;left:calc(50% + ${pr.x ?? 0}px);top:${pr.y ?? 500}px">${
+        prop(pr.type, pr.color)}</div>`).join('');
+    return `<div class="shot" data-i="${i}">${scene(sh.scene, `s${i}`)}${props}<div class="cast">${people}</div></div>`;
   }).join('\n');
 
   // Particle field. Fixed count, fixed seeds, so every run is identical.
@@ -152,6 +167,7 @@ export function buildLyricFilm(spec) {
 ${shotHtml}
     <div id="ring"></div>
   </div>
+  <div id="flash"></div>
   <div id="fx">${particles}</div>
   <div id="caps"><div id="line"></div><div id="hero"><b></b></div></div>
   ${spec.handle ? `<div id="mark">@${spec.handle}</div>` : ''}
@@ -165,6 +181,9 @@ const SHOTS=${JSON.stringify(shots.map((s, i) => ({
     cam: s.camera ?? null,
     fx: s.fx ?? null,
     ring: s.ring ?? null,
+    props: (s.props ?? []).map((p) => ({
+      at: p.at ?? 0, spin: p.spin ?? 0, drift: p.drift ?? 0, hold: p.hold ?? null,
+    })),
   })))};
 const LYRICS=${JSON.stringify(lyrics)};
 const HEROC=${JSON.stringify(HERO)};
@@ -179,6 +198,7 @@ const lineEl=document.getElementById('line');
 const heroEl=document.getElementById('hero');
 const heroB=heroEl.querySelector('b');
 const whipb=document.getElementById('whipb');
+const flash=document.getElementById('flash');
 
 const clamp01=x=>x<0?0:x>1?1:x;
 const ease=x=>1-Math.pow(1-clamp01(x),3);
@@ -202,6 +222,12 @@ function renderFrame(t){
 
   for(let i=0;i<shotEls.length;i++) shotEls[i].classList.toggle('on',i===cur);
 
+  // Resolve the line and hero first: the hero word drives a camera kick and a
+  // colour blip, not just the caption.
+  let line=null, hero=null;
+  for(const L of LYRICS){ if(t>=L.at && t<L.end){ line=L; if(L.hero && t>=L.hero.at) hero=L.hero; break; } }
+  const heroAge = hero ? (t-hero.at) : 999;
+
   // ---- camera: every shot moves, because a still frame reads as a slide
   const cam=sh.cam||{};
   const f=cam.from||{}, to=cam.to||{};
@@ -218,7 +244,23 @@ function renderFrame(t){
   const sm=Math.sin(smear*Math.PI*0.5);
   whipb.setAttribute('stdDeviation',(sm*46).toFixed(2)+' '+(sm*3).toFixed(2));
   world.style.filter=sm>0.004?'url(#whip)':'none';
-  world.style.transform='scale('+z.toFixed(4)+') translate('+(x+slide).toFixed(1)+'px,'+y.toFixed(1)+'px)';
+  // The kick: a short overshoot when the hero word lands, with a decaying
+  // shake. 0.34s, because anything longer stops reading as an accent.
+  let kick=0, shake=0;
+  if(heroAge>=0 && heroAge<0.34){
+    const q=1-heroAge/0.34;
+    kick=0.055*q*q;
+    shake=7*q*q*Math.sin(heroAge*58);
+  }
+  world.style.transform='scale('+(z+kick).toFixed(4)+') translate('+(x+slide+shake).toFixed(1)+'px,'+(y-shake*0.4).toFixed(1)+'px)';
+
+  // A colour blip in the hero word's own colour, behind the captions.
+  if(heroAge>=0 && heroAge<0.26){
+    const c=HEROC[hero.color]||HEROC.pink;
+    const q=1-heroAge/0.26;
+    flash.style.background=c.glow;
+    flash.style.opacity=String(q*q*0.22);
+  } else flash.style.opacity='0';
 
   // ---- characters: breathe, sway, and pop on the beat
   const beat=BPM/60;
@@ -233,6 +275,24 @@ function renderFrame(t){
     el.style.setProperty('--pop',String(1+pulse*0.012));
     const base=el.style.getPropertyValue('--dx')||'0px';
     el.style.transform='translateX(-50%) translateX('+base+') scaleX('+(el.style.getPropertyValue('--flip')||1)+') scale('+(1+pulse*0.012).toFixed(4)+')';
+  }
+
+  // ---- props: pop in with an overshoot, then drift
+  const propEls=shotEls[cur].querySelectorAll('.prop');
+  for(let i=0;i<propEls.length;i++){
+    const e=propEls[i], cfg=(sh.props&&sh.props[i])||{at:0,spin:0,drift:0};
+    const age=local-(cfg.at||0);
+    if(age<0){ e.style.opacity='0'; continue; }
+    const gone=cfg.hold!=null&&age>cfg.hold;
+    const inK=clamp01(age/0.26);
+    // Overshoot past 1 then settle: a prop that simply fades in has no weight.
+    const pop=inK<1?(1.18*ease(inK)-0.18*Math.sin(inK*Math.PI)):1;
+    const out=gone?clamp01((age-cfg.hold)/0.3):0;
+    const sc=pop*(1-out*0.35);
+    const fl=Math.sin(t*1.7+i*2.1)*(cfg.drift||0);
+    const rot=(cfg.spin||0)*Math.sin(t*0.9+i)+(1-inK)*(cfg.spin?-22:0);
+    e.style.opacity=String(clamp01(inK)*(1-out));
+    e.style.transform='translateX(-50%) translateY('+fl.toFixed(1)+'px) scale('+sc.toFixed(3)+') rotate('+rot.toFixed(1)+'deg)';
   }
 
   // ---- particles
@@ -266,22 +326,19 @@ function renderFrame(t){
   } else ring.style.display='none';
 
   // ---- captions: the white line builds word by word, the hero word lands
-  let html='', hero=null;
-  for(const L of LYRICS){
-    if(t<L.at||t>=L.end) continue;
+  let html='';
+  if(line){
     const parts=[];
-    for(const w of L.words){
+    for(const w of line.words){
       if(t>=w[0]) parts.push(esc(w[1]));
       else if(t>=w[0]-0.16) parts.push('<span class="ghost">'+esc(w[1])+'</span>');
     }
     html=parts.join(' ');
-    if(L.hero && t>=L.hero.at) hero=L.hero;
-    break;
   }
   lineEl.innerHTML=html;
   if(hero){
     const c=HEROC[hero.color]||HEROC.pink;
-    const age=clamp01((t-hero.at)/0.18);
+    const age=clamp01(heroAge/0.18);
     const s=0.74+0.26*ease(age);
     heroEl.classList.add('on');
     heroEl.style.transform='scale('+s.toFixed(3)+')';

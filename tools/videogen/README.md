@@ -186,3 +186,27 @@ human picks. For animation the half-time feel is usually the one to bounce to.
 produces a PREVIEW, for checking sync. The real post gets its sound added in
 the TikTok or Reels editor: that is the licensed route and the one that picks
 up a trending sound's distribution. No track is committed to this repository.
+
+### Props are the idea, not decoration
+
+The first cut of the lyric pipeline was ten shots of two characters standing
+side by side facing front, and it was dull for exactly that reason. The format
+it copies does not work because of its characters - it works because a giant
+heart fills the frame on the word "heart" and a door closes on the word
+behind. The prop IS the visual idea; the characters react to it.
+
+`lib/props.mjs` holds them (heart, frozen heart, sun, cup, knife, box, clock,
+crown, eyes, house, sparkle). A shot asks for one by name:
+
+```jsonc
+"props": [{ "type": "knife", "x": -40, "y": 700, "size": 380,
+            "at": 1.80, "front": true, "spin": 9 }]
+```
+
+`at` is seconds into the shot - put it on the word, not at the start. `front`
+puts it over the characters. Props pop in with an overshoot rather than a
+fade, because something that fades in has no weight.
+
+A hero word also kicks the camera (a 0.34s overshoot with a decaying shake)
+and blips a colour flash in its own colour. A shot whose camera only ever
+eases one way reads as a slideshow however good the drawings are.

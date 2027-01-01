@@ -44,30 +44,40 @@
       "fx": "sparks",
       "camera": {
         "from": {
-          "z": 1.0,
-          "y": 0
+          "z": 1.06,
+          "y": -40
         },
         "to": {
-          "z": 1.081,
-          "y": -60
+          "z": 0.96,
+          "y": 30
         }
       },
+      "props": [
+        {
+          "type": "sun",
+          "x": 0,
+          "y": 300,
+          "size": 520,
+          "at": 0.25,
+          "drift": 14
+        }
+      ],
       "cast": [
         {
           "who": "she",
-          "x": -400,
+          "x": -300,
           "pose": "reachOut",
           "face": "beam",
-          "size": 1136,
-          "foot": 205
+          "size": 1000,
+          "foot": 190
         },
         {
           "who": "him",
-          "x": 400,
+          "x": 320,
           "pose": "reachOut",
           "face": "smile",
-          "size": 1168,
-          "foot": 205
+          "size": 1030,
+          "foot": 190
         }
       ]
     },
@@ -78,37 +88,42 @@
       "fx": "snow",
       "camera": {
         "from": {
-          "z": 1.135,
-          "y": -90
+          "z": 1.02,
+          "y": 0
         },
         "to": {
-          "z": 1.207,
-          "y": -130
+          "z": 1.16,
+          "y": -70
         }
       },
-      "ring": {
-        "x": 540,
-        "y": 1020,
-        "size": 520,
-        "at": 1.9,
-        "dur": 0.5
-      },
+      "props": [
+        {
+          "type": "frozenHeart",
+          "x": 150,
+          "y": 620,
+          "size": 360,
+          "at": 2.05,
+          "front": true,
+          "drift": 10,
+          "spin": 5
+        }
+      ],
       "cast": [
         {
           "who": "she",
-          "x": -340,
+          "x": -280,
           "pose": "clasp",
           "face": "sad",
-          "size": 1136,
-          "foot": 205
+          "size": 1500,
+          "foot": 170
         },
         {
           "who": "him",
-          "x": 360,
+          "x": 420,
           "pose": "pocket",
           "face": "neutral",
-          "size": 1168,
-          "foot": 205
+          "size": 720,
+          "foot": 560
         }
       ]
     },
@@ -119,30 +134,41 @@
       "fx": "sparks",
       "camera": {
         "from": {
-          "z": 1.18,
-          "y": -120
+          "z": 1.1,
+          "y": -40
         },
         "to": {
-          "z": 1.099,
-          "y": -60
+          "z": 1.3,
+          "y": -110
         }
       },
+      "props": [
+        {
+          "type": "cup",
+          "x": 10,
+          "y": 860,
+          "size": 300,
+          "at": 0.35,
+          "front": true,
+          "drift": 8
+        }
+      ],
       "cast": [
         {
           "who": "she",
-          "x": -330,
+          "x": -250,
           "pose": "clasp",
           "face": "beam",
           "size": 1120,
-          "foot": 237
+          "foot": 250
         },
         {
           "who": "him",
-          "x": 350,
+          "x": 270,
           "pose": "armAround",
           "face": "smile",
-          "size": 1152,
-          "foot": 237
+          "size": 1150,
+          "foot": 250
         }
       ]
     },
@@ -153,30 +179,42 @@
       "fx": "petals",
       "camera": {
         "from": {
-          "z": 1.054,
-          "y": -30
+          "z": 1.04,
+          "y": 0
         },
         "to": {
-          "z": 1.153,
-          "y": -100
+          "z": 1.22,
+          "y": -80
         }
       },
+      "props": [
+        {
+          "type": "knife",
+          "x": -40,
+          "y": 700,
+          "size": 380,
+          "at": 1.8,
+          "front": true,
+          "spin": 9
+        }
+      ],
       "cast": [
+        {
+          "who": "him",
+          "x": 300,
+          "pose": "point",
+          "face": "smile",
+          "size": 1420,
+          "foot": 180
+        },
         {
           "who": "she",
           "x": -330,
-          "pose": "heldClose",
-          "face": "smile",
-          "size": 1136,
-          "foot": 205
-        },
-        {
-          "who": "him",
-          "x": 350,
-          "pose": "armAround",
-          "face": "wink",
-          "size": 1168,
-          "foot": 205
+          "pose": "relaxed",
+          "face": "shock",
+          "size": 1050,
+          "foot": 330,
+          "flip": true
         }
       ]
     },
@@ -187,22 +225,33 @@
       "fx": null,
       "camera": {
         "from": {
-          "z": 1.036,
-          "y": 0
+          "z": 1.14,
+          "y": -60
         },
         "to": {
-          "z": 1.135,
-          "y": -70
+          "z": 1.34,
+          "y": -130
         }
       },
+      "props": [
+        {
+          "type": "eyes",
+          "x": 0,
+          "y": 520,
+          "size": 380,
+          "at": 1.5,
+          "drift": 9,
+          "front": true
+        }
+      ],
       "cast": [
         {
           "who": "him",
-          "x": 300,
+          "x": 180,
           "pose": "point",
           "face": "wink",
-          "size": 1160,
-          "foot": 196
+          "size": 1560,
+          "foot": 150
         }
       ]
     },
@@ -213,30 +262,41 @@
       "fx": "sparks",
       "camera": {
         "from": {
-          "z": 1.153,
-          "y": -100
+          "z": 1.32,
+          "y": -120
         },
         "to": {
-          "z": 1.063,
-          "y": -30
+          "z": 1.06,
+          "y": -10
         }
       },
+      "props": [
+        {
+          "type": "box",
+          "x": -20,
+          "y": 900,
+          "size": 380,
+          "at": 1.7,
+          "front": true,
+          "spin": 6
+        }
+      ],
       "cast": [
         {
           "who": "she",
-          "x": -330,
+          "x": -290,
           "pose": "clasp",
           "face": "laugh",
           "size": 1120,
-          "foot": 237
+          "foot": 250
         },
         {
           "who": "him",
-          "x": 350,
+          "x": 300,
           "pose": "armAround",
           "face": "beam",
-          "size": 1152,
-          "foot": 237
+          "size": 1150,
+          "foot": 250
         }
       ]
     },
@@ -247,37 +307,48 @@
       "fx": "petals",
       "camera": {
         "from": {
-          "z": 1.081,
-          "y": -50
+          "z": 1.06,
+          "y": -10
         },
         "to": {
-          "z": 1.198,
-          "y": -130
+          "z": 1.3,
+          "y": -110
         }
       },
       "ring": {
         "x": 540,
-        "y": 1060,
-        "size": 620,
-        "at": 1.2,
+        "y": 980,
+        "size": 560,
+        "at": 1.5,
         "dur": 0.6
       },
+      "props": [
+        {
+          "type": "heart",
+          "x": 0,
+          "y": 420,
+          "size": 300,
+          "at": 1.75,
+          "drift": 16
+        }
+      ],
       "cast": [
         {
           "who": "she",
-          "x": -300,
+          "x": -230,
           "pose": "hug",
           "face": "soft",
-          "size": 1136,
-          "foot": 205
+          "size": 1180,
+          "foot": 210
         },
         {
           "who": "him",
-          "x": 320,
+          "x": 250,
           "pose": "hug",
           "face": "soft",
-          "size": 1168,
-          "foot": 205
+          "size": 1210,
+          "foot": 210,
+          "flip": true
         }
       ]
     },
@@ -288,64 +359,81 @@
       "fx": null,
       "camera": {
         "from": {
-          "z": 1.117,
-          "y": -70
+          "z": 1.12,
+          "x": -90,
+          "y": -40
         },
         "to": {
-          "z": 1.18,
-          "y": -110
+          "z": 1.22,
+          "x": 90,
+          "y": -80
         }
       },
+      "props": [
+        {
+          "type": "clock",
+          "x": 0,
+          "y": 430,
+          "size": 360,
+          "at": 2.3,
+          "drift": 7
+        }
+      ],
       "cast": [
         {
           "who": "she",
-          "x": -340,
+          "x": -330,
           "pose": "shrug",
           "face": "sad",
-          "size": 1120,
-          "foot": 237
+          "size": 1130,
+          "foot": 250,
+          "flip": true
         },
         {
           "who": "him",
-          "x": 360,
+          "x": 340,
           "pose": "reachOut",
           "face": "shock",
-          "size": 1152,
-          "foot": 237
+          "size": 1160,
+          "foot": 250
         }
       ]
     },
     {
       "at": 19.36,
       "end": 21.18,
-      "scene": "streetDusk",
+      "scene": "rooftop",
       "fx": "petals",
       "camera": {
         "from": {
-          "z": 1.171,
-          "y": -110
+          "z": 1.16,
+          "y": -60
         },
         "to": {
-          "z": 1.072,
-          "y": -40
+          "z": 1.02,
+          "y": 0
         }
       },
+      "props": [
+        {
+          "type": "crown",
+          "x": -10,
+          "y": 390,
+          "size": 300,
+          "at": 1.0,
+          "drift": 10,
+          "spin": 4,
+          "front": true
+        }
+      ],
       "cast": [
         {
           "who": "she",
-          "x": -330,
+          "x": -20,
           "pose": "handsUp",
           "face": "laugh",
-          "size": 1136,
-          "foot": 205
-        },
-        {
-          "who": "him",
-          "x": 350,
-          "pose": "shrug",
-          "face": "smile",
-          "size": 1168,
-          "foot": 205
+          "size": 1250,
+          "foot": 175
         }
       ]
     },
@@ -356,37 +444,47 @@
       "fx": "petals",
       "camera": {
         "from": {
-          "z": 1.198,
-          "y": -130
+          "z": 1.28,
+          "y": -100
         },
         "to": {
-          "z": 0.991,
-          "y": 10
+          "z": 0.92,
+          "y": 40
         }
       },
       "ring": {
         "x": 540,
-        "y": 1120,
-        "size": 820,
-        "at": 1.5,
+        "y": 1080,
+        "size": 760,
+        "at": 1.9,
         "dur": 0.9
       },
+      "props": [
+        {
+          "type": "heart",
+          "x": 0,
+          "y": 330,
+          "size": 640,
+          "at": 1.72,
+          "drift": 12
+        }
+      ],
       "cast": [
         {
           "who": "she",
-          "x": -330,
+          "x": -280,
           "pose": "heldClose",
           "face": "beam",
-          "size": 1104,
-          "foot": 245
+          "size": 1030,
+          "foot": 210
         },
         {
           "who": "him",
-          "x": 350,
+          "x": 300,
           "pose": "armAround",
           "face": "beam",
-          "size": 1136,
-          "foot": 245
+          "size": 1060,
+          "foot": 210
         }
       ]
     }
