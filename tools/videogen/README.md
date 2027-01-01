@@ -1,0 +1,131 @@
+# videogen
+
+Turns a JSON script into a finished, narrated video. Nothing in the loop costs
+money and nothing is uploaded to a generation service.
+
+```bash
+node build.mjs scripts/freight-class-2025-change.json
+```
+
+| stage | what does it | cost |
+|---|---|---|
+| narration | Piper, a neural TTS model running locally | free |
+| visuals | HTML + CSS, scrubbed frame by frame with the bundled Chromium | free |
+| assembly | ffmpeg | free |
+| thumbnail | the same renderer, one frozen frame | free |
+
+The only network call is a one-off ~116 MB voice download, cached in
+`~/.cache/videogen-voices` and never committed.
+
+## Why it is a machine and not a template
+
+Two decisions do the work.
+
+**The voice sets the timing, not the other way round.** Every line is spoken
+first, and each scene's real duration is measured from its own audio. The
+visuals are then cut to those measurements. Nobody times a scene by hand, and
+narration is never clipped mid-word or left hanging over a dead screen. A scene
+can ask to be longer than its line (`minDuration`) but never shorter.
+
+**Rendering is deterministic.** There is no CSS transition and no
+`requestAnimationFrame` anywhere. `renderFrame(t)` paints exactly the same
+pixels whether it is called first or thousandth, which is what lets a
+screenshot loop stand in for a video encoder — and what makes a frame
+reproducible when something looks wrong.
+
+## Writing a script
+
+```jsonc
+{
+  "slug": "my-video",
+  "style": "ledger-dark",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "scenes": [
+    {
+      "narration": "What the voice says.",
+      "minDuration": 9,              // optional floor, in seconds
+      "visual": { "type": "title", "kicker": "Topic", "text": "...", "sub": "..." }
+    }
+  ],
+  "thumbnail": { "type": "compare", "...": "..." }   // optional
+}
+```
+
+Scene types: `title`, `bullets`, `stat` (counts up), `table`, `compare`,
+`quote`, `end`. Each reveals its parts in sequence, paced by the style.
+
+## Styles
+
+A style is one file in `lib/styles/`: a token set, a stylesheet, and a motion
+grammar. The pipeline never knows what a video looks like, so a second look is
+a second file — not a second pipeline.
+
+| style | for | shape |
+|---|---|---|
+| `ledger-dark` | freight, trades, money explainers | 1920×1080 |
+| `story-noir` | vertical second-person stories for TikTok and Reels | 1080×1920 |
+
+To copy a reference video's look, write its tokens and motion into a new style
+module and leave everything else alone. `story-noir` is what that looks like in
+practice: it was written from a frame-by-frame teardown of a short that did
+117.7K likes, and the three things it copies are named at the top of that file
+— no hard cuts, a number as the hook, and tension carried by graphic props
+(counters, clocks, receipts, news banners, radar maps) rather than by
+illustration. That last one is why the look is reachable with no image model in
+the loop.
+
+### Vertical scene types
+
+`counter` (counts between two arbitrary values, not up from zero), `clock`
+(HH:MM:SS countdown), `doc` (receipt or record, with an alert row), `news`
+(breaking-news banner), `chat` (messages landing one by one), `map` (radar with
+pins), `headline`, `endcard`. `*Asterisks*` mark accent-coloured words in
+`headline` and `endcard` text.
+
+## Burned-in captions
+
+Vertical social video wants a caption on nearly every frame, two to four words
+at a time. Set `captions` in the script to switch them on:
+
+```jsonc
+"captions": { "maxWords": 4, "maxChars": 22, "emphasis": ["global", "words"] }
+```
+
+and per scene, `"emphasis": ["word"]` to paint a word in the accent colour.
+Emphasis is data rather than markup inside `narration`, because the narration
+string goes to the TTS verbatim and any markup would be read aloud.
+
+Sentence boundaries are measured from audio. Chunk boundaries inside a sentence
+are apportioned by character count, because Piper's alignment API returns an
+empty list for this voice — see the header of `lib/captions.mjs`. The `.srt`
+written for the platform keeps the measured sentence cues, not the chunks.
+
+## Checking the result
+
+Every build writes `out/<slug>-contact.jpg`, a 6×4 contact sheet of the whole
+film. Look at it. A CSS specificity slip once left an end card painted over
+every frame of a finished video and the sheet is what showed it — faster and
+more reliable than scrubbing the mp4.
+
+## Performance note
+
+Piper is driven through `lib/synth.py`, which loads the voice once and speaks
+every line in that one process. Spawning `python3 -m piper` per line instead
+reloads the 116 MB model each time: measured at about 2.5 minutes **a line**,
+against 19 seconds for nine lines batched. Roughly a 70× difference, so the
+batching is not an optimisation to skip.
+
+A 90-second 1080p film takes about two minutes end to end, almost all of it
+frame capture (~30 fps).
+
+## What this does not do
+
+No music bed, no stock footage, and no upload.
+
+The music bed is the one that costs something measurable. A vertical film out
+of this pipeline runs about 4 dB quieter on average than the social reference
+it was modelled on, while both peak at full scale. That is not a mastering
+slip: neither track has silent gaps, and `loudnorm` over ours moves the mean by
+0.3 dB. The reference is denser because there is music under the voice, and no
+compressor can invent one.

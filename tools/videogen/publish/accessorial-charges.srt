@@ -1,0 +1,111 @@
+1
+00:00:00,000 --> 00:00:03,959
+Here is the sentence that explains almost every surprise freight invoice.
+
+2
+00:00:04,179 --> 00:00:08,126
+The base rate covers a forklift at both ends, and nothing else.
+
+3
+00:00:09,000 --> 00:00:11,310
+Everything past that is an accessorial.
+
+4
+00:00:11,530 --> 00:00:16,221
+Accessorials are where the quote and the invoice stop agreeing, and they are not rare additions.
+
+5
+00:00:16,441 --> 00:00:17,718
+They are the normal case.
+
+6
+00:00:18,218 --> 00:00:22,038
+They fall into three groups, and the first is about where the truck has to go.
+
+7
+00:00:22,258 --> 00:00:23,813
+No dock means a liftgate.
+
+8
+00:00:24,033 --> 00:00:30,512
+A house, a farm, or a home business means residential, and that is the carrier's judgement, not yours.
+
+9
+00:00:32,218 --> 00:00:34,354
+The second group is about the freight itself.
+
+10
+00:00:34,574 --> 00:00:42,237
+Long freight takes deck space out of proportion to its weight, and past a linear foot threshold your class rating can stop applying altogether.
+
+11
+00:00:42,457 --> 00:00:44,906
+At that point you are buying deck, not class.
+
+12
+00:00:46,218 --> 00:00:48,819
+The third group is corrections after the fact.
+
+13
+00:00:49,039 --> 00:00:51,082
+The scale disagreed with your paperwork.
+
+14
+00:00:51,302 --> 00:00:53,752
+The measured density produced a different class.
+
+15
+00:00:53,972 --> 00:00:55,353
+Nobody was there to receive it.
+
+16
+00:00:55,573 --> 00:00:59,416
+These arrive weeks later, attached to a shipment you have already forgotten.
+
+17
+00:01:01,218 --> 00:01:02,518
+Notice the asymmetry.
+
+18
+00:01:02,738 --> 00:01:05,710
+Declaring a liftgate when you book costs you a known amount.
+
+19
+00:01:05,930 --> 00:01:11,178
+Discovering you needed one costs that amount plus a failed delivery plus a redelivery.
+
+20
+00:01:11,398 --> 00:01:14,161
+The cheap moment is always before the truck leaves.
+
+21
+00:01:15,218 --> 00:01:17,041
+So the useful habit is boring.
+
+22
+00:01:17,261 --> 00:01:20,198
+Before you book, walk the delivery end in your head.
+
+23
+00:01:20,418 --> 00:01:21,173
+Is there a dock.
+
+24
+00:01:21,393 --> 00:01:22,310
+Is anyone there.
+
+25
+00:01:22,530 --> 00:01:24,109
+Does it count as residential.
+
+26
+00:01:24,329 --> 00:01:27,684
+Three questions, asked early, remove most of the surprises.
+
+27
+00:01:29,218 --> 00:01:32,805
+There is a full list of the charges and what triggers each one on the site.
+
+28
+00:01:33,025 --> 00:01:33,826
+The link is below.

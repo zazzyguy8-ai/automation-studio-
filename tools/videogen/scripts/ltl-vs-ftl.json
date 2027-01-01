@@ -1,0 +1,110 @@
+{
+  "slug": "ltl-vs-ftl",
+  "title": "The third option most shippers forget",
+  "style": "ledger-dark",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "voice": { "lengthScale": 1.06, "pad": 0.5 },
+  "scenes": [
+    {
+      "narration": "Less than truckload means you share a trailer and pay for your share. Full truckload means you buy the trailer. Most people treat that as the whole choice, and it is not.",
+      "minDuration": 13,
+      "visual": {
+        "type": "title",
+        "kicker": "LTL vs FTL",
+        "text": "There are three options, not two.",
+        "sub": "And the middle one is the one people forget."
+      }
+    },
+    {
+      "narration": "Between the two sits volume, or partial, truckload. Your freight still shares a trailer, but it is priced as a block of deck space rather than by class.",
+      "minDuration": 12,
+      "visual": {
+        "type": "table",
+        "kicker": "The real menu",
+        "heading": "Three ways to buy the same move",
+        "columns": [
+          { "label": "Mode" },
+          { "label": "What you buy" }
+        ],
+        "rows": [
+          { "cells": ["LTL", "A share, priced by class"] },
+          { "cells": ["Volume / partial", "A block of deck space"], "highlight": true },
+          { "cells": ["Full truckload", "The whole trailer"] }
+        ]
+      }
+    },
+    {
+      "narration": "The thing that pushes you out of LTL is usually not weight. It is length. Once a shipment occupies more than about twelve linear feet, many tariffs stop class rating it altogether and apply a capacity charge instead.",
+      "minDuration": 15,
+      "visual": {
+        "type": "stat",
+        "kicker": "The trigger",
+        "value": "12",
+        "unit": "linear feet",
+        "note": "Past this, many LTL tariffs stop class rating and charge for deck space."
+      }
+    },
+    {
+      "narration": "And that is the moment to notice. Once the carrier has stopped pricing you on class, LTL has lost the advantage it had. You are already buying deck space. You may as well find out what deck space costs elsewhere.",
+      "minDuration": 15,
+      "visual": {
+        "type": "quote",
+        "kicker": "The crossover",
+        "text": "\"Once they stop rating you on class, LTL has lost its advantage. You are already buying deck.\""
+      }
+    },
+    {
+      "narration": "Between roughly twelve and twenty linear feet, LTL and volume quotes are frequently within a few per cent of each other. Which one wins varies by lane, and by week.",
+      "minDuration": 13,
+      "visual": {
+        "type": "compare",
+        "kicker": "The contested zone",
+        "heading": "12 to 20 linear feet",
+        "sides": [
+          { "label": "LTL quote", "value": "≈", "note": "Often within a few per cent." },
+          { "label": "Volume quote", "value": "≈", "note": "Winner varies by lane and by week." }
+        ]
+      }
+    },
+    {
+      "narration": "Which makes the advice unusually simple. In that band, do not reason about it. Get both numbers on the same shipment and compare them.",
+      "minDuration": 11,
+      "visual": {
+        "type": "bullets",
+        "kicker": "What to do",
+        "heading": "Before assuming LTL",
+        "items": [
+          { "mark": "1", "text": "Work out your freight class" },
+          { "mark": "2", "text": "Work out your linear feet" },
+          { "mark": "3", "text": "Ask for an LTL quote and a volume quote on the same load" }
+        ]
+      }
+    },
+    {
+      "narration": "The shippers who overpay here are rarely the ones who chose wrongly. They are the ones who never knew there was a third number to ask for.",
+      "minDuration": 11,
+      "visual": {
+        "type": "quote",
+        "kicker": "The actual mistake",
+        "text": "\"Most overpayment here is not a wrong choice. It is a quote nobody asked for.\""
+      }
+    },
+    {
+      "narration": "There is a linear feet calculator on the site that tells you which side of the line you are on. The link is below.",
+      "minDuration": 8,
+      "visual": {
+        "type": "end",
+        "text": "Free linear feet calculator",
+        "url": "zazzyguy8-ai.github.io/automation-studio-/tools/linear-feet-calculator/"
+      }
+    }
+  ],
+  "thumbnail": {
+    "type": "stat",
+    "kicker": "LTL vs FTL",
+    "value": "12",
+    "unit": "linear feet",
+    "note": "Past this, LTL quietly stops pricing you on class — and most shippers never notice."
+  }
+}

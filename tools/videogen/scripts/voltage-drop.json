@@ -1,0 +1,138 @@
+{
+  "slug": "voltage-drop",
+  "title": "Legal wire that is still too small",
+  "style": "ledger-dark",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "voice": { "lengthScale": 1.06, "pad": 0.5 },
+  "scenes": [
+    {
+      "narration": "A conductor can satisfy the code on ampacity and still be the wrong size. Those are two separate questions, and only one of them is enforced.",
+      "minDuration": 11,
+      "visual": {
+        "type": "title",
+        "kicker": "Voltage drop",
+        "text": "Legal wire that is still too small.",
+        "sub": "Ampacity and voltage drop are different requirements."
+      }
+    },
+    {
+      "narration": "Ampacity asks whether the conductor can carry the current without overheating. That is a safety rule and it is mandatory. Voltage drop asks something else entirely: how much of your voltage is still there when it arrives.",
+      "minDuration": 14,
+      "visual": {
+        "type": "compare",
+        "kicker": "Two questions",
+        "heading": "They are not the same test",
+        "sides": [
+          { "label": "Ampacity", "value": "Safety", "note": "Can it carry the current without overheating? Mandatory." },
+          { "label": "Voltage drop", "value": "Performance", "note": "How much voltage survives the trip? Recommended." }
+        ]
+      }
+    },
+    {
+      "narration": "And here is the part people get wrong. The three per cent branch circuit figure everybody quotes is an informational note in the code, not an enforceable rule. It is a recommendation. Your inspector cannot usually fail you on it, and your equipment does not care what the code calls it.",
+      "minDuration": 18,
+      "visual": {
+        "type": "quote",
+        "kicker": "The 3% rule",
+        "text": "\"3% on a branch, 5% overall — these are informational notes. Recommendations, not enforceable rules.\""
+      }
+    },
+    {
+      "narration": "Take an ordinary twenty amp circuit at one hundred and twenty volts, wired in twelve gauge copper, which is the correct ampacity choice. Watch what distance does to it.",
+      "minDuration": 11,
+      "visual": {
+        "type": "title",
+        "kicker": "Worked example",
+        "text": "20 A · 120 V · 12 AWG copper",
+        "sub": "Correct on ampacity. Now add distance."
+      }
+    },
+    {
+      "narration": "At fifty feet you have already spent three point three per cent. At a hundred feet, six and a half. At a hundred and fifty feet, nearly ten per cent is gone, and the load is seeing one hundred and eight volts instead of one hundred and twenty.",
+      "minDuration": 17,
+      "visual": {
+        "type": "table",
+        "kicker": "The same wire",
+        "heading": "12 AWG, 20 A, one-way run",
+        "columns": [
+          { "label": "Run" },
+          { "label": "Drop", "num": true },
+          { "label": "At the load", "num": true }
+        ],
+        "rows": [
+          { "cells": ["50 ft", "3.29 %", "116.0 V"] },
+          { "cells": ["100 ft", "6.59 %", "112.1 V"] },
+          { "cells": ["150 ft", "9.88 %", "108.1 V"], "highlight": true },
+          { "cells": ["200 ft", "13.17 %", "104.2 V"] }
+        ]
+      }
+    },
+    {
+      "narration": "Nothing about that is illegal. Twelve gauge is still the right ampacity answer for twenty amps. The wire is simply too thin to deliver the voltage over that distance.",
+      "minDuration": 11,
+      "visual": {
+        "type": "quote",
+        "kicker": "Worth repeating",
+        "text": "\"Nothing here is illegal. The wire is just too thin to deliver the voltage.\""
+      }
+    },
+    {
+      "narration": "So what would hold three per cent at a hundred and fifty feet? Six gauge. That is three sizes up from the ampacity answer, for exactly the same twenty amp load.",
+      "minDuration": 13,
+      "visual": {
+        "type": "compare",
+        "kicker": "At 150 feet",
+        "heading": "Same load, two answers",
+        "sides": [
+          { "label": "Ampacity says", "value": "12", "note": "Correct for 20 A. Drop of 9.88%." },
+          { "label": "3% drop needs", "value": "6", "win": true, "note": "Three sizes up. Drop of 2.46%." }
+        ]
+      }
+    },
+    {
+      "narration": "What this costs you in practice is motors running hot and starting badly, dimming under load, and heaters that never quite reach temperature. None of it shows up on an inspection, and all of it shows up in complaints.",
+      "minDuration": 14,
+      "visual": {
+        "type": "bullets",
+        "kicker": "What it looks like",
+        "heading": "Symptoms of a long thin run",
+        "items": [
+          { "mark": "•", "text": "Motors run hot and start badly" },
+          { "mark": "•", "text": "Lighting dims when load comes on" },
+          { "mark": "•", "text": "Heating elements never reach temperature" },
+          { "mark": "•", "text": "None of it fails an inspection" }
+        ]
+      }
+    },
+    {
+      "narration": "The rule of thumb worth carrying: once a run goes past about a hundred feet, size it for drop and then check ampacity, not the other way round.",
+      "minDuration": 11,
+      "visual": {
+        "type": "stat",
+        "kicker": "Rule of thumb",
+        "value": "100",
+        "unit": "feet",
+        "note": "Past this, size for voltage drop first and check ampacity second."
+      }
+    },
+    {
+      "narration": "There is a free calculator that does both halves. The link is below.",
+      "minDuration": 7,
+      "visual": {
+        "type": "end",
+        "text": "Free voltage drop and wire size calculator",
+        "url": "zazzyguy8-ai.github.io/automation-studio-/electrical/"
+      }
+    }
+  ],
+  "thumbnail": {
+    "type": "compare",
+    "kicker": "20 A at 150 feet",
+    "heading": "Same load. Two answers.",
+    "sides": [
+      { "label": "Ampacity says", "value": "12", "note": "Legal. Drops 9.88%." },
+      { "label": "3% drop needs", "value": "6", "win": true, "note": "Three sizes up." }
+    ]
+  }
+}

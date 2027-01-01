@@ -1,0 +1,234 @@
+{
+  "slug": "the-balance-part-1",
+  "style": "story-noir",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "voice": {
+    "lengthScale": 1.0,
+    "pad": 0.25,
+    "sentenceGap": 0.14
+  },
+  "captions": {
+    "maxWords": 4,
+    "maxChars": 22,
+    "emphasis": []
+  },
+  "scenes": [
+    {
+      "narration": "Six fourteen this morning. Your bank balance changed.",
+      "emphasis": [
+        "changed"
+      ],
+      "minDuration": 4.2,
+      "visual": {
+        "type": "counter",
+        "label": "Available balance",
+        "prefix": "€",
+        "from": 847.22,
+        "to": 4218660.91,
+        "decimals": 2,
+        "tone": "warn",
+        "delta": "+ €4,217,813.69",
+        "deltaDir": "up"
+      }
+    },
+    {
+      "narration": "One transfer. No sender. Just a reference line.",
+      "emphasis": [
+        "reference",
+        "sender"
+      ],
+      "minDuration": 4.6,
+      "visual": {
+        "type": "doc",
+        "title": "Incoming transfer",
+        "meta": "06:14",
+        "rows": [
+          {
+            "k": "From",
+            "v": "—"
+          },
+          {
+            "k": "Bank",
+            "v": "—"
+          },
+          {
+            "k": "Amount",
+            "v": "€4,217,813.69"
+          },
+          {
+            "k": "Reference",
+            "v": "DO NOT SPEND THE FIRST ONE",
+            "alert": true
+          }
+        ]
+      }
+    },
+    {
+      "narration": "You read it four times. It does not start making sense.",
+      "emphasis": [
+        "four"
+      ],
+      "minDuration": 3.6,
+      "visual": {
+        "type": "headline",
+        "text": "*DO NOT SPEND* THE FIRST ONE"
+      }
+    },
+    {
+      "narration": "Transfers this size get reviewed. You have seventy-two hours. Then a human opens the file.",
+      "emphasis": [
+        "seventy-two",
+        "human"
+      ],
+      "minDuration": 5.4,
+      "visual": {
+        "type": "clock",
+        "label": "Automatic review begins in",
+        "tag": "Case open",
+        "from": 259200,
+        "to": 258780,
+        "foot": "Nobody at the bank has looked yet."
+      }
+    },
+    {
+      "narration": "The routing code is real. It belongs to a bank that closed in twenty nineteen.",
+      "emphasis": [
+        "closed"
+      ],
+      "minDuration": 4.4,
+      "visual": {
+        "type": "map",
+        "label": "Origin of transfer",
+        "pins": [
+          {
+            "x": 31,
+            "y": 38,
+            "dim": true
+          },
+          {
+            "x": 68,
+            "y": 26,
+            "dim": true
+          },
+          {
+            "x": 46,
+            "y": 61,
+            "label": "Branch 0042"
+          },
+          {
+            "x": 77,
+            "y": 72,
+            "dim": true
+          }
+        ],
+        "foot": "Dissolved 14 March 2019."
+      }
+    },
+    {
+      "narration": "By noon it is on the news. You are not the only one.",
+      "emphasis": [
+        "news",
+        "only"
+      ],
+      "minDuration": 4.8,
+      "visual": {
+        "type": "news",
+        "badge": "BREAKING",
+        "time": "LIVE 12:04",
+        "headline": "HUNDREDS REPORT UNEXPLAINED DEPOSITS OVERNIGHT",
+        "ticker": "Regulator: “no instruction was issued by any member institution”"
+      }
+    },
+    {
+      "narration": "By the evening bulletin. The number has moved.",
+      "emphasis": [
+        "moved"
+      ],
+      "minDuration": 4.2,
+      "visual": {
+        "type": "counter",
+        "label": "Accounts credited",
+        "from": 412,
+        "to": 1906,
+        "decimals": 0,
+        "tone": "red",
+        "delta": "still climbing",
+        "deltaDir": "down"
+      }
+    },
+    {
+      "narration": "Then your phone buzzes. Unknown number.",
+      "emphasis": [
+        "unknown"
+      ],
+      "minDuration": 4.4,
+      "visual": {
+        "type": "chat",
+        "who": "Unknown number",
+        "messages": [
+          {
+            "text": "You still have all of it."
+          },
+          {
+            "text": "Good."
+          }
+        ]
+      }
+    },
+    {
+      "narration": "You have told nobody. You have moved nothing.",
+      "emphasis": [
+        "anyone"
+      ],
+      "minDuration": 4.4,
+      "visual": {
+        "type": "chat",
+        "who": "Unknown number",
+        "messages": [
+          {
+            "text": "You still have all of it."
+          },
+          {
+            "text": "Good."
+          },
+          {
+            "text": "We are watching which one you spend first.",
+            "hot": true
+          }
+        ]
+      }
+    },
+    {
+      "narration": "Seventy-one hours. Forty minutes.",
+      "emphasis": [
+        "seventy-one"
+      ],
+      "minDuration": 3.8,
+      "visual": {
+        "type": "clock",
+        "label": "Automatic review begins in",
+        "tag": "Case open",
+        "from": 258000,
+        "to": 257400,
+        "foot": "You have not moved a cent."
+      }
+    },
+    {
+      "narration": "Tell me in the comments.",
+      "emphasis": [
+        "comments"
+      ],
+      "minDuration": 4.6,
+      "visual": {
+        "type": "endcard",
+        "part": "Part 1 of 4",
+        "text": "WHAT WOULD *YOU* SPEND FIRST?",
+        "cta": "FOLLOW FOR PART 2"
+      }
+    }
+  ]
+}

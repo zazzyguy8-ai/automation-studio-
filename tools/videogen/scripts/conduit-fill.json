@@ -1,0 +1,127 @@
+{
+  "slug": "conduit-fill",
+  "title": "Why two wires get less room than three",
+  "style": "ledger-dark",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "voice": { "lengthScale": 1.06, "pad": 0.5 },
+  "scenes": [
+    {
+      "narration": "Conduit fill has one genuinely strange rule in it, and almost nobody can explain why it is there. Two conductors are allowed less room than three.",
+      "minDuration": 11,
+      "visual": {
+        "type": "title",
+        "kicker": "Conduit fill",
+        "text": "Two wires get less room than three.",
+        "sub": "The one rule in the table that looks like a misprint."
+      }
+    },
+    {
+      "narration": "The limits themselves are short. One conductor may fill fifty-three per cent of the raceway. Two conductors, thirty-one per cent. Three or more, forty per cent.",
+      "minDuration": 12,
+      "visual": {
+        "type": "table",
+        "kicker": "The whole rule",
+        "heading": "Maximum fill",
+        "columns": [
+          { "label": "Conductors" },
+          { "label": "Limit", "num": true }
+        ],
+        "rows": [
+          { "cells": ["1", "53 %"] },
+          { "cells": ["2", "31 %"], "highlight": true },
+          { "cells": ["3 or more", "40 %"] }
+        ]
+      }
+    },
+    {
+      "narration": "Read that again. The allowance falls from fifty-three to thirty-one, and then climbs back to forty. Two is the worst number of conductors you can have.",
+      "minDuration": 11,
+      "visual": {
+        "type": "quote",
+        "kicker": "The dip",
+        "text": "\"53, then 31, then 40. Two is the worst number of conductors you can have.\""
+      }
+    },
+    {
+      "narration": "In real numbers: a half inch conduit has about zero point three oh four square inches inside it. One conductor may occupy zero point one six one of that. Two conductors, together, may only occupy zero point zero nine four.",
+      "minDuration": 15,
+      "visual": {
+        "type": "compare",
+        "kicker": "Half-inch EMT",
+        "heading": "0.304 in² inside",
+        "sides": [
+          { "label": "One conductor", "value": "0.161", "win": true, "note": "Square inches it may occupy, at 53%." },
+          { "label": "Two conductors", "value": "0.094", "note": "Square inches for both together, at 31%." }
+        ]
+      }
+    },
+    {
+      "narration": "So a single conductor is allowed to be fatter, on its own, than two conductors are allowed to be combined. That is not a misreading. It is what the table says.",
+      "minDuration": 11,
+      "visual": {
+        "type": "quote",
+        "kicker": "Worth saying plainly",
+        "text": "\"One conductor may be fatter, alone, than two are allowed to be together.\""
+      }
+    },
+    {
+      "narration": "The reason is geometry rather than electricity. Two round conductors in a round pipe pack badly: they sit side by side and waste the space above and below them. Three or more fall into a tidier arrangement, and the limit recognises it.",
+      "minDuration": 15,
+      "visual": {
+        "type": "bullets",
+        "kicker": "Why",
+        "heading": "It is a packing problem",
+        "items": [
+          { "mark": "•", "text": "Two round conductors sit side by side and waste the space above and below" },
+          { "mark": "•", "text": "Three or more settle into a tighter arrangement" },
+          { "mark": "•", "text": "The limit is about pulling them through, not about heat" }
+        ]
+      }
+    },
+    {
+      "narration": "A worked example for the commonest case. Twelve gauge wire with standard insulation is about zero point one three inches across. In half inch conduit you may run nine of them, which comes to thirty-nine point three per cent. A tenth takes you to forty-three point seven, and over the line.",
+      "minDuration": 18,
+      "visual": {
+        "type": "compare",
+        "kicker": "12 AWG THHN in ½\" EMT",
+        "heading": "Where the line falls",
+        "sides": [
+          { "label": "Nine conductors", "value": "39.3%", "win": true, "note": "Inside the 40% limit." },
+          { "label": "Ten conductors", "value": "43.7%", "note": "Over it." }
+        ]
+      }
+    },
+    {
+      "narration": "And the practical habit: if you are pulling exactly two conductors through a conduit, check the fill. That is the one case where your instinct about how much will fit is calibrated to the wrong number.",
+      "minDuration": 13,
+      "visual": {
+        "type": "stat",
+        "kicker": "Remember one thing",
+        "value": "2",
+        "unit": "conductors — always check",
+        "note": "The only count where the allowance drops instead of rising."
+      }
+    },
+    {
+      "narration": "There is a calculator on the site that works from the two diameters and tells you how many will fit. The link is below.",
+      "minDuration": 8,
+      "visual": {
+        "type": "end",
+        "text": "Free conduit fill calculator",
+        "url": "zazzyguy8-ai.github.io/automation-studio-/electrical/tools/conduit-fill-calculator/"
+      }
+    }
+  ],
+  "thumbnail": {
+    "type": "table",
+    "kicker": "Conduit fill",
+    "heading": "Two wires. Less room than three.",
+    "columns": [{ "label": "Conductors" }, { "label": "Limit", "num": true }],
+    "rows": [
+      { "cells": ["1", "53 %"] },
+      { "cells": ["2", "31 %"], "highlight": true },
+      { "cells": ["3 or more", "40 %"] }
+    ]
+  }
+}

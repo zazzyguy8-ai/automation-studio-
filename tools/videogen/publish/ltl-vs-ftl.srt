@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:03,344
+Less than truckload means you share a trailer and pay for your share.
+
+2
+00:00:03,564 --> 00:00:05,294
+Full truckload means you buy the trailer.
+
+3
+00:00:05,514 --> 00:00:08,381
+Most people treat that as the whole choice, and it is not.
+
+4
+00:00:13,000 --> 00:00:16,042
+Between the two sits volume, or partial, truckload.
+
+5
+00:00:16,262 --> 00:00:21,231
+Your freight still shares a trailer, but it is priced as a block of deck space rather than by class.
+
+6
+00:00:25,000 --> 00:00:28,111
+The thing that pushes you out of LTL is usually not weight.
+
+7
+00:00:28,331 --> 00:00:29,063
+It is length.
+
+8
+00:00:29,283 --> 00:00:38,130
+Once a shipment occupies more than about twelve linear feet, many tariffs stop class rating it altogether and apply a capacity charge instead.
+
+9
+00:00:40,000 --> 00:00:41,509
+And that is the moment to notice.
+
+10
+00:00:41,729 --> 00:00:46,582
+Once the carrier has stopped pricing you on class, LTL has lost the advantage it had.
+
+11
+00:00:46,802 --> 00:00:48,880
+You are already buying deck space.
+
+12
+00:00:49,100 --> 00:00:52,131
+You may as well find out what deck space costs elsewhere.
+
+13
+00:00:55,000 --> 00:01:01,699
+Between roughly twelve and twenty linear feet, LTL and volume quotes are frequently within a few per cent of each other.
+
+14
+00:01:01,919 --> 00:01:04,496
+Which one wins varies by lane, and by week.
+
+15
+00:01:08,000 --> 00:01:10,125
+Which makes the advice unusually simple.
+
+16
+00:01:10,345 --> 00:01:12,342
+In that band, do not reason about it.
+
+17
+00:01:12,562 --> 00:01:15,452
+Get both numbers on the same shipment and compare them.
+
+18
+00:01:19,000 --> 00:01:22,251
+The shippers who overpay here are rarely the ones who chose wrongly.
+
+19
+00:01:22,471 --> 00:01:25,617
+They are the ones who never knew there was a third number to ask for.
+
+20
+00:01:30,000 --> 00:01:34,598
+There is a linear feet calculator on the site that tells you which side of the line you are on.
+
+21
+00:01:34,818 --> 00:01:35,781
+The link is below.

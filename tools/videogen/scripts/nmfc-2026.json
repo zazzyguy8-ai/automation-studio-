@@ -1,0 +1,117 @@
+{
+  "slug": "nmfc-2026",
+  "title": "Eighteen months of rebuilding, and what it means for you",
+  "style": "ledger-dark",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "voice": { "lengthScale": 1.06, "pad": 0.5 },
+  "scenes": [
+    {
+      "narration": "The freight classification has been rebuilt over the last eighteen months, and the most recent supplement took effect in December. If you have not re-checked your items since the middle of twenty twenty-five, some of them no longer work the way you remember.",
+      "minDuration": 17,
+      "visual": {
+        "type": "title",
+        "kicker": "NMFC, 2025–2026",
+        "text": "Eighteen months of rebuilding.",
+        "sub": "The newest supplement took effect this December."
+      }
+    },
+    {
+      "narration": "Underneath all of it, one thing is being done repeatedly. Fewer item numbers. More density.",
+      "minDuration": 8,
+      "visual": {
+        "type": "quote",
+        "kicker": "The whole direction",
+        "text": "\"Fewer item numbers. More density.\""
+      }
+    },
+    {
+      "narration": "A commodity that once had its own listing and its own fixed class is increasingly folded into a broader category that rates on the thirteen tier density scale instead.",
+      "minDuration": 12,
+      "visual": {
+        "type": "compare",
+        "kicker": "What is happening to items",
+        "heading": "Two ways to get a class",
+        "sides": [
+          { "label": "The old way", "value": "Item", "note": "Your own listing, with a fixed class attached." },
+          { "label": "Increasingly", "value": "Density", "win": true, "note": "Folded into a broad category on the 13-tier scale." }
+        ]
+      }
+    },
+    {
+      "narration": "For shippers this is mostly good news, and the reason is worth stating. Density is something you can measure, and something you can influence. A fixed item number was neither.",
+      "minDuration": 13,
+      "visual": {
+        "type": "bullets",
+        "kicker": "Why it favours you",
+        "heading": "Density is a lever",
+        "items": [
+          { "mark": "•", "text": "You can measure it yourself" },
+          { "mark": "•", "text": "You can change it by how you pack" },
+          { "mark": "•", "text": "A fixed item number was neither of those" }
+        ]
+      }
+    },
+    {
+      "narration": "But it does mean the lever has moved, and this is the part people have not adjusted to. You used to argue about which item number applied. Now you build a denser pallet.",
+      "minDuration": 14,
+      "visual": {
+        "type": "quote",
+        "kicker": "The adjustment",
+        "text": "\"You used to argue about which item number applied. Now you build a denser pallet.\""
+      }
+    },
+    {
+      "narration": "There is one piece of this that has not landed. Item six forty governs how a shipment containing different commodities is rated. A rewrite was put forward three times during twenty twenty-six, and voted down each time.",
+      "minDuration": 16,
+      "visual": {
+        "type": "stat",
+        "kicker": "Item 640",
+        "value": "3",
+        "unit": "attempts, all voted down",
+        "note": "The rule for mixed-commodity shipments. Still unchanged."
+      }
+    },
+    {
+      "narration": "The most recent of those failed on the sixteenth of December. Trade reporting attributes at least one of the failures to unresolved questions about how hazardous materials would be handled under the new wording.",
+      "minDuration": 15,
+      "visual": {
+        "type": "bullets",
+        "kicker": "Where it stands",
+        "heading": "Mixed shipments, unresolved",
+        "items": [
+          { "mark": "→", "text": "Latest attempt failed 16 December 2026" },
+          { "mark": "→", "text": "Hazmat handling reported as a sticking point" },
+          { "mark": "→", "text": "So the existing rule still applies — for now" }
+        ]
+      }
+    },
+    {
+      "narration": "So the practical takeaway is narrow. Re-check any item you have been using on autopilot since mid twenty twenty-five, because the listing may have been folded into a density category. And do not assume the mixed shipment rule has changed, because three times now it has not.",
+      "minDuration": 18,
+      "visual": {
+        "type": "bullets",
+        "kicker": "What to do",
+        "heading": "Two things",
+        "items": [
+          { "mark": "1", "text": "Re-check items you have used unchanged since mid-2025" },
+          { "mark": "2", "text": "Do not assume Item 640 has changed — it has not" }
+        ]
+      }
+    },
+    {
+      "narration": "There is a dated timeline of the whole restructuring on the site. The link is below.",
+      "minDuration": 7,
+      "visual": {
+        "type": "end",
+        "text": "Dated timeline of the 2025–26 restructuring",
+        "url": "zazzyguy8-ai.github.io/automation-studio-/nmfc-changes-2026/"
+      }
+    }
+  ],
+  "thumbnail": {
+    "type": "quote",
+    "kicker": "NMFC 2025–2026",
+    "text": "\"You used to argue about which item number applied. Now you build a denser pallet.\""
+  }
+}

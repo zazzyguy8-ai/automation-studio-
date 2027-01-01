@@ -1,0 +1,125 @@
+{
+  "slug": "reclassification",
+  "title": "Why the same few shipments keep getting reclassified",
+  "style": "ledger-dark",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "voice": { "lengthScale": 1.06, "pad": 0.5 },
+  "scenes": [
+    {
+      "narration": "You quoted class ninety-two and a half. The invoice says class one hundred, plus a fee. Here is why that happens, and why it keeps happening to the same handful of shipments.",
+      "minDuration": 12,
+      "visual": {
+        "type": "title",
+        "kicker": "Reclassification",
+        "text": "You quoted 92.5. The invoice says 100.",
+        "sub": "Plus a correction fee, several weeks later."
+      }
+    },
+    {
+      "narration": "First, the thing most shippers have not updated. Freight passing through a terminal goes under a dimensioner: a scanner that measures a pallet to about a quarter of an inch, photographs it, and weighs it on a certified scale, in a couple of seconds.",
+      "minDuration": 15,
+      "visual": {
+        "type": "stat",
+        "kicker": "The machine",
+        "value": "0.25",
+        "unit": "inch accuracy",
+        "decimals": 2,
+        "note": "A dimensioner measures, photographs and weighs a pallet in seconds."
+      }
+    },
+    {
+      "narration": "This is no longer a spot check. On many networks it is every shipment, every time. If what it measures falls outside tolerance against your bill of lading, the shipment is rebilled automatically and a fee is added.",
+      "minDuration": 13,
+      "visual": {
+        "type": "quote",
+        "kicker": "Not a spot check",
+        "text": "\"Every shipment. Every time. Compared against your bill of lading automatically.\""
+      }
+    },
+    {
+      "narration": "Now the part that explains the pattern. Class comes from density, and density bands have hard edges. There is no gradient between them.",
+      "minDuration": 9,
+      "visual": {
+        "type": "compare",
+        "kicker": "Hard edges",
+        "heading": "One hundredth of a pound",
+        "sides": [
+          { "label": "10.00 pcf", "value": "92.5", "win": true, "note": "Inside the band." },
+          { "label": "9.99 pcf", "value": "100", "note": "One band up, and a fee." }
+        ]
+      }
+    },
+    {
+      "narration": "A half inch of shrink wrap bulge will do that. So will ten pounds of pallet variation. Nothing about the freight changed — only which side of the line it landed on.",
+      "minDuration": 11,
+      "visual": {
+        "type": "bullets",
+        "kicker": "What flips it",
+        "heading": "Enough to cross a band",
+        "items": [
+          { "mark": "•", "text": "Half an inch of shrink wrap bulge" },
+          { "mark": "•", "text": "Ten pounds of pallet variation" },
+          { "mark": "•", "text": "Measuring the product, not the loaded pallet" }
+        ]
+      }
+    },
+    {
+      "narration": "Which is why corrections cluster instead of spreading out. A file of two hundred shipments usually has a handful sitting within a few per cent of a band edge. Those are the ones that come back, again and again, while the rest never trouble you.",
+      "minDuration": 15,
+      "visual": {
+        "type": "stat",
+        "kicker": "The pattern",
+        "value": "200",
+        "unit": "shipments, a handful of problems",
+        "note": "Corrections concentrate on the few rows sitting near a band edge — not across the file."
+      }
+    },
+    {
+      "narration": "If you are already being charged, ask for the inspection certificate. It should show the measurements taken, the weight, and usually photographs. Disputes succeed most often when the carrier measured a different configuration than the one that actually shipped.",
+      "minDuration": 15,
+      "visual": {
+        "type": "bullets",
+        "kicker": "Disputing one",
+        "heading": "Ask for the inspection certificate",
+        "items": [
+          { "mark": "→", "text": "It should show measurements, weight and photographs" },
+          { "mark": "→", "text": "Compare it against your own measurement" },
+          { "mark": "→", "text": "Strongest ground: they measured a different configuration" }
+        ]
+      }
+    },
+    {
+      "narration": "And to stop it recurring: measure the wrapped, loaded pallet at its widest and tallest point. Weigh it rather than estimate. And when the density lands close to a band edge, declare the safer side on purpose.",
+      "minDuration": 14,
+      "visual": {
+        "type": "bullets",
+        "kicker": "Stopping it",
+        "heading": "Three habits",
+        "items": [
+          { "mark": "1", "text": "Measure the wrapped, loaded pallet — widest and tallest point" },
+          { "mark": "2", "text": "Weigh it. Do not estimate." },
+          { "mark": "3", "text": "Near an edge? Declare the safer side deliberately." }
+        ]
+      }
+    },
+    {
+      "narration": "There is a bulk tool on the site that reads a file of shipments and flags every row sitting near a band edge. The link is below.",
+      "minDuration": 8,
+      "visual": {
+        "type": "end",
+        "text": "Bulk tool — flags every near-edge shipment in a file",
+        "url": "zazzyguy8-ai.github.io/automation-studio-/freight-reclassification/"
+      }
+    }
+  ],
+  "thumbnail": {
+    "type": "compare",
+    "kicker": "Freight class",
+    "heading": "One hundredth of a pound.",
+    "sides": [
+      { "label": "10.00 pcf", "value": "92.5", "win": true, "note": "Inside the band." },
+      { "label": "9.99 pcf", "value": "100", "note": "One band up, plus a fee." }
+    ]
+  }
+}

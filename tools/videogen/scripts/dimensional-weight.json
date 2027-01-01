@@ -1,0 +1,121 @@
+{
+  "slug": "dimensional-weight",
+  "title": "The number in your contract that bills you for air",
+  "style": "ledger-dark",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "voice": { "lengthScale": 1.06, "pad": 0.5 },
+  "scenes": [
+    {
+      "narration": "Vehicles run out of space long before they run out of payload. Dimensional weight is how carriers charge for the space, so that a pallet of pillows does not travel at the price of its weight.",
+      "minDuration": 13,
+      "visual": {
+        "type": "quote",
+        "kicker": "Dimensional weight",
+        "text": "\"Vehicles run out of space before they run out of payload.\""
+      }
+    },
+    {
+      "narration": "The arithmetic is one line. Length times width times height, divided by a number called the divisor. You are then billed on whichever is greater, that figure or the actual weight.",
+      "minDuration": 13,
+      "visual": {
+        "type": "bullets",
+        "kicker": "The whole method",
+        "heading": "Two numbers, one winner",
+        "items": [
+          { "mark": "1", "text": "L × W × H ÷ divisor  =  dimensional weight" },
+          { "mark": "2", "text": "Compare it against the actual weight" },
+          { "mark": "3", "text": "You pay on the greater — the chargeable weight" }
+        ]
+      }
+    },
+    {
+      "narration": "Everything therefore turns on the divisor, and here is the part worth internalising: a smaller divisor is worse for you. It converts the same volume into more billable weight.",
+      "minDuration": 13,
+      "visual": {
+        "type": "quote",
+        "kicker": "The counter-intuitive bit",
+        "text": "\"A smaller divisor is worse for you. The same box becomes heavier.\""
+      }
+    },
+    {
+      "narration": "Take an ordinary pallet, forty-eight by forty by forty-eight inches. That is ninety-two thousand cubic inches. Suppose it genuinely weighs three hundred pounds.",
+      "minDuration": 12,
+      "visual": {
+        "type": "stat",
+        "kicker": "A real pallet",
+        "value": "300",
+        "unit": "lb, actual",
+        "note": "48 × 40 × 48 in — 92,160 cubic inches of it."
+      }
+    },
+    {
+      "narration": "On the standard air freight divisor of one hundred and sixty-six, that pallet bills at five hundred and fifty-five pounds. You are paying for two hundred and fifty-five pounds of air.",
+      "minDuration": 14,
+      "visual": {
+        "type": "compare",
+        "kicker": "Divisor 166",
+        "heading": "What you weigh, what you pay",
+        "sides": [
+          { "label": "Actual weight", "value": "300", "note": "Pounds on the scale." },
+          { "label": "Billed weight", "value": "555", "note": "92,160 ÷ 166. You pay for 255 lb of air." }
+        ]
+      }
+    },
+    {
+      "narration": "Now change one number in the contract. On a divisor of one hundred and thirty-nine, the same pallet bills at six hundred and sixty-three pounds. Nothing about the shipment changed.",
+      "minDuration": 13,
+      "visual": {
+        "type": "compare",
+        "kicker": "Same pallet, different contract",
+        "heading": "One number, 19% more",
+        "sides": [
+          { "label": "Divisor 166", "value": "555", "win": true, "note": "Pounds billed." },
+          { "label": "Divisor 139", "value": "663", "note": "Pounds billed. Same freight." }
+        ]
+      }
+    },
+    {
+      "narration": "That is roughly nineteen per cent on every light shipment you send, for the lifetime of the agreement. Which is why the divisor is a number to negotiate, not a technicality to skim past.",
+      "minDuration": 13,
+      "visual": {
+        "type": "stat",
+        "kicker": "Why it matters",
+        "value": "19",
+        "unit": "% more, on every light shipment",
+        "note": "Moving from 166 to 139 does this to your whole lane, permanently."
+      }
+    },
+    {
+      "narration": "One footnote that saves confusion. Standard LTL freight does not use a divisor at all. It solves the same problem through freight class, which is derived from density. Same idea, different machinery.",
+      "minDuration": 14,
+      "visual": {
+        "type": "compare",
+        "kicker": "Not everywhere",
+        "heading": "Two solutions to one problem",
+        "sides": [
+          { "label": "Air, courier, LCL", "value": "Divisor", "note": "Volume converted into billable weight." },
+          { "label": "LTL freight", "value": "Class", "note": "Density converted into a class. Same problem." }
+        ]
+      }
+    },
+    {
+      "narration": "There is a chargeable weight calculator on the site that handles each divisor. The link is below.",
+      "minDuration": 7,
+      "visual": {
+        "type": "end",
+        "text": "Free chargeable weight calculator",
+        "url": "zazzyguy8-ai.github.io/automation-studio-/tools/chargeable-weight-calculator/"
+      }
+    }
+  ],
+  "thumbnail": {
+    "type": "compare",
+    "kicker": "Dimensional weight",
+    "heading": "Same pallet. One number changed.",
+    "sides": [
+      { "label": "Divisor 166", "value": "555", "win": true, "note": "Pounds billed." },
+      { "label": "Divisor 139", "value": "663", "note": "Pounds billed." }
+    ]
+  }
+}

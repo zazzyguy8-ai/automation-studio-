@@ -1,0 +1,215 @@
+{
+  "slug": "freight-class-2025-change",
+  "title": "The freight class scale changed in 2025",
+  "style": "ledger-dark",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voice": {
+    "lengthScale": 1.06,
+    "pad": 0.5
+  },
+  "scenes": [
+    {
+      "narration": "On the nineteenth of July twenty twenty-five, the bottom of the freight class scale changed. If you ship dense freight, you may still be paying the old number.",
+      "minDuration": 9,
+      "visual": {
+        "type": "title",
+        "kicker": "LTL Freight",
+        "text": "The density scale changed. Your rate sheet may not have.",
+        "sub": "What the 2025 NMFC docket did to the cheapest end of the scale."
+      }
+    },
+    {
+      "narration": "For years, the rule at the dense end was simple, and almost everyone learned it this way: thirty pounds per cubic foot or more, and your freight is class sixty. That was the floor. There was nothing below it.",
+      "minDuration": 11,
+      "visual": {
+        "type": "quote",
+        "kicker": "The old rule",
+        "text": "\"30 pounds per cubic foot or greater \u2014 class 60.\""
+      }
+    },
+    {
+      "narration": "That is no longer true. The scale was extended downward, and two classes now exist below the old floor.",
+      "minDuration": 7,
+      "visual": {
+        "type": "stat",
+        "kicker": "What changed",
+        "value": "2",
+        "unit": "new classes below the old floor",
+        "note": "Class 55 and class 50 did not exist as density outcomes before the 2025 docket."
+      }
+    },
+    {
+      "narration": "Here is the difference side by side. The old scale bottomed out at class sixty. The new one keeps going, to fifty-five, and then to fifty.",
+      "minDuration": 9,
+      "visual": {
+        "type": "compare",
+        "kicker": "Before and after",
+        "heading": "Where dense freight lands",
+        "sides": [
+          {
+            "label": "Before 19 Jul 2025",
+            "value": "60",
+            "note": "Everything at 30 pcf and above, with no band below it."
+          },
+          {
+            "label": "From 19 Jul 2025",
+            "value": "50",
+            "win": true,
+            "note": "At 50 pcf and above. Two bands cheaper than the old floor."
+          }
+        ]
+      }
+    },
+    {
+      "narration": "These are the bands as they stand today. Notice that the top three all sit above the old thirty-pound floor, where previously there was only one.",
+      "minDuration": 10,
+      "visual": {
+        "type": "table",
+        "kicker": "Current scale",
+        "heading": "The dense end, as it stands",
+        "columns": [
+          {
+            "label": "Density (pcf)"
+          },
+          {
+            "label": "Class",
+            "num": true
+          }
+        ],
+        "rows": [
+          {
+            "cells": [
+              "50 and above",
+              "50"
+            ],
+            "highlight": true
+          },
+          {
+            "cells": [
+              "35 to 50",
+              "55"
+            ],
+            "highlight": true
+          },
+          {
+            "cells": [
+              "30 to 35",
+              "60"
+            ]
+          },
+          {
+            "cells": [
+              "22.5 to 30",
+              "65"
+            ]
+          },
+          {
+            "cells": [
+              "15 to 22.5",
+              "70"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "narration": "Take a real pallet. Forty-eight by forty by twenty-four inches is just under twenty-seven cubic feet. Load it to eleven hundred pounds and the density is about forty-one pounds per cubic foot.",
+      "minDuration": 11,
+      "visual": {
+        "type": "bullets",
+        "kicker": "Worked example",
+        "heading": "A pallet of dense material",
+        "items": [
+          {
+            "mark": "1",
+            "text": "48 \u00d7 40 \u00d7 24 in  =  26.7 cubic feet"
+          },
+          {
+            "mark": "2",
+            "text": "1,100 lb on that footprint"
+          },
+          {
+            "mark": "3",
+            "text": "1,100 \u00f7 26.7  =  41.3 pcf"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "Under the old rule that pallet was class sixty, because everything above thirty was. Today it is class fifty-five. Same pallet, same freight, one band cheaper, and nobody is obliged to tell you.",
+      "minDuration": 11,
+      "visual": {
+        "type": "compare",
+        "kicker": "The same pallet",
+        "heading": "41.3 pcf, rated twice",
+        "sides": [
+          {
+            "label": "Old scale",
+            "value": "60",
+            "note": "Caught by the 30 pcf floor."
+          },
+          {
+            "label": "Current scale",
+            "value": "55",
+            "win": true,
+            "note": "The band that did not exist before July 2025."
+          }
+        ]
+      }
+    },
+    {
+      "narration": "So if you ship anything genuinely dense, building materials, machinery, tinned goods, and your paperwork still says class sixty, that is worth a conversation with your carrier. Check your density first.",
+      "minDuration": 11,
+      "visual": {
+        "type": "bullets",
+        "kicker": "What to check",
+        "heading": "Three things worth doing",
+        "items": [
+          {
+            "mark": "\u2192",
+            "text": "Measure one pallet properly, including the pallet itself"
+          },
+          {
+            "mark": "\u2192",
+            "text": "Divide weight by cubic feet \u2014 that is your density"
+          },
+          {
+            "mark": "\u2192",
+            "text": "If it is over 35, class 60 is no longer your floor"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "There is a free calculator that does the arithmetic and tells you which band you land in. The link is below.",
+      "minDuration": 7,
+      "visual": {
+        "type": "end",
+        "text": "Free density and class calculator",
+        "url": "zazzyguy8-ai.github.io/automation-studio-"
+      }
+    }
+  ],
+  "thumbnail": {
+    "type": "compare",
+    "kicker": "Changed July 2025",
+    "heading": "Same pallet. Two classes.",
+    "sides": [
+      {
+        "label": "Old scale",
+        "value": "60",
+        "note": "What most rate sheets still say."
+      },
+      {
+        "label": "Current scale",
+        "value": "55",
+        "win": true,
+        "note": "The band added in 2025."
+      }
+    ]
+  }
+}

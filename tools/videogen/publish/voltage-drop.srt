@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:04,389
+A conductor can satisfy the code on ampacity and still be the wrong size.
+
+2
+00:00:04,609 --> 00:00:08,092
+Those are two separate questions, and only one of them is enforced.
+
+3
+00:00:11,000 --> 00:00:15,122
+Ampacity asks whether the conductor can carry the current without overheating.
+
+4
+00:00:15,342 --> 00:00:17,838
+That is a safety rule and it is mandatory.
+
+5
+00:00:18,058 --> 00:00:23,062
+Voltage drop asks something else entirely: how much of your voltage is still there when it arrives.
+
+6
+00:00:25,000 --> 00:00:26,730
+And here is the part people get wrong.
+
+7
+00:00:26,950 --> 00:00:33,312
+The three per cent branch circuit figure everybody quotes is an informational note in the code, not an enforceable rule.
+
+8
+00:00:33,532 --> 00:00:34,844
+It is a recommendation.
+
+9
+00:00:35,064 --> 00:00:40,370
+Your inspector cannot usually fail you on it, and your equipment does not care what the code calls it.
+
+10
+00:00:43,000 --> 00:00:50,953
+Take an ordinary twenty amp circuit at one hundred and twenty volts, wired in twelve gauge copper, which is the correct ampacity choice.
+
+11
+00:00:51,173 --> 00:00:52,624
+Watch what distance does to it.
+
+12
+00:00:54,000 --> 00:00:56,984
+At fifty feet you have already spent three point three per cent.
+
+13
+00:00:57,204 --> 00:00:59,340
+At a hundred feet, six and a half.
+
+14
+00:00:59,560 --> 00:01:07,281
+At a hundred and fifty feet, nearly ten per cent is gone, and the load is seeing one hundred and eight volts instead of one hundred and twenty.
+
+15
+00:01:11,000 --> 00:01:12,486
+Nothing about that is illegal.
+
+16
+00:01:12,706 --> 00:01:16,770
+Twelve gauge is still the right ampacity answer for twenty amps.
+
+17
+00:01:16,990 --> 00:01:20,809
+The wire is simply too thin to deliver the voltage over that distance.
+
+18
+00:01:22,000 --> 00:01:24,984
+So what would hold three per cent at a hundred and fifty feet?
+
+19
+00:01:25,204 --> 00:01:26,156
+Six gauge.
+
+20
+00:01:26,376 --> 00:01:31,345
+That is three sizes up from the ampacity answer, for exactly the same twenty amp load.
+
+21
+00:01:35,000 --> 00:01:42,291
+What this costs you in practice is motors running hot and starting badly, dimming under load, and heaters that never quite reach temperature.
+
+22
+00:01:42,511 --> 00:01:46,691
+None of it shows up on an inspection, and all of it shows up in complaints.
+
+23
+00:01:49,000 --> 00:01:57,406
+The rule of thumb worth carrying: once a run goes past about a hundred feet, size it for drop and then check ampacity, not the other way round.
+
+24
+00:02:00,000 --> 00:02:02,322
+There is a free calculator that does both halves.
+
+25
+00:02:02,542 --> 00:02:03,401
+The link is below.
